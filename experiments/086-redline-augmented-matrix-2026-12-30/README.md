@@ -63,3 +63,5 @@ Hill test: decode the original 28-entry row/column sum stream with the exact Pha
 Convention control: repeat the same 7x7 Hill test with the A=1..26 letter convention (the source's a..i=1..9 notation) as well as standard A=0..25. No extra offsets or key permutations are searched.
 
 Seven-password test: use the seven 7-character rows or columns of each VIC-derived 7x7 key as seven separate keys, applying Beaufort or Vigenere to the 476-letter reinserted source as seven contiguous 68-letter chunks or seven interleaved 68-letter streams. Only scores, marker hits, and hashes are emitted.
+
+Additional schedule: cycle the seven 7-letter row/column keys over the 68 consecutive 7-letter blocks, alongside the contiguous-chunk and interleaved-stream layouts.
