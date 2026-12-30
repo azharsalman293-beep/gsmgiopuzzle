@@ -81,3 +81,5 @@ Final literal-answer check: test the exact decoded SalPhaseIon words and Archite
 OpenSSL family test: 16 supported block ciphers (AES, ARIA, Camellia, 3DES, Blowfish, CAST5, SEED) with EVP_BytesToKey MD5/SHA-256; candidates are the eight prime-reinsertion outputs, VIC 7x7 row/column/full/half materials, and exact decoded instruction strings, each direct and SHA-256-hex. A synthetic encrypt/decrypt positive control validates the wrapper. Only plaintext quality metadata is emitted.
 
 KDF closure: repeat the 16-cipher family with standard OpenSSL PBKDF2-SHA256 at 10,000 iterations, in addition to EVP_BytesToKey MD5/SHA-256.
+
+Last-words hypothesis: the seven final words of the Phase 3.2 plaintext are AND THEY ALSO NEED FUNDS TO LIVE. Test each word and natural concatenated/spaced/reversed/interleaved forms as password material, and use the seven words as a seven-key Beaufort/Vigenere schedule on the five 476-letter reinsertion outputs.
