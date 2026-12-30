@@ -9,6 +9,8 @@ import re
 import json
 import math
 import sys
+import subprocess
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -197,6 +199,27 @@ def english_shape(text: str) -> dict:
         "sha256": hashlib.sha256(text.encode("ascii")).hexdigest(),
     }
 
+def openssl_decrypt(blob_path: Path, cipher: str, kdf: str, password: bytes) -> tuple[bool, bytes]:
+    command = ["openssl", "enc", "-d", "-" + cipher, "-pass", "stdin", "-in", str(blob_path), "-provider", "default", "-provider", "legacy"]
+    if kdf == "pbkdf2-sha256":
+        command.extend(["-pbkdf2", "-iter", "10000", "-md", "sha256"])
+    else:
+        command.extend(["-md", kdf])
+    result = subprocess.run(command, input=password + b"\\n", capture_output=True, check=False)
+    return result.returncode == 0, result.stdout
+
+def safe_plaintext_summary(plain: bytes) -> dict:
+    printable = sum(32 <= byte <= 126 for byte in plain) / max(1, len(plain))
+    text = plain.decode("ascii", errors="ignore").upper()
+    markers = ("PRIVATEKEY", "HALFBETTERHALF", "SEVEN", "PASSWORD", "SOURCE", "REINSERT", "PRIME", "BTCSEED", "YOUWON", "CIAOBELLAO", "FUNDSTOLIVE")
+    return {
+        "length": len(plain),
+        "sha256": hashlib.sha256(plain).hexdigest(),
+        "printable_fraction": round(printable, 4),
+        "known_marker_hits": [marker for marker in markers if marker in text],
+        "hex64_present": re.search(rb"[0-9a-fA-F]{64}", plain) is not None,
+        "wif_like_present": re.search(rb"[5KL][1-9A-HJ-NP-Za-km-z]{50}", plain) is not None,
+    }
 def main() -> None:
     image = Image.open(IMAGE).convert("RGB")
     if image.size != (1048, 1556):
