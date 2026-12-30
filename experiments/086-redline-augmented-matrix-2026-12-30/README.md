@@ -65,3 +65,5 @@ Convention control: repeat the same 7x7 Hill test with the A=1..26 letter conven
 Seven-password test: use the seven 7-character rows or columns of each VIC-derived 7x7 key as seven separate keys, applying Beaufort or Vigenere to the 476-letter reinserted source as seven contiguous 68-letter chunks or seven interleaved 68-letter streams. Only scores, marker hits, and hashes are emitted.
 
 Additional schedule: cycle the seven 7-letter row/column keys over the 68 consecutive 7-letter blocks, alongside the contiguous-chunk and interleaved-stream layouts.
+
+The seven-key model also tests blockwise transposition: each consecutive 7-letter source block is permuted using the corresponding row/column key, cycling through all seven keys across 68 blocks, in both directions.
