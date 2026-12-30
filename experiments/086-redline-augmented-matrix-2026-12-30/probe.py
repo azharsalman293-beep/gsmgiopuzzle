@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Bounded probe: add the red divider as row 15, then prime-select 46 nibbles."""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+IMAGE = ROOT / "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/puzzle.png"
+ARCHITECT = ROOT / "experiments/069-prime-balance-2026-10-13/architect.bin"
+
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+BLUE = (63, 72, 204)
+YELLOW = (255, 242, 0)
+OFF_WHITE = (254, 254, 254)
+RED = (237, 28, 36)
+DIGITS = {BLACK: 0, WHITE: 9, BLUE: 6, YELLOW: 4, OFF_WHITE: 9}
+
+
+def primes_upto(n: int) -> list[int]:
+    out = []
+    for value in range(2, n + 1):
+        if all(value % d for d in range(2, math.isqrt(value) + 1)):
+            out.append(value)
+    return out
+
+
+def b58_address(private_key: bytes, compressed: bool) -> str:
+    # Not used to print or export a key; retained only for an optional exact
+    # address gate if the 23-byte payload's SHA-256 is tested later.
+    raise NotImplementedError
+
+
+def main() -> None:
+    image = Image.open(IMAGE).convert("RGB")
+    if image.size != (1048, 1556):
+        raise AssertionError(f"unexpected poster dimensions: {image.size}")
+
+    # Verify the red divider is a full-width, solid 15-pixel stripe.
+    red_rows = []
+    for y in range(1048, 1080):
+        if all(image.getpixel((x, y)) == RED for x in range(image.width)):
+            red_rows.append(y)
+    if red_rows != list(range(1048, 1063)):
+        raise AssertionError(f"red divider geometry changed: {red_rows}")
+
+    grid = []
+    offwhite_positions = []
+    color_counts = {}
+    for r in range(14):
+        row = []
+        for c in range(14):
+            x = int((c + 0.5) * 1048 / 14)
+            y = int((r + 0.5) * 1048 / 14)
+            rgb = image.getpixel((x, y))
+            if rgb not in DIGITS:
+                raise AssertionError(f"unexpected grid colour at {(r, c)}: {rgb}")
+            color_counts[rgb] = color_counts.get(rgb, 0) + 1
+            value = DIGITS[rgb]
+            if rgb == OFF_WHITE:
+                offwhite_positions.append((r, c, r * 14 + c + 1))
+                value = 0  # explicit zeroing clue
+            row.append(value)
+        grid.append(row)
+
+    if len(offwhite_positions) != 1 or offwhite_positions[0][2] != 103:
+        raise AssertionError(f"off-white cell moved: {offwhite_positions}")
+
+    base_total_zeroed = sum(map(sum, grid))
+    base_total_unzeroed = base_total_zeroed + 9
+    if (base_total_unzeroed, base_total_zeroed) != (900, 891):
+        raise AssertionError(
+            f"grid checksum mismatch: unzeroed={base_total_unzeroed}, zeroed={base_total_zeroed}"
+        )
+
+    # The line spans all 14 columns; each column contributes one red resistor
+    # value. This turns the 14x14 grid into a 15x14 matrix.
+    matrix = grid + [[2] * 14]
+    flat = [value for row in matrix for value in row]
+    if len(flat) != 210 or sum(flat) != 919:
+        raise AssertionError("augmented matrix dimensions or total changed")
+
+    prime_positions = primes_upto(210)  # 1-based positions
+    if len(prime_positions) != 46:
+        raise AssertionError("pi(210) != 46")
+
+    selected = "".join(str(flat[p - 1]) for p in prime_positions)
+    if len(selected) != 46 or any(ch not in "02469" for ch in selected):
+        raise AssertionError("prime-selected stream is not 46 hexadecimal nibbles")
+    payload = bytes.fromhex(selected)
+    if len(payload) != 23:
+        raise AssertionError("46 nibbles did not produce 23 bytes")
+
+    row_sums = [sum(row) for row in matrix]
+    col_sums = [sum(matrix[r][c] for r in range(15)) for c in range(14)]
+    matrixsumlist = row_sums + col_sums
+    list_prime_positions = primes_upto(len(matrixsumlist))
+    prime_list_values = [matrixsumlist[p - 1] for p in list_prime_positions]
+
+    architect = ARCHITECT.read_text(encoding="ascii")
+    if len(architect) != 1539:
+        raise AssertionError("Architect plaintext length changed")
+
+    report = {
+        "status": "STRUCTURE_REPRODUCED",
+        "image_size": list(image.size),
+        "red_divider": {"rgb": list(RED), "y_start": 1048, "height_px": 15, "width_px": 1048},
+        "grid_color_counts": {str(k): v for k, v in color_counts.items()},
+        "offwhite_cell": {"row_zero_based": 7, "col_zero_based": 4, "flat_position_1based": 103, "zeroed": True},
+        "matrix_shape": [15, 14],
+        "grid_sum_before_zeroing": base_total_unzeroed,
+        "grid_sum_after_zeroing": base_total_zeroed,
+        "red_row_sum": 28,
+        "augmented_sum": sum(flat),
+        "augmented_sum_is_prime": 919 in primes_upto(919),
+        "prime_count": len(prime_positions),
+        "prime_positions_1based": prime_positions,
+        "prime_selected_nibbles": selected,
+        "prime_selected_23_bytes_hex": payload.hex(),
+        "prime_selected_ascii_backslashreplace": payload.decode("ascii", errors="backslashreplace"),
+        "prime_selected_sha256": hashlib.sha256(payload).hexdigest(),
+        "offwhite_selected_at_prime_position_103": 103 in prime_positions and selected[prime_positions.index(103)] == "0",
+        "red_row_prime_positions": [p for p in prime_positions if 197 <= p <= 210],
+        "red_row_prime_values": [flat[p - 1] for p in prime_positions if 197 <= p <= 210],
+        "row_sums": row_sums,
+        "column_sums": col_sums,
+        "matrixsumlist_row_then_column": matrixsumlist,
+        "matrixsumlist_prime_positions_1based": list_prime_positions,
+        "matrixsumlist_prime_values": prime_list_values,
+        "architect_index_919_excerpt": architect[919:999],
+    }
+    out = Path(__file__).with_name("redline_prime_report.json")
+    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()
