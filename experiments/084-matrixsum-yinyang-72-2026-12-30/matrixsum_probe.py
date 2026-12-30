@@ -141,6 +141,8 @@ def plaintext_readings(plain):
 BIFID_ALPHABET = "ABCDEFGHIKLMNOPQRSTUVWXYZ"
 
 def bifid_decode(text, key, period):
+    # Standard 5x5 Bifid convention merges J into I.
+    text = text.replace("J", "I")
     square = key + "".join(ch for ch in BIFID_ALPHABET if ch not in key)
     if len(square) != 25 or len(set(square)) != 25 or any(ch not in square for ch in text):
         raise ValueError("input/key outside the 5x5 Bifid alphabet")
@@ -418,6 +420,7 @@ def main():
                     "key_order": key_order,
                     "period": period,
                     "decoded_length": len(decoded),
+                    "input_J_count": ciphertext.count("J"),
                     "decoded_sha256": hashlib.sha256(decoded.encode()).hexdigest(),
                     "common_english_ngrams": common_english_ngrams(decoded),
                     "address_hits": [],
