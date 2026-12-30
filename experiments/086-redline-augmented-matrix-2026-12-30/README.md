@@ -73,3 +73,5 @@ Half/better-half test: take the R2 junction insertion (two prime basics land on 
 Direct follow-up: test the full 49-character VIC matrix key and its 25/24 halves as password material and candidate scalar derivation inputs against the three authenticated envelopes/prize checks.
 
 Password list control: test each of the seven 7-character VIC rows and seven columns individually, plus the seven special two-digit-code letters and code digits, as direct/SHA-256 password or scalar material.
+
+Final Hill layout control: treat the 476-letter reinserted source as seven interleaved streams of 68 characters, then apply the 7x7 VIC-derived matrix to each aligned 7-letter column (68 blocks), with both A=0/A=1 and row/column vector conventions.
