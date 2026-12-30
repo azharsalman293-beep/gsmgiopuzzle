@@ -389,6 +389,14 @@ def main() -> None:
     matrixsum_key_materials["seven_double_code_letters"] = matrixsum_double_code_letters.encode("ascii")
     matrixsum_key_materials["seven_double_codes_digits"] = "".join(matrixsum_double_codes).encode("ascii")
     matrixsum_key_oracle_results = {name: safe_oracle(material) for name, material in matrixsum_key_materials.items()}
+    literal_instruction_materials = {
+        "architect_last_token_CIAOBELLAO": b"CIAOBELLAO",
+        "literal_lastwordsbeforearchichoice": b"lastwordsbeforearchichoice",
+        "literal_thispassword": b"thispassword",
+        "literal_matrixsumlist": b"matrixsumlist",
+        "literal_enter": b"enter",
+    }
+    literal_instruction_oracle_results = {name: safe_oracle(material) for name, material in literal_instruction_materials.items()}
     junction_source = reinserted_texts.get("R2_junction")
     if junction_source is None or len(junction_source) != 476:
         raise AssertionError("R2_junction 476-letter source is missing")
@@ -518,6 +526,7 @@ def main() -> None:
         "seven_intertwined_password_tests": seven_password_probe_results,
         "half_and_better_half_two_key_tests": half_better_half_results,
         "vic_matrix_key_halves_as_materials": matrixsum_key_oracle_results,
+        "literal_instruction_materials": literal_instruction_oracle_results,
         "matrixsumlist_with_single_red_value_2": matrixsum_red_oracle_results,
         "raw_23_bytes": safe_oracle(payload),
         "46_hex_char_text": safe_oracle(selected.encode("ascii")),
