@@ -107,6 +107,26 @@ def main():
     ]
     filters=("all35","valid_x22_zero_invalid")
     operand_modes=("none","plus","minus")
+    # Candidate matrixsumlist: 7x5 selector residues, with invalid-x
+    # positions zeroed as the creator explicitly hinted that some values
+    # must be zeroed. Row/column end-pairs are the literal Yin-Yang read.
+    matrix_values=[residues[i] if valid[i] else 0 for i in range(35)]
+    selector_matrix=[matrix_values[i*5:(i+1)*5] for i in range(7)]
+    row_sums=[sum(row) for row in selector_matrix]
+    col_sums=[sum(selector_matrix[r][col] for r in range(7)) for col in range(5)]
+    row_pairs=[{"pair":[i+1,7-i],"sum":row_sums[i]+row_sums[6-i],
+                "difference":abs(row_sums[i]-row_sums[6-i])} for i in range(3)]
+    col_pairs=[{"pair":[i+1,5-i],"sum":col_sums[i]+col_sums[4-i],
+                "difference":abs(col_sums[i]-col_sums[4-i])} for i in range(2)]
+    matrixsumlist={
+      "rows":selector_matrix,"row_sums":row_sums,"column_sums":col_sums,
+      "total":sum(row_sums),"row_pair_yinyang":row_pairs,
+      "column_pair_yinyang":col_pairs,"center_row":row_sums[3],
+      "center_column":col_sums[2],
+      "sum_conservation":sum(row_sums)==sum(col_sums)==sum(matrix_values)
+    }
+    if not matrixsumlist["sum_conservation"]:
+        raise AssertionError("7x5 selector matrix sum conservation failed")
     attempts=[]
     hits=[]
     for m in mappings:
@@ -143,6 +163,7 @@ def main():
       "question":"Do the four Yin-Yang-pair-preserving maps of the 5 selector residues, applied to Chain4's 35 blocks, yield the target scalar?",
       "source":source,
       "mapping_family":mappings,
+      "matrixsumlist_after_invalid_x_zeroing":matrixsumlist,
       "filters":list(filters),
       "operand_modes":list(operand_modes),
       "declared_attempts":24,
