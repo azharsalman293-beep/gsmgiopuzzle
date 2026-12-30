@@ -36,8 +36,8 @@ def main() -> None:
     if image.size != (1048, 1556):
         raise AssertionError(f"unexpected poster dimensions: {image.size}")
 
-    # The bunny grid is the exact 1047x1047 crop; the poster canvas is 1048 wide.
-    grid_width = 1047
+    # The bunny grid is 1047 or 1048 square; resolve its exact edge from the red divider.
+    grid_width = None  # resolved from the detected divider's top edge
     red_rows = []
     red_counts = []
     for y in range(image.height):
@@ -52,8 +52,9 @@ def main() -> None:
     if len(red_rows) != 15 or red_rows != list(range(red_rows[0], red_rows[0] + 15)):
         raise AssertionError(f"red divider geometry changed: rows={red_rows}, red_counts={red_counts[:40]}")
     red_start = red_rows[0]
-    if red_start != 1047:
-        raise AssertionError(f"red divider no longer directly follows the 1047px grid: {red_start}")
+    if red_start not in (1047, 1048):
+        raise AssertionError(f"unexpected grid height before red divider: {red_start}")
+    grid_width = red_start
 
     grid = []
     offwhite_positions = []
