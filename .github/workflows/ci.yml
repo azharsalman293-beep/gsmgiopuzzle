@@ -41,10 +41,14 @@ jobs:
         if: always()
         run: |
           pids=""
+          probe_status_file=/tmp/probe-status.tsv
+          : > "$probe_status_file"
           run_probe() {
             echo "=== $1 ==="
             python "$1" > "/tmp/$(basename "$1").log" 2>&1 &
-            pids="$pids $!"
+            pid=$!
+            pids="$pids $pid"
+            printf '%s\\t%s\\n' "$pid" "$1" >> "$probe_status_file"
           }
           run_probe experiments/073-positional-decoder-2026-11-29/scripts/a10_oracle_audit.py
           for probe in experiments/074-*/scripts/*.py; do
@@ -85,7 +89,15 @@ jobs:
           run_probe experiments/087-bifid-source-order-provenance-2026-12-31/scripts/p01_source_order_provenance.py
           run_probe experiments/088-prime-residue-source-order-2026-12-31/scripts/p01_prime_residue.py
           status=0
-          for pid in $pids; do wait "$pid" || status=1; done
+          while IFS="$(printf '\\t')" read -r pid probe; do
+            if wait "$pid"; then
+              rc=0
+            else
+              rc=$?
+              status=1
+            fi
+            echo "PROBE_EXIT rc=$rc path=$probe"
+          done < "$probe_status_file"
           for log in /tmp/*.py.log; do echo "----- $log -----"; cat "$log"; done
           exit $status
 
