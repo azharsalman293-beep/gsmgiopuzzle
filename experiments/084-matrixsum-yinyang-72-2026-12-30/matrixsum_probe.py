@@ -1,6 +1,6 @@
 """Reproduce the 14x14 matrix sums, prime-index zeroing, and 72-char Architect window."""
 from __future__ import annotations
-import hashlib, json, re, sys
+import hashlib, json, math, re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -38,8 +38,20 @@ def candidate_texts(rows, cols, window):
     r, c = "".join(map(str, rows)), "".join(map(str, cols))
     rz_s, cz_s = "".join(map(str, rz)), "".join(map(str, cz))
     rd_s, cd_s = "".join(map(str, rd)), "".join(map(str, cd))
+    a1 = lambda values: "".join(chr(64 + v) if 1 <= v <= 26 else "_" for v in values)
+    zero_positions = {2, 3, 5, 7}
+    window_zero_positions = "".join("0" if i + 1 in zero_positions else ch for i, ch in enumerate(window))
+    window_delete_positions = "".join(ch for i, ch in enumerate(window, 1) if i not in zero_positions)
+    window_nul_positions = "".join("\\0" if i + 1 in zero_positions else ch for i, ch in enumerate(window))
+    window_zero_prime_letters = "".join("0" if ch in "BCEG" else ch for ch in window)
+    window_delete_prime_letters = "".join(ch for ch in window if ch not in "BCEG")
     return {
         "architect_last72_before_TAKE": window,
+        "architect_last72_zero_prime_positions": window_zero_positions,
+        "architect_last72_delete_prime_positions": window_delete_positions,
+        "architect_last72_nul_prime_positions": window_nul_positions,
+        "architect_last72_zero_prime_letters_BCEG": window_zero_prime_letters,
+        "architect_last72_delete_prime_letters_BCEG": window_delete_prime_letters,
         "row_sums_digits": r,
         "column_sums_digits": c,
         "row_sums_zero_prime_slots": rz_s,
@@ -54,6 +66,10 @@ def candidate_texts(rows, cols, window):
         "deleted_columns_then_rows": cd_s + rd_s,
         "row_sums_csv": ",".join(map(str, rows)),
         "column_sums_csv": ",".join(map(str, cols)),
+        "row_sums_A1Z26_zero_as_separator": a1(rows),
+        "column_sums_A1Z26_zero_as_separator": a1(cols),
+        "zeroed_rows_A1Z26_zero_as_separator": a1(rz),
+        "zeroed_columns_A1Z26_zero_as_separator": a1(cz),
         "zeroed_rows_csv": ",".join(map(str, rz)),
         "zeroed_columns_csv": ",".join(map(str, cz)),
         "window_then_zeroed_rows_then_columns": window + rz_s + cz_s,
@@ -73,6 +89,14 @@ def main():
     assert sum(rz) == sum(cz) == 72
     assert sum(rows[i-1] for i in PRIMES) == 29
     assert sum(cols[i-1] for i in PRIMES) == 29
+    selected = {i - 1 for i in PRIMES}
+    overlap_ones = sum(matrix[r][c] for r in selected for c in selected)
+    exclusive_row_ones = sum(rows[i-1] for i in PRIMES) - overlap_ones
+    exclusive_col_ones = sum(cols[i-1] for i in PRIMES) - overlap_ones
+    balance_num = sum(math.comb(40, k) ** 2 * math.comb(116, 101 - 2*k)
+                      for k in range(41) if 0 <= 101 - 2*k <= 116)
+    balance_den = math.comb(196, 101)
+    balance_probability = balance_num / balance_den
     vectors = O.self_check()
     assert vectors["all_pass"]
     k1 = O.addresses_from_material((1).to_bytes(32, "big"))
@@ -123,6 +147,14 @@ def main():
             "prime_slot_column_sum": sum(cols[i-1] for i in PRIMES),
             "row_sum_after_zeroing": sum(rz),
             "column_sum_after_zeroing": sum(cz),
+            "prime_row_column_overlap_ones": overlap_ones,
+            "prime_rows_only_ones": exclusive_row_ones,
+            "prime_columns_only_ones": exclusive_col_ones,
+            "uniform_fixed_101_ones_null": {
+                "model": "uniformly place 101 ones among 196 cells; compare counts in the 40 prime-row-only cells and 40 prime-column-only cells",
+                "exact_probability_equal": f"{balance_num}/{balance_den}",
+                "probability_equal": balance_probability,
+            },
         },
         "architect_window": {
             "start_offset": 400,
