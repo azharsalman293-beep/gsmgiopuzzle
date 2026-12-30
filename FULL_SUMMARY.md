@@ -723,3 +723,15 @@ no fitted masks, offsets, or invented zeroing criteria.
 - Exact message: `yellowblueprimesmatrixsumlistlastwordsbeforearchichoiceyinyangwewontgiveawaythepassworditsinfrontofyoureyesbutyourenotseeingitverylaststepisatruegiveawaypromised`.
 - Decoded-byte SHA-256: `ca3d8ab58d893c9a3b955adbdb4f6bf812dd86941401f2d583729e1c1e16c5f5`, matching the historical validated Discovery #62 fingerprint.
 - This proves the 161 tokens are transport-encoded message bytes, not an independent numeric operand. The 7×23 factorization of 161 does not license treating them as a numeric matrix. The final clue sequence is recovered; its operation remains unresolved.
+
+
+### Experiment 095 — 161-token numeric matrix hypothesis withdrawn
+
+- The proposed 7×23 / 23×7 numeric matrix-sum branch was closed before use. Experiment 094 recovers the full author message from the 161 bytes via per-byte bit reversal followed by reverse byte order; the values are message transport, not an independent numeric operand. PR #7 is closed as superseded. Do not run or reuse numeric sums of the 161 message bytes.
+
+### Experiment 096 — canonical 14×14 marker matrixsumlist (CI pending)
+
+- Returns to the primary 14×14 puzzle grid, not the 161-message artifact. It applies the established 24-marker spiral and first-24-prime assignment, Y=4/B=6, with non-marker cells zero; emits separate blue, yellow and combined row/column sums.
+- Controls require exact marker sequence `BBBBYBBBYYBBBBYBBYYBYYBY`, 15 blue / 9 yellow, blue prime sum 484, yellow prime sum 479, and combined matrix total 4820.
+- No modulo, text decoding, indexing into Architect, cipher or key checks. The intended use of the sum lists remains unproven.
+- Branch: `codex/experiment-096-marker-matrixsumlist-20261231`. Focused CI pending.
