@@ -270,7 +270,6 @@ def main():
         "mask_zero_stream_C_deleted": zero_stream_deleted,
         "one_stream_96_after_BEEEE_removal": one_stream_96,
         "zero_stream_96_after_B_reinsertion": zero_stream_96,
-        "zero_stream_96_after_B_reinsertion_C_zero": zero_stream_96_Czero,
         "one96_then_zero96": one_stream_96 + zero_stream_96_Czero,
         "zero96_then_one96": zero_stream_96_Czero + one_stream_96,
         "excess_prime_basics_BEEEE": "BEEEE",
