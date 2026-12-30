@@ -162,6 +162,29 @@ def common_english_ngrams(text):
              "BTC", "SEE", "PRI", "ATE")
     return {g: text.count(g) for g in grams if text.count(g)}
 
+
+def polyalpha_decode(text, key, mode):
+    text = re.sub(r"[^A-Z]", "", text.upper())
+    key = re.sub(r"[^A-Z]", "", key.upper())
+    if not key:
+        raise ValueError("empty polyalphabetic key")
+    out = []
+    for i, ch in enumerate(text):
+        c, k = ord(ch) - 65, ord(key[i % len(key)]) - 65
+        value = (c - k) % 26 if mode == "vigenere" else (k - c) % 26
+        out.append(chr(value + 65))
+    return "".join(out)
+
+def polyalpha_encode(text, key, mode):
+    text = re.sub(r"[^A-Z]", "", text.upper())
+    key = re.sub(r"[^A-Z]", "", key.upper())
+    out = []
+    for i, ch in enumerate(text):
+        p, k = ord(ch) - 65, ord(key[i % len(key)]) - 65
+        value = (p + k) % 26 if mode == "vigenere" else (k - p) % 26
+        out.append(chr(value + 65))
+    return "".join(out)
+
 def main():
     matrix, rows, cols = extract_matrix()
     architect = ARCHITECT.read_text(encoding="ascii").strip()
@@ -393,6 +416,58 @@ def main():
     bifid_positive_control = bifid_decode(known_bifid_tail, "DBIFHCEGA", len(known_bifid_tail))
     assert len(known_bifid_tail) == 570 and bifid_positive_control.startswith("BTCSEED")
 
+    polyalpha_control_plain = "ATTACKATDAWN"
+    polyalpha_controls = {}
+    for mode in ("vigenere", "beaufort"):
+        key = "BEEEE"
+        encrypted = polyalpha_encode(polyalpha_control_plain, key, mode)
+        polyalpha_controls[mode] = polyalpha_decode(encrypted, key, mode) == polyalpha_control_plain
+    assert all(polyalpha_controls.values())
+
+    cipher_inputs = {
+        "one_stream_101": one_stream,
+        "zero_stream_95": zero_stream,
+        "one_stream_96_after_BEEEE_removal": one_stream_96,
+        "zero_stream_96_after_B_reinsertion": zero_stream_96,
+    }
+    polyalpha_keys = ["BEEEE", "THEMATRIXHASYOU"]
+    polyalpha_records, polyalpha_hits = [], []
+    for input_label, ciphertext in cipher_inputs.items():
+        normalized = re.sub(r"[^A-Z]", "", ciphertext.upper())
+        for key in polyalpha_keys:
+            for mode in ("vigenere", "beaufort"):
+                for reverse in (False, True):
+                    source = normalized[::-1] if reverse else normalized
+                    decoded = polyalpha_decode(source, key, mode)
+                    readings = {
+                        "sha256-decoded": hashlib.sha256(decoded.encode()).digest(),
+                        "double-sha256-decoded": hashlib.sha256(hashlib.sha256(decoded.encode()).digest()).digest(),
+                    }
+                    if len(decoded) >= 32:
+                        readings["first32-decoded"] = decoded[:32].encode()
+                        readings["last32-decoded"] = decoded[-32:].encode()
+                    record = {
+                        "input": input_label, "key": key, "mode": mode,
+                        "reverse_input": reverse, "decoded_length": len(decoded),
+                        "decoded_sha256": hashlib.sha256(decoded.encode()).hexdigest(),
+                        "common_english_ngrams": common_english_ngrams(decoded),
+                        "address_hits": [],
+                    }
+                    for reading_name, material in readings.items():
+                        if len(material) != 32 or not O.is_valid_scalar(material):
+                            continue
+                        for serialization, address in O.addresses_from_material(material).items():
+                            if address in TARGETS:
+                                hit = {
+                                    "input": input_label, "key": key, "mode": mode,
+                                    "reverse_input": reverse, "reading": reading_name,
+                                    "kind": TARGETS[address], "address": address,
+                                    "serialization": serialization,
+                                }
+                                record["address_hits"].append(hit)
+                                polyalpha_hits.append(hit)
+                    polyalpha_records.append(record)
+
     bifid_inputs_raw = {
         "one_stream_96_after_BEEEE_removal": one_stream_96,
         "zero_stream_96_after_B_reinsertion": zero_stream_96,
@@ -573,6 +648,14 @@ def main():
         "candidate_forms": list(forms),
         "candidate_count": len(records),
         "hits": hits,
+        "polyalphabetic": {
+            "controls": polyalpha_controls,
+            "inputs": list(cipher_inputs),
+            "keys": polyalpha_keys,
+            "trial_count": len(polyalpha_records),
+            "hits": polyalpha_hits,
+            "records": polyalpha_records,
+        },
         "bifid": {
             "positive_control": {"known_tail_length": len(known_bifid_tail), "decoded_prefix": bifid_positive_control[:7], "passed": bifid_positive_control.startswith("BTCSEED")},
             "inputs": bifid_input_metadata,
@@ -598,6 +681,6 @@ def main():
     }
     assert all(report["controls"].values()) and aes_attempts == len(forms) * 3 * len(blobs) * 2 and all(aes_controls.values())
     (HERE / "matrixsum_report.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"mask_split":report["mask_split"],"prime_basic_transfer":report["prime_basic_transfer"],"bifid": {"trial_count":len(bifid_records),"hits":bifid_hits,"best_ngrams":[{"input":x["input"],"key_order":x["key_order"],"period":x["period"],"ngrams":x["common_english_ngrams"]} for x in bifid_records if x["common_english_ngrams"]]}, "aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
+    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"mask_split":report["mask_split"],"prime_basic_transfer":report["prime_basic_transfer"],"polyalphabetic": {"trial_count":len(polyalpha_records),"hits":polyalpha_hits,"controls":polyalpha_controls,"best_ngrams":[{"input":x["input"],"key":x["key"],"mode":x["mode"],"reverse":x["reverse_input"],"ngrams":x["common_english_ngrams"]} for x in polyalpha_records if x["common_english_ngrams"]]}, "bifid": {"trial_count":len(bifid_records),"hits":bifid_hits,"best_ngrams":[{"input":x["input"],"key_order":x["key_order"],"period":x["period"],"ngrams":x["common_english_ngrams"]} for x in bifid_records if x["common_english_ngrams"]]}, "aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
 if __name__ == "__main__":
     main()
