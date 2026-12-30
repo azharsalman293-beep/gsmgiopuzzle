@@ -381,6 +381,15 @@ def main():
                                 aes_hits.append(hit)
                     aes_records.append(record)
 
+    salphaseion_html = (ROOT / "raw/web/live/salphaseion/response.bin").read_text(encoding="utf-8")
+    salphaseion_textarea = re.search(r"<textarea[^>]*>(.*?)</textarea>", salphaseion_html, re.S)
+    if not salphaseion_textarea:
+        raise AssertionError("missing SalPhaseIon textarea for Bifid control")
+    salphaseion_compact = "".join(salphaseion_textarea.group(1).split())
+    known_bifid_tail = salphaseion_compact[195:765]
+    bifid_positive_control = bifid_decode(known_bifid_tail, "DBIFHCEGA", len(known_bifid_tail))
+    assert len(known_bifid_tail) == 570 and bifid_positive_control.startswith("BTCSEED")
+
     bifid_inputs = {
         "one_stream_96_after_BEEEE_removal": one_stream_96,
         "zero_stream_96_after_B_reinsertion": zero_stream_96,
@@ -534,6 +543,7 @@ def main():
             "mask_split_ones101_zeros95": len(one_stream) == 101 and len(zero_stream) == 95,
             "mask_split_a1z26_1231_1234": one_sum == 1231 and zero_sum == 1234,
             "unique_zero_stream_prime_intersection_C": len(zero_prime_hits) == 1 and zero_hit["row"] == 3 and zero_hit["column"] == 3 and zero_hit["letter"] == "C",
+            "known_Bifid_decode_control_BTCSEED": bifid_positive_control.startswith("BTCSEED"),
             "yin_yang_after_zeroing_C": a1sum(one_stream) == a1sum(zero_stream_zeroed) == 1231,
             "prime_column_surplus_is_five": len(surplus_records) == 5,
             "prime_column_surplus_multiset_is_BEEEE": Counter(surplus_letters) == Counter("BEEEE"),
@@ -547,6 +557,7 @@ def main():
         "candidate_count": len(records),
         "hits": hits,
         "bifid": {
+            "positive_control": {"known_tail_length": len(known_bifid_tail), "decoded_prefix": bifid_positive_control[:7], "passed": bifid_positive_control.startswith("BTCSEED")},
             "inputs": list(bifid_inputs),
             "key_orders": bifid_keys,
             "periods": bifid_periods,
