@@ -2,7 +2,9 @@
 """Bounded probe: add the red divider as row 15, then prime-select 46 nibbles."""
 from __future__ import annotations
 
+import base64
 import hashlib
+import re
 import json
 import math
 import sys
@@ -123,8 +125,16 @@ def main() -> None:
     if len(architect) != 1539:
         raise AssertionError("Architect plaintext length changed")
 
+    html = (ROOT / "raw/web/live/salphaseion/response.bin").read_text(encoding="utf-8")
+    textareas = re.findall(r"<textarea[^>]*>(.*?)</textarea>", html, re.S)
+    if len(textareas) != 2:
+        raise AssertionError(f"expected two SalPhaseIon textareas, got {len(textareas)}")
+    cosmic = base64.b64decode("".join(textareas[1].split()), validate=True)
+    blobs = ORACLE.primary_blobs()
+    blobs["cosmic"] = cosmic
+
     def safe_oracle(material: bytes) -> dict:
-        result = ORACLE.evaluate(material, ORACLE.primary_blobs())
+        result = ORACLE.evaluate(material, blobs)
         return {
             "direct_hit_count": len(result["direct_hits"]),
             "direct_hits": [
@@ -142,11 +152,14 @@ def main() -> None:
     oracle_results = {
         "raw_23_bytes": safe_oracle(payload),
         "46_hex_char_text": safe_oracle(selected.encode("ascii")),
+        "first_hint_answer_HASHTHETEXT": safe_oracle(b"HASHTHETEXT"),
     }
 
     report = {
         "status": "STRUCTURE_REPRODUCED",
         "oracle_results": oracle_results,
+        "cosmic_blob_length": len(cosmic),
+        "cosmic_blob_salt_hex": cosmic[8:16].hex() if cosmic[:8] == b"Salted__" else None,
         "image_size": list(image.size),
         "red_divider": {"rgb": list(RED), "y_start": red_start, "height_px": len(red_rows), "width_px": 1048},
         "grid_color_counts": {str(k): v for k, v in color_counts.items()},
