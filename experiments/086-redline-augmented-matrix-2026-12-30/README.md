@@ -41,3 +41,5 @@ Geometry note: the grid edge is resolved from the measured divider position, not
 Sampling note: classify each 3x-upscaled 75px cell by majority colour, not its centre pixel.
 
 The canonical 23-byte payload and its 46-character hex-text form are also checked against the two authenticated SalPhaseIon envelopes and exact prize/door address gates. Reports suppress all private-key bytes.
+
+Additional preregistered test: interpret the first creator hint answer literally as HASHTHETEXT and test its direct, SHA-256-hex, and SHA-256-raw forms against the small, phase-3.2, and Cosmic Duality envelopes.
