@@ -340,10 +340,13 @@ def main() -> None:
     matrixsum_key_rows = [matrixsum_key_text[i * 7:(i + 1) * 7] for i in range(7)]
     matrixsum_key_columns = ["".join(matrixsum_key_text[r * 7 + col] for r in range(7)) for col in range(7)]
     _trace_text, matrixsum_double_codes = vic_decode_trace("".join(f"{value:02d}" for value in matrixsumlist_rc))
-    matrixsum_double_code_letters = "".join(
-        (vic_decode_trace(code)[0] if len(code) == 1 else vic_decode_trace(code)[0])
-        for code in matrixsum_double_codes
-    )
+    matrixsum_double_code_letters = "".join(vic_decode_trace(code)[0] for code in matrixsum_double_codes)
+    matrixsum_key_materials = {
+        "full49": matrixsum_key_text.encode("ascii"),
+        "first25": key_half_25.encode("ascii"),
+        "last24": key_half_24.encode("ascii"),
+        "last24_then_first25": (key_half_24 + key_half_25).encode("ascii"),
+    }
     matrixsum_key_materials.update({
         "row_" + str(i + 1): key.encode("ascii") for i, key in enumerate(matrixsum_key_rows)
     })
@@ -352,12 +355,6 @@ def main() -> None:
     })
     matrixsum_key_materials["seven_double_code_letters"] = matrixsum_double_code_letters.encode("ascii")
     matrixsum_key_materials["seven_double_codes_digits"] = "".join(matrixsum_double_codes).encode("ascii")
-    matrixsum_key_materials = {
-        "full49": matrixsum_key_text.encode("ascii"),
-        "first25": key_half_25.encode("ascii"),
-        "last24": key_half_24.encode("ascii"),
-        "last24_then_first25": (key_half_24 + key_half_25).encode("ascii"),
-    }
     matrixsum_key_oracle_results = {name: safe_oracle(material) for name, material in matrixsum_key_materials.items()}
     junction_source = reinserted_texts.get("R2_junction")
     if junction_source is None or len(junction_source) != 476:
