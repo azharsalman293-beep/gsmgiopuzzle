@@ -387,7 +387,7 @@ def main():
     salphaseion_textarea = re.search(r"<textarea[^>]*>(.*?)</textarea>", salphaseion_html, re.S)
     if not salphaseion_textarea:
         raise AssertionError("missing SalPhaseIon textarea for Bifid control")
-    salphaseion_compact = "".join(salphaseion_textarea.group(1).split())
+    salphaseion_compact = "".join(salphaseion_textarea.group(1).split()).upper()
     known_bifid_tail = salphaseion_compact[195:765]
     bifid_positive_control = bifid_decode(known_bifid_tail, "DBIFHCEGA", len(known_bifid_tail))
     assert len(known_bifid_tail) == 570 and bifid_positive_control.startswith("BTCSEED")
