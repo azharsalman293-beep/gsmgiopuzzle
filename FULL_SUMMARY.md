@@ -723,3 +723,38 @@ no fitted masks, offsets, or invented zeroing criteria.
 - Exact message: `yellowblueprimesmatrixsumlistlastwordsbeforearchichoiceyinyangwewontgiveawaythepassworditsinfrontofyoureyesbutyourenotseeingitverylaststepisatruegiveawaypromised`.
 - Decoded-byte SHA-256: `ca3d8ab58d893c9a3b955adbdb4f6bf812dd86941401f2d583729e1c1e16c5f5`, matching the historical validated Discovery #62 fingerprint.
 - This proves the 161 tokens are transport-encoded message bytes, not an independent numeric operand. The 7×23 factorization of 161 does not license treating them as a numeric matrix. The final clue sequence is recovered; its operation remains unresolved.
+
+
+### Experiment 095 — 161-token numeric matrix hypothesis withdrawn
+
+- The proposed 7×23 / 23×7 numeric matrix-sum branch was closed before use. Experiment 094 recovers the full author message from the 161 bytes via per-byte bit reversal followed by reverse byte order; the values are message transport, not an independent numeric operand. PR #7 is closed as superseded. Do not run or reuse numeric sums of the 161 message bytes.
+
+### Experiment 096 — canonical 14×14 marker matrixsumlist (CI pending)
+
+- Returns to the primary 14×14 puzzle grid, not the 161-message artifact. It applies the established 24-marker spiral and first-24-prime assignment. Prime values occupy marker cells; Y=4/B=6 remain separate resistor labels, not multipliers. It emits blue, yellow and combined row/column sums, plus the two previously documented zeroing alternatives.
+- Controls require exact marker sequence `BBBBYBBBYYBBBBYBBYYBYYBY`, 15 blue / 9 yellow, blue prime sum 484, yellow prime sum 479, and combined prime-matrix total 963. Explicit zeroing variants are blue prime 5 (23 active markers) and blue primes 2+3 (22 active markers), each balancing the two colour sums to 479.
+- No modulo, text decoding, indexing into Architect, cipher or key checks. The intended use of the sum lists remains unproven.
+- Branch: `codex/experiment-096-marker-matrixsumlist-20261231`. Focused CI pending.
+
+
+#### Experiment 096 correction
+
+The first draft incorrectly multiplied prime values by the resistor labels 4/6. That interpretation is withdrawn. The corrected script stores prime p at each marker cell and keeps B=6/Y=4 separate, matching the actual 069 color-prime sums (484/479). It also records both previously identified zeroing alternatives. Await the corrected focused CI run; the earlier total 4820 belongs only to the withdrawn multiplication.
+
+
+#### Experiment 096 corrected result — CI verified
+
+- Focused run `52852741636` passed all image/grid/marker controls. Canonical 14×14 matrix, marker sequence `BBBBYBBBYYBBBBYBBYYBYYBY`, 15 blue / 9 yellow, first 24 primes, blue sum 484 and yellow sum 479 all reproduced.
+- Correct matrix values are prime p at each colored marker cell (non-markers zero); B=6/Y=4 remain separate resistor labels. Combined matrix total=963.
+- Prime-only row sums (combined): `24,68,53,71,96,156,106,31,90,114,61,43,42,8`. Column sums: `2,36,81,59,71,96,162,114,43,102,103,47,29,18`.
+- Zeroing blue prime5 (marker 3) leaves 23 active markers and balances blue/yellow to 479. Zeroing blue primes2+3 also balances but leaves22. The 23-marker variant aligns with the Architect's 23-cipher count; this is suggestive, not proof.
+- Exact report summary: `experiments/096-marker-matrixsumlist-2026-12-31/results/p01_marker_matrixsumlist_summary.json`. The earlier 4p/6p multiplication is withdrawn.
+
+
+### Experiment 097 — Chain4 plaintext and selector reproduction (CI pending)
+
+- Reconstructs the documented chain from repository sources: Cosmic[158:1327] (1169B) → drop last (1168B) → repeating XOR `b657264f2f6e6921` → Salted__ / salt `5bbd88ac32481bca` → EVP-MD5 AES-256-CBC with raw32 `E_C||E_S||E_B[:2]` (E_B[:2] read from Cosmic[64:66] = `59cc`) → 1151B.
+- Pins the 1151B plaintext SHA-256, '+' marker, exact 30-byte operand, 35×32-byte scalar blocks, 22 valid scalars and 0x77 block indices `[0,2,3,8,9,12,26]`.
+- Independently rebuilds the Bifid odd stream and extracts the 35-byte selector from prime positions 2,3,5,7 with D=00/B=01/C=10/E=11, MSB-first; requires leftover `DDDCE`.
+- Does not write plaintext, password or scalar blocks. The XOR mask remains secondary-provenance; this is a reproducibility check, not proof of author intent.
+- Branch: `codex/experiment-097-chain4-reconstruction-20261231`. Focused CI pending.
