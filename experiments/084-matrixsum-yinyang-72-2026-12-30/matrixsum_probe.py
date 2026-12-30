@@ -1,6 +1,6 @@
 """Reproduce the 14x14 matrix sums, prime-index zeroing, and 72-char Architect window."""
 from __future__ import annotations
-import hashlib, json, math, re, sys
+import base64, hashlib, json, math, re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -76,6 +76,66 @@ def candidate_texts(rows, cols, window):
         "zeroed_rows_then_window_then_zeroed_columns": rz_s + window + cz_s,
         "zeroed_columns_then_window_then_zeroed_rows": cz_s + window + rz_s,
     }
+
+def evp(password, salt, digest_name):
+    generated, block = b"", b""
+    while len(generated) < 48:
+        block = hashlib.new(digest_name, block + password + salt).digest()
+        generated += block
+    return generated[:32], generated[32:48]
+
+def decrypt_salted(blob, password, digest_name):
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+    if blob[:8] != b"Salted__" or len(blob) <= 16 or (len(blob) - 16) % 16:
+        raise ValueError("malformed Salted__ envelope")
+    key, iv = evp(password, blob[8:16], digest_name)
+    dec = Cipher(algorithms.AES(key), modes.CBC(iv)).decryptor()
+    padded = dec.update(blob[16:]) + dec.finalize()
+    pad = padded[-1]
+    if not 1 <= pad <= 16 or padded[-pad:] != bytes([pad]) * pad:
+        return None
+    return padded[:-pad]
+
+def load_primary_blobs():
+    html = (ROOT / "raw/web/live/salphaseion/response.bin").read_text(encoding="utf-8")
+    match = re.search(r"<textarea[^>]*>(.*?)</textarea>", html, re.S)
+    if not match:
+        raise AssertionError("missing primary SalPhaseIon textarea")
+    compact = "".join(match.group(1).split())
+    small = base64.b64decode(compact[895:959] + compact[999:1063], validate=True)
+    p32 = base64.b64decode(
+        "U2FsdGVkX1+0Wl49gnWTyiimluu7V3+vl7st0gUt9sWDzNLxDmlPMsDSiuW2a46z"
+        "gKlIi8aaqY5gpJPPEzW1n9n3/26qs4zstWtPKF8Zs/BTNN4IiEh4qu18mdC0NAv4",
+        validate=True,
+    )
+    assert len(small) == len(p32) == 96
+    assert small[8:16].hex() == "3ab585348552415d"
+    assert p32[8:16].hex() == "b45a5e3d827593ca"
+    return {"small": small, "p32": p32}
+
+def aes_roundtrip_control():
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+    password, salt = b"known-answer-control", b"12345678"
+    plaintext = b"GSMG verified EVP AES control"
+    pad = 16 - len(plaintext) % 16
+    padded = plaintext + bytes([pad]) * pad
+    key, iv = evp(password, salt, "sha256")
+    enc = Cipher(algorithms.AES(key), modes.CBC(iv)).encryptor()
+    blob = b"Salted__" + salt + enc.update(padded) + enc.finalize()
+    return decrypt_salted(blob, password, "sha256") == plaintext
+
+def plaintext_readings(plain):
+    readings = {}
+    if len(plain) == 32:
+        readings["raw32"] = plain
+    if len(plain) >= 32:
+        readings["first32"] = plain[:32]
+        readings["last32"] = plain[-32:]
+    readings["sha256-plaintext"] = hashlib.sha256(plain).digest()
+    if len(plain) >= 64:
+        readings["sha256-first64"] = hashlib.sha256(plain[:64]).digest()
+    return readings
+
 def main():
     matrix, rows, cols = extract_matrix()
     architect = ARCHITECT.read_text(encoding="ascii").strip()
@@ -131,6 +191,58 @@ def main():
             }
             records.append(record)
             hits.extend(found)
+    # The same explicitly listed preimages are also tested as bounded AES passwords.
+    # Address derivation for any 32-byte reading goes only through oracle_verified.
+    blobs = load_primary_blobs()
+    aes_controls = {"synthetic_EVP_AES_roundtrip": aes_roundtrip_control()}
+    assert all(aes_controls.values())
+    aes_records, aes_hits = [], []
+    aes_attempts = 0
+    for label, text in forms.items():
+        material = text.encode("ascii")
+        digest = hashlib.sha256(material).digest()
+        passwords = {
+            "direct": material,
+            "sha256-hex": digest.hex().encode("ascii"),
+            "sha256-raw": digest,
+        }
+        for password_form, password in passwords.items():
+            for blob_name, blob in blobs.items():
+                for kdf in ("sha256", "md5"):
+                    aes_attempts += 1
+                    plain = decrypt_salted(blob, password, kdf)
+                    if plain is None:
+                        continue
+                    record = {
+                        "label": label,
+                        "password_form": password_form,
+                        "blob": blob_name,
+                        "kdf": kdf,
+                        "plaintext_length": len(plain),
+                        "plaintext_sha256": hashlib.sha256(plain).hexdigest(),
+                        "printable_ratio": sum(32 <= b <= 126 for b in plain) / len(plain) if plain else 0.0,
+                        "address_readings": [],
+                    }
+                    for reading_name, scalar_bytes in plaintext_readings(plain).items():
+                        if not O.is_valid_scalar(scalar_bytes):
+                            continue
+                        addresses = O.addresses_from_material(scalar_bytes)
+                        for serialization, address in addresses.items():
+                            if address in TARGETS:
+                                hit = {
+                                    "label": label,
+                                    "password_form": password_form,
+                                    "blob": blob_name,
+                                    "kdf": kdf,
+                                    "reading": reading_name,
+                                    "kind": TARGETS[address],
+                                    "address": address,
+                                    "serialization": serialization,
+                                }
+                                record["address_readings"].append(hit)
+                                aes_hits.append(hit)
+                    aes_records.append(record)
+
     report = {
         "experiment": "matrixsum-yinyang-72-2026-12-30",
         "source_notebook_sha256": hashlib.sha256(NOTEBOOK.read_bytes()).hexdigest(),
@@ -178,11 +290,22 @@ def main():
         "candidate_forms": list(forms),
         "candidate_count": len(records),
         "hits": hits,
+        "aes": {
+            "blobs": {name: {"length": len(blob), "sha256": hashlib.sha256(blob).hexdigest(), "salt": blob[8:16].hex()} for name, blob in blobs.items()},
+            "password_forms": ["direct", "sha256-hex", "sha256-raw"],
+            "kdfs": ["sha256", "md5"],
+            "declared_attempts": len(forms) * 3 * len(blobs) * 2,
+            "executed_attempts": aes_attempts,
+            "padding_events": len(aes_records),
+            "controls": aes_controls,
+            "hits": aes_hits,
+            "records": aes_records,
+        },
         "records": records,
         "interpretation_limit": "Tests only direct SHA256/double-SHA256 readings of the listed matrix-sum and 72-character window forms."
     }
-    assert all(report["controls"].values())
+    assert all(report["controls"].values()) and aes_attempts == len(forms) * 3 * len(blobs) * 2 and all(aes_controls.values())
     (HERE / "matrixsum_report.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"]},indent=2))
+    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"aes": {"attempts":aes_attempts,"padding_events":len(aes_records),"hits":aes_hits,"controls":aes_controls}},indent=2))
 if __name__ == "__main__":
     main()
