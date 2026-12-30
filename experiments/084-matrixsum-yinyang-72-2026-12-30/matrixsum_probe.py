@@ -137,6 +137,27 @@ def plaintext_readings(plain):
         readings["sha256-first64"] = hashlib.sha256(plain[:64]).digest()
     return readings
 
+
+BIFID_ALPHABET = "ABCDEFGHIKLMNOPQRSTUVWXYZ"
+
+def bifid_decode(text, key, period):
+    square = key + "".join(ch for ch in BIFID_ALPHABET if ch not in key)
+    if len(square) != 25 or len(set(square)) != 25 or any(ch not in square for ch in text):
+        raise ValueError("input/key outside the 5x5 Bifid alphabet")
+    out = []
+    for start in range(0, len(text), period):
+        block = text[start:start + period]
+        coords = [divmod(square.index(ch), 5) for ch in block]
+        mixed = [r for r, _ in coords] + [c for _, c in coords]
+        out.extend(square[5 * mixed[2*i] + mixed[2*i+1]] for i in range(len(block)))
+    return "".join(out)
+
+def common_english_ngrams(text):
+    grams = ("THE", "AND", "ING", "ION", "YOU", "THA", "ENT", "HER",
+             "ERE", "FOR", "TER", "HAT", "TIO", "ATI", "PUZ", "KEY",
+             "BTC", "SEE", "PRI", "ATE")
+    return {g: text.count(g) for g in grams if text.count(g)}
+
 def main():
     matrix, rows, cols = extract_matrix()
     architect = ARCHITECT.read_text(encoding="ascii").strip()
@@ -360,6 +381,53 @@ def main():
                                 aes_hits.append(hit)
                     aes_records.append(record)
 
+    bifid_inputs = {
+        "one_stream_96_after_BEEEE_removal": one_stream_96,
+        "zero_stream_96_after_B_reinsertion": zero_stream_96,
+        "zero_stream_96_after_B_reinsertion_C_zero": zero_stream_96_Czero,
+    }
+    bifid_keys = ["DBIFHCEGA", "ECGAHBDIF"]
+    bifid_periods = [7, 13, 16, 23, 96]
+    bifid_records, bifid_hits = [], []
+    for input_label, ciphertext in bifid_inputs.items():
+        for key_order in bifid_keys:
+            for period in bifid_periods:
+                decoded = bifid_decode(ciphertext, key_order, period)
+                readings = {
+                    "sha256-decoded": hashlib.sha256(decoded.encode()).digest(),
+                    "double-sha256-decoded": hashlib.sha256(hashlib.sha256(decoded.encode()).digest()).digest(),
+                }
+                if len(decoded) == 32:
+                    readings["raw32-decoded"] = decoded.encode()
+                if len(decoded) >= 32:
+                    readings["first32-decoded"] = decoded[:32].encode()
+                    readings["last32-decoded"] = decoded[-32:].encode()
+                if re.fullmatch(r"[0-9A-Fa-f]{64}", decoded):
+                    readings["hex64-decoded"] = bytes.fromhex(decoded)
+                record = {
+                    "input": input_label,
+                    "key_order": key_order,
+                    "period": period,
+                    "decoded_length": len(decoded),
+                    "decoded_sha256": hashlib.sha256(decoded.encode()).hexdigest(),
+                    "common_english_ngrams": common_english_ngrams(decoded),
+                    "address_hits": [],
+                }
+                for reading_name, material in readings.items():
+                    if len(material) != 32 or not O.is_valid_scalar(material):
+                        continue
+                    for serialization, address in O.addresses_from_material(material).items():
+                        if address in TARGETS:
+                            hit = {
+                                "input": input_label, "key_order": key_order,
+                                "period": period, "reading": reading_name,
+                                "kind": TARGETS[address], "address": address,
+                                "serialization": serialization,
+                            }
+                            record["address_hits"].append(hit)
+                            bifid_hits.append(hit)
+                bifid_records.append(record)
+
     report = {
         "experiment": "matrixsum-yinyang-72-2026-12-30",
         "source_notebook_sha256": hashlib.sha256(NOTEBOOK.read_bytes()).hexdigest(),
@@ -478,6 +546,14 @@ def main():
         "candidate_forms": list(forms),
         "candidate_count": len(records),
         "hits": hits,
+        "bifid": {
+            "inputs": list(bifid_inputs),
+            "key_orders": bifid_keys,
+            "periods": bifid_periods,
+            "trial_count": len(bifid_records),
+            "hits": bifid_hits,
+            "records": bifid_records,
+        },
         "aes": {
             "blobs": {name: {"length": len(blob), "sha256": hashlib.sha256(blob).hexdigest(), "salt": blob[8:16].hex()} for name, blob in blobs.items()},
             "password_forms": ["direct", "sha256-hex", "sha256-raw"],
@@ -494,6 +570,6 @@ def main():
     }
     assert all(report["controls"].values()) and aes_attempts == len(forms) * 3 * len(blobs) * 2 and all(aes_controls.values())
     (HERE / "matrixsum_report.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"mask_split":report["mask_split"],"prime_basic_transfer":report["prime_basic_transfer"],"aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
+    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"mask_split":report["mask_split"],"prime_basic_transfer":report["prime_basic_transfer"],"bifid": {"trial_count":len(bifid_records),"hits":bifid_hits,"best_ngrams":[{"input":x["input"],"key_order":x["key_order"],"period":x["period"],"ngrams":x["common_english_ngrams"]} for x in bifid_records if x["common_english_ngrams"]]}, "aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
 if __name__ == "__main__":
     main()
