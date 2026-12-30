@@ -83,3 +83,5 @@ OpenSSL family test: 16 supported block ciphers (AES, ARIA, Camellia, 3DES, Blow
 KDF closure: repeat the 16-cipher family with standard OpenSSL PBKDF2-SHA256 at 10,000 iterations, in addition to EVP_BytesToKey MD5/SHA-256.
 
 Last-words hypothesis: the seven final words of the Phase 3.2 plaintext are AND THEY ALSO NEED FUNDS TO LIVE. Test each word and natural concatenated/spaced/reversed/interleaved forms as password material, and use the seven words as a seven-key Beaufort/Vigenere schedule on the five 476-letter reinsertion outputs.
+
+The seven-word schedule is tested in the Phase 3.2 sentence order; no alternate word order is searched unless evidence supports it.
