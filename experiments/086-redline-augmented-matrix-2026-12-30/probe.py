@@ -412,13 +412,28 @@ def main() -> None:
     matrixsum_key_materials["seven_double_code_letters"] = matrixsum_double_code_letters.encode("ascii")
     matrixsum_key_materials["seven_double_codes_digits"] = "".join(matrixsum_double_codes).encode("ascii")
     matrixsum_key_oracle_results = {name: safe_oracle(material) for name, material in matrixsum_key_materials.items()}
+    phase32_last_seven_words = ["AND", "THEY", "ALSO", "NEED", "FUNDS", "TO", "LIVE"]
+    phase32_words_concat = "".join(phase32_last_seven_words)
+    phase32_words_interleaved = "".join(word[i] for i in range(max(map(len, phase32_last_seven_words))) for word in phase32_last_seven_words if i < len(word))
     literal_instruction_materials = {
         "architect_last_token_CIAOBELLAO": b"CIAOBELLAO",
         "literal_lastwordsbeforearchichoice": b"lastwordsbeforearchichoice",
         "literal_thispassword": b"thispassword",
         "literal_matrixsumlist": b"matrixsumlist",
         "literal_enter": b"enter",
+        "last_seven_words_spaced": " ".join(phase32_last_seven_words).encode("ascii"),
+        "last_seven_words_concat": phase32_words_concat.encode("ascii"),
+        "last_seven_words_reverse": phase32_words_concat[::-1].encode("ascii"),
+        "last_seven_words_interleaved": phase32_words_interleaved.encode("ascii"),
+        "last_seven_words_initials": "".join(word[0] for word in phase32_last_seven_words).encode("ascii"),
+        "last_seven_words_finals": "".join(word[-1] for word in phase32_last_seven_words).encode("ascii"),
+        "last_phrase_they_also_need_funds_to_live": "THEYALSONEEDFUNDSTOLIVE".encode("ascii"),
+        "last_phrase_need_funds_to_live": "NEEDFUNDSTOLIVE".encode("ascii"),
+        "last_phrase_funds_to_live": "FUNDSTOLIVE".encode("ascii"),
     }
+    literal_instruction_materials.update({
+        "last_word_" + str(i + 1) + "_" + word.lower(): word.encode("ascii") for i, word in enumerate(phase32_last_seven_words)
+    })
     literal_instruction_oracle_results = {name: safe_oracle(material) for name, material in literal_instruction_materials.items()}
     openssl_cipher_names = (
         "aes-128-cbc", "aes-192-cbc", "aes-256-cbc",
@@ -504,6 +519,16 @@ def main() -> None:
                 "key_sha256": [hashlib.sha256(first_key.encode("ascii")).hexdigest(), hashlib.sha256(second_key.encode("ascii")).hexdigest()],
                 "output": english_shape(transformed),
             }
+    for rule_id, source_text in reinserted_texts.items():
+        for layout in ("interleaved", "contiguous", "block_cycle"):
+            for method in ("beaufort", "vigenere"):
+                transformed = seven_key_transform(source_text, phase32_last_seven_words, layout, method)
+                name = "/".join(("phase32_last_seven_words", rule_id, layout, method))
+                seven_password_probe_results[name] = {
+                    "source_length": len(source_text),
+                    "key_lengths": [len(word) for word in phase32_last_seven_words],
+                    "output": english_shape(transformed),
+                }
     seven_password_probe_results = {}
     for order_name, sums in (("rows_then_columns", matrixsumlist_rc), ("columns_then_rows", matrixsumlist_cr)):
         key_text = vic_decode("".join(f"{value:02d}" for value in sums))
@@ -618,6 +643,7 @@ def main() -> None:
         "half_and_better_half_two_key_tests": half_better_half_results,
         "vic_matrix_key_halves_as_materials": matrixsum_key_oracle_results,
         "literal_instruction_materials": literal_instruction_oracle_results,
+        "phase32_last_seven_words": phase32_last_seven_words,
         "openssl16_probe": openssl16_probe,
         "matrixsumlist_with_single_red_value_2": matrixsum_red_oracle_results,
         "raw_23_bytes": safe_oracle(payload),
