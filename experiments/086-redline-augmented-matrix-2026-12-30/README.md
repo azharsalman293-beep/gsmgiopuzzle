@@ -51,3 +51,5 @@ Next bounded branch: apply the already preregistered B07 reinsertion rules (8 ou
 Implementation note: load the exact eight B07 rules dynamically; no new insertion positions are introduced.
 
 Padding-only events are classified by printable-byte fraction and boundary bytes only; no plaintext or key material is emitted.
+
+The B07 password probe report records only padding quality indicators (printable fraction and boundary bytes), never decrypted plaintext.
