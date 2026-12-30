@@ -788,3 +788,12 @@ The same run now also forms the 7×5 matrix of selector residues mod5, zeroing t
 - This closes only the tested scalar-sum family; it does not close point-lift or matrixsumlist-password interpretations.
 - After zeroing invalid-x positions, the 7×5 selector-residue matrix has row sums `1,6,6,7,7,3,4`, column sums `6,11,7,3,7`, total34. Row end-pair sums are `5,9,13` around center7; column end-pair sums are `13,14` around center7.
 - These 7 row sums / 5 column sums are a concrete next candidate for `matrixsumlist`, but no password/index mapping is asserted.
+
+
+### Experiment 099 — 7×5 matrixsumlist password readings (CI pending)
+
+- Uses the 7×5 selector-residue matrix after zeroing the 13 positions aligned to invalid Chain4 x-coordinates. Seven rows are treated as candidate password strands; five columns as operation strands.
+- Tests row vectors forward/reverse (raw bytes and ASCII digits), row/column sums, Yin-Yang pair sums, flattened matrix and direct CSV/ASCII/raw serializations.
+- Reuses C04's seven fixed blobs, three established crypto forms, full positive/negative controls, plaintext gate, and verified target-address oracle. No new KDFs or offsets.
+- Candidate passwords and plaintexts are never emitted; only hashes, counts and exact target hits.
+- Branch: `codex/experiment-099-matrixsumlist-passwords-20261231`. Focused CI pending.
