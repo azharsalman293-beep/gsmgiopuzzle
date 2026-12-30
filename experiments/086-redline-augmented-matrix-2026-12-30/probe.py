@@ -136,84 +136,27 @@ def main() -> None:
 
     def safe_oracle(material: bytes) -> dict:
         result = ORACLE.evaluate(material, blobs)
+        password_forms = {
+            "direct": material,
+            "sha256-hex": hashlib.sha256(material).hexdigest().encode("ascii"),
+            "sha256-raw": hashlib.sha256(material).digest(),
+        }
+        for event in result["padding_only_events"]:
+            plain = ORACLE.decrypt(
+                blobs[event["blob"]],
+                password_forms[event["password_form"]],
+                event["kdf"],
+            )
+            printable = sum(32 <= byte <= 126 for byte in plain) / max(1, len(plain))
+            event["printable_fraction"] = round(printable, 4)
+            event["all_ascii_printable"] = all(32 <= byte <= 126 for byte in plain)
+            event["first8_hex"] = plain[:8].hex()
+            event["last8_hex"] = plain[-8:].hex()
         return {
             "direct_hit_count": len(result["direct_hits"]),
-            "direct_hits": [
-                {k: v for k, v in hit.items() if k != "key_hex"}
-                for hit in result["direct_hits"]
-            ],
+            "direct_hits": [{k: v for k, v in hit.items() if k != "key_hex"} for hit in result["direct_hits"]],
             "lock_hit_count": len(result["lock_hits"]),
-            "lock_hits": [
-                {k: v for k, v in hit.items() if k != "key_hex"}
-                for hit in result["lock_hits"]
-            ],
+            "lock_hits": [{k: v for k, v in hit.items() if k != "key_hex"} for hit in result["lock_hits"]],
             "padding_only_events": result["padding_only_events"],
         }
 
-    b07_path = ROOT / "experiments/074-oracle-recheck-2026-11-29/scripts/b07_prime_reinsertion.py"
-    spec = importlib.util.spec_from_file_location("b07_prime_reinsertion", b07_path)
-    if spec is None or spec.loader is None:
-        raise AssertionError("could not load preregistered B07 reinsertion rules")
-    b07 = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(b07)
-    tail570 = b07.load_tail570()
-    reinsertion_password_results = {}
-    for rule in b07.RULES:
-        reinserted, _offsets = rule["fn"](tail570)
-        for material_name, material in b07.materials_for(reinserted).items():
-            reinsertion_password_results[rule["id"] + "/" + material_name] = {
-                "output_length": len(reinserted),
-                "output_sha256": hashlib.sha256(reinserted.encode("ascii")).hexdigest(),
-                "material_length": len(material),
-                "material_sha256": hashlib.sha256(material).hexdigest(),
-                "oracle": safe_oracle(material),
-            }
-
-    oracle_results = {
-        "raw_23_bytes": safe_oracle(payload),
-        "46_hex_char_text": safe_oracle(selected.encode("ascii")),
-        "first_hint_answer_HASHTHETEXT": safe_oracle(b"HASHTHETEXT"),
-        "prime_reinsertion_outputs_as_passwords": reinsertion_password_results,
-        "phase1_form_answer": safe_oracle(b"theflowerblossomsthroughwhatseemstobeaconcretesurface"),
-        "phase2_answer_causality": safe_oracle(b"causality"),
-        "rabbit_url_answer": safe_oracle(b"gsmg.io/theseedisplanted"),
-    }
-
-    report = {
-        "status": "STRUCTURE_REPRODUCED",
-        "oracle_results": oracle_results,
-        "cosmic_blob_length": len(cosmic),
-        "cosmic_blob_salt_hex": cosmic[8:16].hex() if cosmic[:8] == b"Salted__" else None,
-        "image_size": list(image.size),
-        "red_divider": {"rgb": list(RED), "y_start": red_start, "height_px": len(red_rows), "width_px": 1048},
-        "grid_color_counts": {str(k): v for k, v in color_counts.items()},
-        "offwhite_cell": {"row_zero_based": 7, "col_zero_based": 4, "flat_position_1based": 103, "zeroed": True},
-        "matrix_shape": [15, 14],
-        "grid_sum_before_zeroing": base_total_unzeroed,
-        "grid_sum_after_zeroing": base_total_zeroed,
-        "red_row_sum": 28,
-        "augmented_sum": sum(flat),
-        "augmented_sum_is_prime": 919 in primes_upto(919),
-        "prime_count": len(prime_positions),
-        "prime_positions_1based": prime_positions,
-        "prime_selected_nibbles": selected,
-        "prime_selected_23_bytes_hex": payload.hex(),
-        "prime_selected_ascii_backslashreplace": payload.decode("ascii", errors="backslashreplace"),
-        "prime_selected_sha256": hashlib.sha256(payload).hexdigest(),
-        "offwhite_selected_at_prime_position_103": 103 in prime_positions and selected[prime_positions.index(103)] == "0",
-        "red_row_prime_positions": [p for p in prime_positions if 197 <= p <= 210],
-        "red_row_prime_values": [flat[p - 1] for p in prime_positions if 197 <= p <= 210],
-        "row_sums": row_sums,
-        "column_sums": col_sums,
-        "matrixsumlist_row_then_column": matrixsumlist,
-        "matrixsumlist_prime_positions_1based": list_prime_positions,
-        "matrixsumlist_prime_values": prime_list_values,
-        "architect_index_919_excerpt": architect[919:999],
-    }
-    out = Path(__file__).with_name("redline_prime_report.json")
-    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(report, indent=2))
-
-
-if __name__ == "__main__":
-    main()
