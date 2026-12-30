@@ -79,3 +79,5 @@ Final Hill layout control: treat the 476-letter reinserted source as seven inter
 Final literal-answer check: test the exact decoded SalPhaseIon words and Architect terminal token, each directly and in SHA-256 forms.
 
 OpenSSL family test: 16 supported block ciphers (AES, ARIA, Camellia, 3DES, Blowfish, CAST5, SEED) with EVP_BytesToKey MD5/SHA-256; candidates are the eight prime-reinsertion outputs, VIC 7x7 row/column/full/half materials, and exact decoded instruction strings, each direct and SHA-256-hex. A synthetic encrypt/decrypt positive control validates the wrapper. Only plaintext quality metadata is emitted.
+
+KDF closure: repeat the 16-cipher family with standard OpenSSL PBKDF2-SHA256 at 10,000 iterations, in addition to EVP_BytesToKey MD5/SHA-256.
