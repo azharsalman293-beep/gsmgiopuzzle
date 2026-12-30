@@ -669,3 +669,12 @@ no fitted masks, offsets, or invented zeroing criteria.
 - It reads only permutation, inverse-rank, and Lehmer representations, uint16 big-endian, forward/reverse; 216 attempts against the six pinned blobs with established EVP forms.
 - Controls reuse J04's blob pins, Phase-2 known-answer decrypt and planted round-trip, plus coordinate-count, bijection, inverse-rank and Lehmer round-trip assertions.
 - Branch: `codex/experiment-091-bifid-rail-permutation-20261231`. Wait for focused workflow results before interpreting the probe.
+
+
+### Experiment 091 — Bifid rail-interleaving permutation (CI verified)
+
+- Focused run `52849927339` completed successfully. Reconstructed TAIL570 and the 1,140-coordinate full-period Bifid input; confirmed the BTCSEED header, exact split-permutation bijection, inverse-rank and Lehmer round-trip. All six C03 blob pins, Phase-2 known-answer decrypt, and planted round-trip passed.
+- Six uint16-BE materials × three established password forms × six blobs × two EVP digests = 216 attempts.
+- Result: 216/216 executed, 0 valid-padding decryptions, 0 plaintext-gate passes, 0 prize hits. This closes only the exact rail-splitting permutation / inverse-rank / Lehmer forms registered in 091.
+- Report summary: `experiments/091-bifid-rail-permutation-2026-12-31/results/p01_bifid_rail_permutation_summary.json`.
+- Next route: 081/CONTINUE Branch 8(c), the LEAD91 Bifid key-square row/column geometry, without inventing a new cipher or fitted offsets.
