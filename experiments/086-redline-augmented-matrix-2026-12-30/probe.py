@@ -181,7 +181,29 @@ def main() -> None:
                 "oracle": safe_oracle(material),
             }
 
+    original_row_sums = [sum(row) for row in grid]
+    original_column_sums = [sum(grid[r][c] for r in range(14)) for c in range(14)]
+    matrixsumlist_rc = original_row_sums + original_column_sums
+    matrixsumlist_cr = original_column_sums + original_row_sums
+    matrix_prime_positions = primes_upto(28)
+    prime_sums_rc = [matrixsumlist_rc[p - 1] for p in matrix_prime_positions]
+    prime_sums_cr = [matrixsumlist_cr[p - 1] for p in matrix_prime_positions]
+    matrixsum_materials = {
+        "rows_then_columns_ascii": bytes(matrixsumlist_rc),
+        "columns_then_rows_ascii": bytes(matrixsumlist_cr),
+        "rows_then_columns_decimal": "".join(map(str, matrixsumlist_rc)).encode("ascii"),
+        "columns_then_rows_decimal": "".join(map(str, matrixsumlist_cr)).encode("ascii"),
+        "rows_then_columns_csv": ",".join(map(str, matrixsumlist_rc)).encode("ascii"),
+        "columns_then_rows_csv": ",".join(map(str, matrixsumlist_cr)).encode("ascii"),
+        "prime_sums_rows_then_columns_ascii": bytes(prime_sums_rc),
+        "prime_sums_columns_then_rows_ascii": bytes(prime_sums_cr),
+        "prime_sums_rows_then_columns_decimal": "".join(map(str, prime_sums_rc)).encode("ascii"),
+        "prime_sums_columns_then_rows_decimal": "".join(map(str, prime_sums_cr)).encode("ascii"),
+    }
+    matrixsum_oracle_results = {name: safe_oracle(material) for name, material in matrixsum_materials.items()}
+
     oracle_results = {
+        "matrixsumlist_materials": matrixsum_oracle_results,
         "raw_23_bytes": safe_oracle(payload),
         "46_hex_char_text": safe_oracle(selected.encode("ascii")),
         "first_hint_answer_HASHTHETEXT": safe_oracle(b"HASHTHETEXT"),
@@ -217,9 +239,14 @@ def main() -> None:
         "red_row_prime_values": [flat[p - 1] for p in prime_positions if 197 <= p <= 210],
         "row_sums": row_sums,
         "column_sums": col_sums,
-        "matrixsumlist_row_then_column": matrixsumlist,
-        "matrixsumlist_prime_positions_1based": list_prime_positions,
-        "matrixsumlist_prime_values": prime_list_values,
+        "matrixsumlist_row_then_column_with_red_row": matrixsumlist,
+        "original_grid_row_sums": original_row_sums,
+        "original_grid_column_sums": original_column_sums,
+        "original_grid_matrixsumlist_rows_then_columns": matrixsumlist_rc,
+        "original_grid_matrixsumlist_columns_then_rows": matrixsumlist_cr,
+        "original_grid_matrixsumlist_prime_positions_1based": matrix_prime_positions,
+        "original_grid_matrixsumlist_prime_sums_rows_then_columns": prime_sums_rc,
+        "original_grid_matrixsumlist_prime_sums_columns_then_rows": prime_sums_cr,
         "architect_index_919_excerpt": architect[919:999],
     }
     out = Path(__file__).with_name("redline_prime_report.json")
