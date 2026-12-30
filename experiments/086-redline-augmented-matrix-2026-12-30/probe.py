@@ -465,7 +465,7 @@ def main() -> None:
             if cipher not in supported:
                 openssl_unavailable.append(cipher)
                 continue
-            for kdf in ("md5", "sha256"):
+            for kdf in ("md5", "sha256", "pbkdf2-sha256"):
                 for material_name, password in openssl_passwords.items():
                     for blob_name, blob_path in blob_paths.items():
                         ok, plain = openssl_decrypt(blob_path, cipher, kdf, password)
@@ -483,7 +483,7 @@ def main() -> None:
         "unsupported_ciphers": openssl_unavailable,
         "material_count": len(openssl_materials),
         "password_forms_per_material": 2,
-        "kdf_modes": ["md5", "sha256"],
+        "kdf_modes": ["md5", "sha256", "pbkdf2-sha256 (10000 iterations)"],
         "blob_names": list(blobs.keys()),
         "padding_only_success_count": openssl_padding_only_count,
         "readable_or_keylike_events": openssl_events,
