@@ -706,3 +706,12 @@ no fitted masks, offsets, or invented zeroing criteria.
 - The creator-authenticated final ingredient order includes `matrixsumlist`, but A01 and Discoveries #27–29 state that the 161 token values are not transcribed locally. Only the count (161 = 7×23 arithmetic) and low-three-bit observation (110) were previously recorded.
 - P01 runs three Tesseract segmentation modes against the original PNG, preserving all OCR outputs and exact token disagreements. It checks count, 8-bit binary form and low-three-bit pattern, but deliberately performs no matrix arrangement, Base32, bit reversal, sum, prime, or zeroing interpretation.
 - Branch: `codex/experiment-094-hint161-transcription-20261231`. Focused OCR workflow pending.
+
+
+### Experiment 094 — 161-token source transcription recovered
+
+- Focused workflow run `52851325245` passed. Original PNG SHA-256: `5dddf73995c45497facb034e3d38d2bbbe3642603b15fce22e118d34209c0197`, dimensions 551×760.
+- Tesseract PSM 4 and PSM 11 produced exactly the same 161 eight-bit tokens. Every token ends in `110`. PSM 3 produced 160 due to one segmentation omission and is excluded from the consensus.
+- Concatenated 1,288-bit token transcription SHA-256: `f57865d4211d8541c5e6b9b3fe72831e64d7fa81d57137d928ea39b7baa5d2fc`.
+- Exact values are preserved in `experiments/094-hint161-transcription-2026-12-31/results/p01_hint161_transcription_summary.json`.
+- This recovers the source data, not its intended interpretation. The 7×23 arrangement and any matrix-sum / prime / zeroing operation remain hypotheses until supported by the creator's actual ordered instructions.
