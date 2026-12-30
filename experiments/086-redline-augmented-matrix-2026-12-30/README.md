@@ -31,3 +31,5 @@ promote the construction. A merely valid SHA-256 digest or a prime total is not
 enough. The script never prints a private key or broadcasts/submits anything.
 
 Execution note: the probe's repository-root path was corrected before the verified rerun.
+
+Geometry note: the source grid is cropped at 1047x1047; the verified red stripe follows it.
