@@ -1,6 +1,7 @@
 """Reproduce the 14x14 matrix sums, prime-index zeroing, and 72-char Architect window."""
 from __future__ import annotations
 import base64, hashlib, json, math, re, sys
+from collections import Counter
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -204,6 +205,35 @@ def main():
     zeroed_nul_chars[zero_stream_index] = "\0"
     zero_stream_nul = "".join(zeroed_nul_chars)
     zero_stream_deleted = zero_stream[:zero_stream_index] + zero_stream[zero_stream_index + 1:]
+    one_records = [{"cell": i, "letter": mask_window[i]} for i, bit in enumerate(mask) if bit == 1]
+    zero_records = [{"cell": i, "letter": mask_window[i]} for i, bit in enumerate(mask) if bit == 0]
+    surplus_records = []
+    prime_column_counts = {}
+    for col_index in sorted(PRIMES):
+        one_col = [x for x in one_records if x["cell"] % 14 + 1 == col_index and x["letter"] in "BCEG"]
+        zero_col = [x for x in zero_records if x["cell"] % 14 + 1 == col_index and x["letter"] in "BCEG"]
+        one_counts = Counter(x["letter"] for x in one_col)
+        zero_counts = Counter(x["letter"] for x in zero_col)
+        prime_column_counts[str(col_index)] = {
+            "one": dict(one_counts), "zero": dict(zero_counts),
+            "one_count": len(one_col), "zero_count": len(zero_col),
+            "count_difference": len(one_col) - len(zero_col),
+        }
+        if len(one_col) > len(zero_col):
+            for letter in "BCEG":
+                extra = max(0, one_counts[letter] - zero_counts[letter])
+                surplus_records.extend([x for x in one_col if x["letter"] == letter][:extra])
+    surplus_records.sort(key=lambda x: x["cell"])
+    surplus_letters = "".join(x["letter"] for x in surplus_records)
+    assert surplus_letters == "EBEEE" or Counter(surplus_letters) == Counter("BEEEE")
+    assert len(surplus_records) == 5
+    surplus_cells = {x["cell"] for x in surplus_records}
+    one_stream_96 = "".join(x["letter"] for x in one_records if x["cell"] not in surplus_cells)
+    moved_B = next(x for x in surplus_records if x["letter"] == "B")
+    zero_insert_position = sum(1 for x in zero_records if x["cell"] < moved_B["cell"])
+    zero_stream_96 = zero_stream[:zero_insert_position] + "B" + zero_stream[zero_insert_position:]
+    zero_stream_96_Czero = zero_stream_zeroed[:zero_insert_position] + "B" + zero_stream_zeroed[zero_insert_position:]
+    assert len(one_stream_96) == len(zero_stream_96) == len(zero_stream_96_Czero) == 96
     mask_window_zeroed = mask_window[:zero_hit["cell_index_zero_based"]] + "0" + mask_window[zero_hit["cell_index_zero_based"] + 1:]
     mask_window_nul = mask_window[:zero_hit["cell_index_zero_based"]] + "\0" + mask_window[zero_hit["cell_index_zero_based"] + 1:]
     mask_window_deleted = mask_window[:zero_hit["cell_index_zero_based"]] + mask_window[zero_hit["cell_index_zero_based"] + 1:]
@@ -215,6 +245,13 @@ def main():
         "mask_zero_stream_C_to_ascii0": zero_stream_zeroed,
         "mask_zero_stream_C_to_NUL": zero_stream_nul,
         "mask_zero_stream_C_deleted": zero_stream_deleted,
+        "one_stream_96_after_BEEEE_removal": one_stream_96,
+        "zero_stream_96_after_B_reinsertion": zero_stream_96,
+        "zero_stream_96_after_B_reinsertion_C_zero": zero_stream_96_Czero,
+        "one96_then_zero96": one_stream_96 + zero_stream_96_Czero,
+        "zero96_then_one96": zero_stream_96_Czero + one_stream_96,
+        "excess_prime_basics_BEEEE": "BEEEE",
+        "excess_prime_basics_numeric": "25555",
         "mask_window_196_original": mask_window,
         "mask_window_196_C_to_ascii0": mask_window_zeroed,
         "mask_window_196_C_to_NUL": mask_window_nul,
@@ -348,6 +385,31 @@ def main():
                 "probability_equal": balance_probability,
             },
         },
+        "prime_basic_transfer": {
+            "prime_columns_one_based": sorted(PRIMES),
+            "prime_column_counts": prime_column_counts,
+            "surplus_letters_in_row_major_order": surplus_letters,
+            "surplus_letter_multiset": dict(Counter(surplus_letters)),
+            "surplus_cells": [
+                {"row": x["cell"] // 14 + 1, "column": x["cell"] % 14 + 1,
+                 "cell_index_zero_based": x["cell"], "letter": x["letter"]}
+                for x in surplus_records
+            ],
+            "moved_B_cell": {
+                "row": moved_B["cell"] // 14 + 1,
+                "column": moved_B["cell"] % 14 + 1,
+                "cell_index_zero_based": moved_B["cell"],
+                "zero_stream_insert_position": zero_insert_position,
+            },
+            "one_stream_length_after_removal": len(one_stream_96),
+            "zero_stream_length_after_B_reinsertion": len(zero_stream_96),
+            "one_stream_96_a1z26_sum": a1sum(one_stream_96),
+            "zero_stream_96_a1z26_sum": a1sum(zero_stream_96),
+            "zero_stream_96_Czero_a1z26_sum": a1sum(zero_stream_96_Czero),
+            "one_stream_96_sha256": hashlib.sha256(one_stream_96.encode()).hexdigest(),
+            "zero_stream_96_sha256": hashlib.sha256(zero_stream_96.encode()).hexdigest(),
+            "zero_stream_96_Czero_sha256": hashlib.sha256(zero_stream_96_Czero.encode()).hexdigest(),
+        },
         "mask_split": {
             "source_window_start": 276,
             "source_window_end_exclusive": 472,
@@ -405,6 +467,9 @@ def main():
             "mask_split_a1z26_1231_1234": one_sum == 1231 and zero_sum == 1234,
             "unique_zero_stream_prime_intersection_C": len(zero_prime_hits) == 1 and zero_hit["row"] == 3 and zero_hit["column"] == 3 and zero_hit["letter"] == "C",
             "yin_yang_after_zeroing_C": a1sum(one_stream) == a1sum(zero_stream_zeroed) == 1231,
+            "prime_column_surplus_is_five": len(surplus_records) == 5,
+            "prime_column_surplus_multiset_is_BEEEE": Counter(surplus_letters) == Counter("BEEEE"),
+            "one_for_one_four_for_one_stream_lengths_96": len(one_stream_96) == len(zero_stream_96) == 96,
             "architect_window_length_72": len(window) == 72,
             "architect_choice_boundary": architect[472:489] == "TAKETHEPRIVATEKEY",
             "oracle_self_check": vectors["all_pass"],
@@ -429,6 +494,6 @@ def main():
     }
     assert all(report["controls"].values()) and aes_attempts == len(forms) * 3 * len(blobs) * 2 and all(aes_controls.values())
     (HERE / "matrixsum_report.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"mask_split":report["mask_split"],"aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
+    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"mask_split":report["mask_split"],"prime_basic_transfer":report["prime_basic_transfer"],"aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
 if __name__ == "__main__":
     main()
