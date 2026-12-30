@@ -131,6 +131,10 @@ def seven_key_transform(source: str, keys: list[str], layout: str, method: str) 
         decoded = [poly_decrypt(block, keys[i % 7], method) for i, block in enumerate(blocks)]
         return "".join(decoded)
     raise AssertionError(f"unknown seven-key layout: {layout}")
+def two_half_password_transform(source: str, first_key: str, second_key: str, method: str) -> str:
+    if len(source) != 476 or len(source[:238]) != 238 or len(source[238:]) != 238:
+        raise AssertionError("half/better-half transform requires two 238-letter halves")
+    return poly_decrypt(source[:238], first_key, method) + poly_decrypt(source[238:], second_key, method)
 def seven_key_block_transpose(source: str, keys: list[str], decrypt: bool) -> str:
     if len(source) != 476 or len(keys) != 7:
         raise AssertionError("block transpose requires 476 source letters and seven 7-letter keys")
@@ -308,6 +312,26 @@ def main() -> None:
     original_column_sums = [sum(grid[r][c] for r in range(14)) for c in range(14)]
     matrixsumlist_rc = original_row_sums + original_column_sums
     matrixsumlist_cr = original_column_sums + original_row_sums
+    half_better_half_results = {}
+    matrixsum_key_text = vic_decode("".join(f"{value:02d}" for value in matrixsumlist_rc))
+    key_half_25 = matrixsum_key_text[:25]
+    key_half_24 = matrixsum_key_text[25:]
+    junction_source = reinserted_texts.get("R2_junction")
+    if junction_source is None or len(junction_source) != 476:
+        raise AssertionError("R2_junction 476-letter source is missing")
+    for key_order, first_key, second_key in (
+        ("25_then_24", key_half_25, key_half_24),
+        ("24_then_25", key_half_24, key_half_25),
+    ):
+        for method in ("beaufort", "vigenere"):
+            transformed = two_half_password_transform(junction_source, first_key, second_key, method)
+            name = key_order + "/" + method
+            half_better_half_results[name] = {
+                "source_split": [238, 238],
+                "key_lengths": [len(first_key), len(second_key)],
+                "key_sha256": [hashlib.sha256(first_key.encode("ascii")).hexdigest(), hashlib.sha256(second_key.encode("ascii")).hexdigest()],
+                "output": english_shape(transformed),
+            }
     seven_password_probe_results = {}
     for order_name, sums in (("rows_then_columns", matrixsumlist_rc), ("columns_then_rows", matrixsumlist_cr)):
         key_text = vic_decode("".join(f"{value:02d}" for value in sums))
@@ -418,6 +442,7 @@ def main() -> None:
         "vic_matrix_keys_from_matrixsumlist": vic_matrix_keys,
         "hill_7x7_reinsertion_tests": hill_probe_results,
         "seven_intertwined_password_tests": seven_password_probe_results,
+        "half_and_better_half_two_key_tests": half_better_half_results,
         "matrixsumlist_with_single_red_value_2": matrixsum_red_oracle_results,
         "raw_23_bytes": safe_oracle(payload),
         "46_hex_char_text": safe_oracle(selected.encode("ascii")),
