@@ -147,9 +147,9 @@ def bifid_decode(text, key, period):
     out = []
     for start in range(0, len(text), period):
         block = text[start:start + period]
-        coords = [divmod(square.index(ch), 5) for ch in block]
-        mixed = [r for r, _ in coords] + [c for _, c in coords]
-        out.extend(square[5 * mixed[2*i] + mixed[2*i+1]] for i in range(len(block)))
+        flat = [coordinate for ch in block for coordinate in divmod(square.index(ch), 5)]
+        n = len(block)
+        out.extend(square[5 * flat[i] + flat[n+i]] for i in range(n))
     return "".join(out)
 
 def common_english_ngrams(text):
