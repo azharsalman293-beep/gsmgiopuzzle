@@ -47,3 +47,5 @@ Additional preregistered test: interpret the first creator hint answer literally
 The answer-too follow-up also tests only previously published answers: the phase-1 form password, causality, and the first rabbit URL, each with the oracle's direct and SHA-256 forms.
 
 Next bounded branch: apply the already preregistered B07 reinsertion rules (8 outputs x 2 exact material encodings) as direct/SHA-256 password material to the three authenticated Salted__ envelopes under the existing AES-256-CBC oracle. This is explicitly only one encryption family, not a claim to have tested the full 16.
+
+Implementation note: load the exact eight B07 rules dynamically; no new insertion positions are introduced.
