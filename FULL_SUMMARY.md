@@ -678,3 +678,11 @@ no fitted masks, offsets, or invented zeroing criteria.
 - Result: 216/216 executed, 0 valid-padding decryptions, 0 plaintext-gate passes, 0 prize hits. This closes only the exact rail-splitting permutation / inverse-rank / Lehmer forms registered in 091.
 - Report summary: `experiments/091-bifid-rail-permutation-2026-12-31/results/p01_bifid_rail_permutation_summary.json`.
 - Next route: 081/CONTINUE Branch 8(c), the LEAD91 Bifid key-square row/column geometry, without inventing a new cipher or fitted offsets.
+
+
+### Experiment 092 — Bifid square geometry (CI pending)
+
+- Following the verified negative 090 and 091 results, P01 implements 081/CONTINUE Branch 8(c): local row/column permutations of the exact LEAD91-derived 5×5 Bifid square.
+- Five row-local and five column-local permutations, inverse-ranks and Lehmer codes; forward/reverse = 12 materials. Three established password forms × six pinned blobs × two EVP digests = 432 attempts.
+- Controls assert the exact 25-letter square, all ten local permutations, inverse-ranks and Lehmer round-trips, plus J04's blob pins, Phase-2 known-answer decrypt and planted round-trip.
+- Branch: `codex/experiment-092-bifid-square-geometry-20261231`. Focused CI result pending.
