@@ -686,3 +686,16 @@ no fitted masks, offsets, or invented zeroing criteria.
 - Five row-local and five column-local permutations, inverse-ranks and Lehmer codes; forward/reverse = 12 materials. Three established password forms × six pinned blobs × two EVP digests = 432 attempts.
 - Controls assert the exact 25-letter square, all ten local permutations, inverse-ranks and Lehmer round-trips, plus J04's blob pins, Phase-2 known-answer decrypt and planted round-trip.
 - Branch: `codex/experiment-092-bifid-square-geometry-20261231`. Focused CI result pending.
+
+
+### Experiment 092 — Bifid square geometry (CI verified)
+
+- Focused run `52850259211` passed all controls: exact LEAD91 square, ten local row/column permutations, inverse-ranks and Lehmer round-trips, six blob pins, Phase-2 known-answer decrypt, and planted round-trip.
+- 432/432 attempts executed. Two valid-padding events occurred, both from `rows_lehmer/square25/forward`: (a) SHA-256-hex password / phase3.2 / EVP MD5; (b) raw-byte password / cosmic / EVP MD5. Neither passed the sustained structured plaintext gate; no prize hit.
+- Two padding events among 432 attempts is close to the random expectation 432/256 ≈ 1.69. Do not interpret these as a key. Exact event details are recorded in `experiments/092-bifid-square-geometry-2026-12-31/results/p01_bifid_square_geometry_summary.json`.
+
+### Experiment 093 — exact padding-event audit (CI pending)
+
+- Re-runs only those two exact attempts from 092, records non-sensitive plaintext gate metrics (no plaintext bytes), and checks one-byte-mutated negative diagnostics.
+- Reuses J04's six blob pins, Phase-2 known-answer decrypt and planted round-trip. No expanded candidate search.
+- Branch: `codex/experiment-093-padding-event-audit-20261231`.
