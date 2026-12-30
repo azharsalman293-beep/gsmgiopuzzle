@@ -29,3 +29,5 @@ Status: bounded structural test; no key material is emitted.
 A coherent 23-byte payload or independently corroborated second-door path would
 promote the construction. A merely valid SHA-256 digest or a prime total is not
 enough. The script never prints a private key or broadcasts/submits anything.
+
+Execution note: the probe's repository-root path was corrected before the verified rerun.
