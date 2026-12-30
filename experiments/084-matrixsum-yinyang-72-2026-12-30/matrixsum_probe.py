@@ -1,0 +1,156 @@
+"""Reproduce the 14x14 matrix sums, prime-index zeroing, and 72-char Architect window."""
+from __future__ import annotations
+import hashlib, json, re, sys
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "experiments/074-oracle-recheck-2026-11-29/scripts"))
+import oracle_verified as O
+TARGETS = {
+    "1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe": "prize-main",
+    "17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa": "prize-halving",
+    "1NULY7DhzuNvSDtPkFzNo6oRTZQWBqXNE9": "third-door",
+}
+PRIMES = {2, 3, 5, 7}
+NOTEBOOK = ROOT / "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/phase0.ipynb"
+ARCHITECT = ROOT / "experiments/069-prime-balance-2026-10-13/architect.bin"
+def extract_matrix():
+    nb = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
+    source = "".join(nb["cells"][2]["source"])
+    match = re.search(r"lines\s*=\s*'''(.*?)'''", source, re.S)
+    if not match:
+        raise AssertionError("could not locate original 14x14 transcription")
+    lines = match.group(1).strip().splitlines()
+    if len(lines) != 14 or any(len(line) != 14 for line in lines):
+        raise AssertionError("source grid is not 14x14")
+    matrix = [[1 if ch in "1b" else 0 for ch in line] for line in lines]
+    if any(ch not in "01by" for line in lines for ch in line):
+        raise AssertionError("unexpected source grid symbol")
+    rows = [sum(row) for row in matrix]
+    cols = [sum(matrix[r][c] for r in range(14)) for c in range(14)]
+    return matrix, rows, cols
+def zero_prime_slots(values):
+    return [0 if i + 1 in PRIMES else value for i, value in enumerate(values)]
+def candidate_texts(rows, cols, window):
+    rz, cz = zero_prime_slots(rows), zero_prime_slots(cols)
+    rd = [v for i, v in enumerate(rows, 1) if i not in PRIMES]
+    cd = [v for i, v in enumerate(cols, 1) if i not in PRIMES]
+    r, c = "".join(map(str, rows)), "".join(map(str, cols))
+    rz_s, cz_s = "".join(map(str, rz)), "".join(map(str, cz))
+    rd_s, cd_s = "".join(map(str, rd)), "".join(map(str, cd))
+    return {
+        "architect_last72_before_TAKE": window,
+        "row_sums_digits": r,
+        "column_sums_digits": c,
+        "row_sums_zero_prime_slots": rz_s,
+        "column_sums_zero_prime_slots": cz_s,
+        "row_sums_delete_prime_slots": rd_s,
+        "column_sums_delete_prime_slots": cd_s,
+        "rows_then_columns": r + c,
+        "columns_then_rows": c + r,
+        "zeroed_rows_then_columns": rz_s + cz_s,
+        "zeroed_columns_then_rows": cz_s + rz_s,
+        "deleted_rows_then_columns": rd_s + cd_s,
+        "deleted_columns_then_rows": cd_s + rd_s,
+        "row_sums_csv": ",".join(map(str, rows)),
+        "column_sums_csv": ",".join(map(str, cols)),
+        "zeroed_rows_csv": ",".join(map(str, rz)),
+        "zeroed_columns_csv": ",".join(map(str, cz)),
+        "window_then_zeroed_rows_then_columns": window + rz_s + cz_s,
+        "zeroed_rows_then_window_then_zeroed_columns": rz_s + window + cz_s,
+        "zeroed_columns_then_window_then_zeroed_rows": cz_s + window + rz_s,
+    }
+def main():
+    matrix, rows, cols = extract_matrix()
+    architect = ARCHITECT.read_text(encoding="ascii").strip()
+    assert architect[472:488] == "TAKETHEPRIVATEKEY"
+    window = architect[400:472]
+    assert len(window) == 72
+    rz, cz = zero_prime_slots(rows), zero_prime_slots(cols)
+    assert "".join(map(str, rows)) == "610876654997879"
+    assert "".join(map(str, cols)) == "8108108736759668"
+    assert sum(rows) == sum(cols) == 101
+    assert sum(rz) == sum(cz) == 72
+    assert sum(rows[i-1] for i in PRIMES) == 29
+    assert sum(cols[i-1] for i in PRIMES) == 29
+    vectors = O.self_check()
+    assert vectors["all_pass"]
+    k1 = O.addresses_from_material((1).to_bytes(32, "big"))
+    assert k1["compressed"] == O.K1_ADDRESS_COMPRESSED
+    assert k1["uncompressed"] == O.K1_ADDRESS_UNCOMPRESSED
+    forms = candidate_texts(rows, cols, window)
+    records, hits = [], []
+    for label, text in forms.items():
+        material = text.encode("ascii")
+        digest = hashlib.sha256(material).digest()
+        for derivation, scalar_bytes in (
+            ("sha256", digest),
+            ("double-sha256", hashlib.sha256(digest).digest()),
+        ):
+            valid = O.is_valid_scalar(scalar_bytes)
+            found = []
+            if valid:
+                addresses = O.addresses_from_material(scalar_bytes)
+                found = [
+                    {"kind": TARGETS[address], "address": address,
+                     "serialization": serialization}
+                    for serialization, address in addresses.items()
+                    if address in TARGETS
+                ]
+            record = {
+                "label": label,
+                "derivation": derivation,
+                "material_sha256": hashlib.sha256(material).hexdigest(),
+                "scalar_sha256": hashlib.sha256(scalar_bytes).hexdigest(),
+                "valid_scalar": valid,
+                "hits": found,
+            }
+            records.append(record)
+            hits.extend(found)
+    report = {
+        "experiment": "matrixsum-yinyang-72-2026-12-30",
+        "source_notebook_sha256": hashlib.sha256(NOTEBOOK.read_bytes()).hexdigest(),
+        "architect_sha256": hashlib.sha256(architect.encode()).hexdigest(),
+        "grid": {
+            "shape": [14, 14],
+            "row_sum_digits": "".join(map(str, rows)),
+            "column_sum_digits": "".join(map(str, cols)),
+            "row_sums": rows,
+            "column_sums": cols,
+            "total_ones": sum(rows),
+            "prime_positions_one_based": sorted(PRIMES),
+            "prime_slot_row_sum": sum(rows[i-1] for i in PRIMES),
+            "prime_slot_column_sum": sum(cols[i-1] for i in PRIMES),
+            "row_sum_after_zeroing": sum(rz),
+            "column_sum_after_zeroing": sum(cz),
+        },
+        "architect_window": {
+            "start_offset": 400,
+            "end_offset_exclusive": 472,
+            "length": len(window),
+            "ends_at": "TAKETHEPRIVATEKEY",
+            "window_sha256": hashlib.sha256(window.encode()).hexdigest(),
+        },
+        "controls": {
+            "source_grid_is_14x14": len(matrix) == 14 and all(len(x) == 14 for x in matrix),
+            "published_row_list_reproduced": "".join(map(str, rows)) == "610876654997879",
+            "published_column_list_reproduced": "".join(map(str, cols)) == "8108108736759668",
+            "both_pre_zero_totals_equal_101": sum(rows) == sum(cols) == 101,
+            "both_prime_slot_sums_equal_29": sum(rows[i-1] for i in PRIMES) == sum(cols[i-1] for i in PRIMES) == 29,
+            "both_post_zero_totals_equal_72": sum(rz) == sum(cz) == 72,
+            "architect_window_length_72": len(window) == 72,
+            "architect_choice_boundary": architect[472:488] == "TAKETHEPRIVATEKEY",
+            "oracle_self_check": vectors["all_pass"],
+            "k1_positive_control": True,
+        },
+        "candidate_forms": list(forms),
+        "candidate_count": len(records),
+        "hits": hits,
+        "records": records,
+        "interpretation_limit": "Tests only direct SHA256/double-SHA256 readings of the listed matrix-sum and 72-character window forms."
+    }
+    assert all(report["controls"].values())
+    (HERE / "matrixsum_report.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"]},indent=2))
+if __name__ == "__main__":
+    main()
