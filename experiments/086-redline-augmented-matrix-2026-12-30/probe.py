@@ -316,6 +316,13 @@ def main() -> None:
     matrixsum_key_text = vic_decode("".join(f"{value:02d}" for value in matrixsumlist_rc))
     key_half_25 = matrixsum_key_text[:25]
     key_half_24 = matrixsum_key_text[25:]
+    matrixsum_key_materials = {
+        "full49": matrixsum_key_text.encode("ascii"),
+        "first25": key_half_25.encode("ascii"),
+        "last24": key_half_24.encode("ascii"),
+        "last24_then_first25": (key_half_24 + key_half_25).encode("ascii"),
+    }
+    matrixsum_key_oracle_results = {name: safe_oracle(material) for name, material in matrixsum_key_materials.items()}
     junction_source = reinserted_texts.get("R2_junction")
     if junction_source is None or len(junction_source) != 476:
         raise AssertionError("R2_junction 476-letter source is missing")
@@ -443,6 +450,7 @@ def main() -> None:
         "hill_7x7_reinsertion_tests": hill_probe_results,
         "seven_intertwined_password_tests": seven_password_probe_results,
         "half_and_better_half_two_key_tests": half_better_half_results,
+        "vic_matrix_key_halves_as_materials": matrixsum_key_oracle_results,
         "matrixsumlist_with_single_red_value_2": matrixsum_red_oracle_results,
         "raw_23_bytes": safe_oracle(payload),
         "46_hex_char_text": safe_oracle(selected.encode("ascii")),
