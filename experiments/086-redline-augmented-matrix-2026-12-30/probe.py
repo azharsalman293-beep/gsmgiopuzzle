@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from collections import Counter
 from pathlib import Path
 
 from PIL import Image
@@ -59,12 +60,18 @@ def main() -> None:
     grid = []
     offwhite_positions = []
     color_counts = {}
+    cell = 75  # source rabbit image is 25px per cell, enlarged 3x
     for r in range(14):
         row = []
         for c in range(14):
-            x = int((c + 0.5) * grid_width / 14)
-            y = int((r + 0.5) * grid_width / 14)
-            rgb = image.getpixel((x, y))
+            x0, x1 = c * cell, min((c + 1) * cell, grid_width)
+            y0, y1 = r * cell, min((r + 1) * cell, grid_width)
+            counts = Counter(
+                image.getpixel((x, y))
+                for y in range(y0, y1)
+                for x in range(x0, x1)
+            )
+            rgb = counts.most_common(1)[0][0]
             if rgb not in DIGITS:
                 raise AssertionError(f"unexpected grid colour at {(r, c)}: {rgb}")
             color_counts[rgb] = color_counts.get(rgb, 0) + 1
