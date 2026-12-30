@@ -6,7 +6,7 @@ Date: 2026-12-31 · Status: **DESIGNED; CI PENDING** · Puzzle: **NOT SOLVED**
 
 Does the row/order structure measured on the 256-letter payload arise already in the two TAIL570 source rails, or does it appear only after the whole-period Bifid coordinate recombination?
 
-This is the next test after the 083 selector-carrier, alternate-key, 084 matrix-sum/72, 085 period-24, and 086 red-line/210 branches returned no exact hits. It does not repeat the cut-order test: J05/K01's D=0 relation is not treated as independent evidence because stable sorting by identical values and then deleting positions makes restriction order preservation construction-determined. K01's CI was also not clean overall.
+This is the next test after Experiment 082. It does not repeat the cut-order test: J05/K01's D=0 relation is not treated as independent evidence because stable sorting by identical values and then deleting positions makes restriction order preservation construction-determined. Earlier CI runs also report unrelated legacy control failures (G09, H03, H09); those failures must not be attributed to this probe.
 
 ## Primary construction (fixed)
 
