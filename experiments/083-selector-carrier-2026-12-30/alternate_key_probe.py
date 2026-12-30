@@ -1,6 +1,6 @@
 """Verify the only alternate 9-letter Bifid key surviving both header and 256-keep gates."""
 from __future__ import annotations
-import hashlib, itertools, json, re, sys
+import hashlib, hmac, json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,6 +26,11 @@ def decode(text, sq):
     coords = [v for c in text for v in divmod(sq.index(c), 5)]
     n = len(text)
     return "".join(sq[5*r+c] for r,c in zip(coords[:n], coords[n:]))
+
+def encode(text, sq):
+    rows, cols = zip(*(divmod(sq.index(c), 5) for c in text))
+    coordinates = rows + cols
+    return "".join(sq[5*coordinates[i]+coordinates[i+1]] for i in range(0,len(coordinates),2))
 
 def pack(bits):
     assert len(bits) % 8 == 0 and set(bits) <= {0,1}
@@ -55,7 +60,7 @@ def main():
     for key in listed:
         sq = square(key)
         decoded = decode(tail, sq)
-        assert decoded.startswith("BTCSEED") and decode(decoded, sq) == tail
+        assert decoded.startswith("BTCSEED") and encode(decoded, sq) == tail
         keep = [i for i,c in enumerate(decoded[1::2]) if c not in "IO"]
         payload = "".join(decoded[2*i+1] for i in keep)
         selector = "".join(decoded[2*i] for i in keep)
@@ -77,7 +82,7 @@ def main():
         seeds.update({name+"/complement":bytes(x^255 for x in value)
                       for name,value in list(seeds.items())})
         materials = dict(seeds)
-        materials.update({name+"/BIP32-master":hashlib.sha512(b"Bitcoin seed"+value).digest()[:32]
+        materials.update({name+"/BIP32-master":hmac.new(b"Bitcoin seed", value, hashlib.sha512).digest()[:32]
                           for name,value in seeds.items()})
         evaluations = []
         for name, material in materials.items():
