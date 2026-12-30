@@ -715,3 +715,11 @@ no fitted masks, offsets, or invented zeroing criteria.
 - Concatenated 1,288-bit token transcription SHA-256: `f57865d4211d8541c5e6b9b3fe72831e64d7fa81d57137d928ea39b7baa5d2fc`.
 - Exact values are preserved in `experiments/094-hint161-transcription-2026-12-31/results/p01_hint161_transcription_summary.json`.
 - This recovers the source data, not its intended interpretation. The 7×23 arrangement and any matrix-sum / prime / zeroing operation remain hypotheses until supported by the creator's actual ordered instructions.
+
+
+### Experiment 094 — exact creator message recovered
+
+- Updated focused run verifies the source-byte transform: reverse the eight bits inside each byte, then reverse the order of the 161 bytes.
+- Exact message: `yellowblueprimesmatrixsumlistlastwordsbeforearchichoiceyinyangwewontgiveawaythepassworditsinfrontofyoureyesbutyourenotseeingitverylaststepisatruegiveawaypromised`.
+- Decoded-byte SHA-256: `ca3d8ab58d893c9a3b955adbdb4f6bf812dd86941401f2d583729e1c1e16c5f5`, matching the historical validated Discovery #62 fingerprint.
+- This proves the 161 tokens are transport-encoded message bytes, not an independent numeric operand. The 7×23 factorization of 161 does not license treating them as a numeric matrix. The final clue sequence is recovered; its operation remains unresolved.
