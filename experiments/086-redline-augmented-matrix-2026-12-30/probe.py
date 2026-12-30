@@ -102,6 +102,31 @@ def hill_transform_a1(text: str, matrix: list[list[int]], row_vector: bool) -> s
             values = [sum(matrix[i][j] * block[j] for j in range(n)) % 26 for i in range(n)]
         out.extend(chr(((value - 1) % 26) + 65) for value in values)
     return "".join(out)
+def poly_decrypt(text: str, key: str, method: str) -> str:
+    out = []
+    for i, ch in enumerate(text):
+        value = ord(ch) - 65
+        shift = ord(key[i % len(key)]) - 65
+        plain = (shift - value) % 26 if method == "beaufort" else (value - shift) % 26
+        out.append(chr(plain + 65))
+    return "".join(out)
+
+def seven_key_transform(source: str, keys: list[str], layout: str, method: str) -> str:
+    if len(source) != 476 or len(keys) != 7:
+        raise AssertionError("seven-key transform requires 476 source letters and seven 7-letter keys")
+    if layout == "contiguous":
+        parts = [source[i * 68:(i + 1) * 68] for i in range(7)]
+        decoded = [poly_decrypt(parts[i], keys[i], method) for i in range(7)]
+        return "".join(decoded)
+    if layout == "interleaved":
+        streams = [source[i::7] for i in range(7)]
+        decoded = [poly_decrypt(streams[i], keys[i], method) for i in range(7)]
+        out = [""] * len(source)
+        for i, stream in enumerate(decoded):
+            for j, ch in enumerate(stream):
+                out[j * 7 + i] = ch
+        return "".join(out)
+    raise AssertionError(f"unknown seven-key layout: {layout}")
 def english_shape(text: str) -> dict:
     common = ("THE", "AND", "ING", "ENT", "ION", "HER", "FOR", "THA", "NTH", "INT", "ERE", "TIO", "TER", "EST", "ERS", "ATI", "HAT", "ATE", "ALL", "ETH", "HES", "VER", "HIS", "OFT", "ITH", "YOU", "WAS", "ARE", "NOT", "BUT", "HAVE", "THAT")
     hits = sum(text.count(token) for token in common)
@@ -263,6 +288,23 @@ def main() -> None:
     original_column_sums = [sum(grid[r][c] for r in range(14)) for c in range(14)]
     matrixsumlist_rc = original_row_sums + original_column_sums
     matrixsumlist_cr = original_column_sums + original_row_sums
+    seven_password_probe_results = {}
+    for order_name, sums in (("rows_then_columns", matrixsumlist_rc), ("columns_then_rows", matrixsumlist_cr)):
+        key_text = vic_decode("".join(f"{value:02d}" for value in sums))
+        row_keys = [key_text[i * 7:(i + 1) * 7] for i in range(7)]
+        column_keys = ["".join(key_text[r * 7 + col] for r in range(7)) for col in range(7)]
+        for key_orientation, keys in (("rows", row_keys), ("columns", column_keys)):
+            for rule_id, source_text in reinserted_texts.items():
+                for layout in ("interleaved", "contiguous"):
+                    for method in ("beaufort", "vigenere"):
+                        transformed = seven_key_transform(source_text, keys, layout, method)
+                        name = "/".join((order_name, key_orientation, rule_id, layout, method))
+                        seven_password_probe_results[name] = {
+                            "source_length": len(source_text),
+                            "key_lengths": [len(key) for key in keys],
+                            "key_sha256": [hashlib.sha256(key.encode("ascii")).hexdigest() for key in keys],
+                            "output": english_shape(transformed),
+                        }
     vic_matrix_keys = {}
     hill_probe_results = {}
     for order_name, sums in (("rows_then_columns", matrixsumlist_rc), ("columns_then_rows", matrixsumlist_cr)):
@@ -344,6 +386,7 @@ def main() -> None:
         "matrixsumlist_materials": matrixsum_oracle_results,
         "vic_matrix_keys_from_matrixsumlist": vic_matrix_keys,
         "hill_7x7_reinsertion_tests": hill_probe_results,
+        "seven_intertwined_password_tests": seven_password_probe_results,
         "matrixsumlist_with_single_red_value_2": matrixsum_red_oracle_results,
         "raw_23_bytes": safe_oracle(payload),
         "46_hex_char_text": safe_oracle(selected.encode("ascii")),
