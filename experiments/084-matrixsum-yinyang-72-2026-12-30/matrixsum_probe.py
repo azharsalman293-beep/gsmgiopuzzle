@@ -442,7 +442,7 @@ def main():
         "before_TAKE_196": mask_window,
     }
     for input_label, source_text in matrix_shift_inputs.items():
-        for zero_prime_slots, row_values, col_values in (
+        for zero_primes_flag, row_values, col_values in (
             (False, rows, cols),
             (True, rz, cz),
         ):
@@ -455,7 +455,7 @@ def main():
                     }
                     record = {
                         "input": input_label,
-                        "zero_prime_slots": zero_prime_slots,
+                        "zero_prime_slots": zero_primes_flag,
                         "mode": mode,
                         "sign": sign,
                         "decoded_sha256": hashlib.sha256(decoded.encode()).hexdigest(),
@@ -468,7 +468,7 @@ def main():
                         for serialization, address in O.addresses_from_material(material).items():
                             if address in TARGETS:
                                 hit = {
-                                    "input": input_label, "zero_prime_slots": zero_prime_slots,
+                                    "input": input_label, "zero_prime_slots": zero_primes_flag,
                                     "mode": mode, "sign": sign, "reading": reading_name,
                                     "kind": TARGETS[address], "address": address,
                                     "serialization": serialization,
