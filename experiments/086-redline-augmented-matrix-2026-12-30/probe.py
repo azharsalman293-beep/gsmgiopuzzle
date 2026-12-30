@@ -205,7 +205,7 @@ def openssl_decrypt(blob_path: Path, cipher: str, kdf: str, password: bytes) -> 
         command.extend(["-pbkdf2", "-iter", "10000", "-md", "sha256"])
     else:
         command.extend(["-md", kdf])
-    result = subprocess.run(command, input=password + b"\\n", capture_output=True, check=False)
+    result = subprocess.run(command, input=password + b"\n", capture_output=True, check=False)
     return result.returncode == 0, result.stdout
 
 def safe_plaintext_summary(plain: bytes) -> dict:
@@ -420,6 +420,74 @@ def main() -> None:
         "literal_enter": b"enter",
     }
     literal_instruction_oracle_results = {name: safe_oracle(material) for name, material in literal_instruction_materials.items()}
+    openssl_cipher_names = (
+        "aes-128-cbc", "aes-192-cbc", "aes-256-cbc",
+        "aes-128-ecb", "aes-192-ecb", "aes-256-ecb",
+        "aria-128-cbc", "aria-192-cbc", "aria-256-cbc",
+        "camellia-128-cbc", "camellia-192-cbc", "camellia-256-cbc",
+        "des-ede3-cbc", "bf-cbc", "cast5-cbc", "seed-cbc",
+    )
+    openssl_materials = {}
+    for rule in b07.RULES:
+        reinserted, _ = rule["fn"](tail570)
+        for material_name, material in b07.materials_for(reinserted).items():
+            openssl_materials[rule["id"] + "/" + material_name] = material
+    for name, material in matrixsum_key_materials.items():
+        openssl_materials["matrixsum/" + name] = material
+    for name, material in literal_instruction_materials.items():
+        openssl_materials["literal/" + name] = material
+    openssl_passwords = {}
+    for name, material in openssl_materials.items():
+        openssl_passwords[name + "/direct"] = material
+        openssl_passwords[name + "/sha256hex"] = hashlib.sha256(material).hexdigest().encode("ascii")
+    openssl_events = []
+    openssl_padding_only_count = 0
+    openssl_unavailable = []
+    with tempfile.TemporaryDirectory() as temp_dir:
+        temp_root = Path(temp_dir)
+        blob_paths = {}
+        for blob_name, blob_bytes in blobs.items():
+            blob_path = temp_root / (blob_name + ".bin")
+            blob_path.write_bytes(blob_bytes)
+            blob_paths[blob_name] = blob_path
+        plain_control = temp_root / "control.plain"
+        encrypted_control = temp_root / "control.enc"
+        plain_control.write_bytes(b"GSMG_OPENSSL_CONTROL_OK")
+        enc_cmd = ["openssl", "enc", "-aes-256-cbc", "-salt", "-md", "sha256", "-pass", "stdin", "-in", str(plain_control), "-out", str(encrypted_control), "-provider", "default", "-provider", "legacy"]
+        enc_result = subprocess.run(enc_cmd, input=b"control-pass\n", capture_output=True, check=False)
+        control_ok = enc_result.returncode == 0
+        if control_ok:
+            control_ok, control_plain = openssl_decrypt(encrypted_control, "aes-256-cbc", "sha256", b"control-pass")
+            control_ok = control_ok and control_plain == b"GSMG_OPENSSL_CONTROL_OK"
+        supported_text = subprocess.run(["openssl", "enc", "-list"], capture_output=True, text=True, check=False).stdout
+        supported = set(re.findall(r"-([a-zA-Z0-9-]+)", supported_text))
+        for cipher in openssl_cipher_names:
+            if cipher not in supported:
+                openssl_unavailable.append(cipher)
+                continue
+            for kdf in ("md5", "sha256"):
+                for material_name, password in openssl_passwords.items():
+                    for blob_name, blob_path in blob_paths.items():
+                        ok, plain = openssl_decrypt(blob_path, cipher, kdf, password)
+                        if not ok:
+                            continue
+                        summary = safe_plaintext_summary(plain)
+                        if summary["printable_fraction"] >= 0.70 or summary["known_marker_hits"] or summary["hex64_present"] or summary["wif_like_present"]:
+                            openssl_events.append({"cipher": cipher, "kdf": kdf, "material": material_name, "blob": blob_name, "plaintext": summary})
+                        else:
+                            openssl_padding_only_count += 1
+    openssl16_probe = {
+        "positive_control_pass": control_ok,
+        "cipher_count_requested": len(openssl_cipher_names),
+        "cipher_count_supported": len(openssl_cipher_names) - len(openssl_unavailable),
+        "unsupported_ciphers": openssl_unavailable,
+        "material_count": len(openssl_materials),
+        "password_forms_per_material": 2,
+        "kdf_modes": ["md5", "sha256"],
+        "blob_names": list(blobs.keys()),
+        "padding_only_success_count": openssl_padding_only_count,
+        "readable_or_keylike_events": openssl_events,
+    }
     junction_source = reinserted_texts.get("R2_junction")
     if junction_source is None or len(junction_source) != 476:
         raise AssertionError("R2_junction 476-letter source is missing")
@@ -550,6 +618,7 @@ def main() -> None:
         "half_and_better_half_two_key_tests": half_better_half_results,
         "vic_matrix_key_halves_as_materials": matrixsum_key_oracle_results,
         "literal_instruction_materials": literal_instruction_oracle_results,
+        "openssl16_probe": openssl16_probe,
         "matrixsumlist_with_single_red_value_2": matrixsum_red_oracle_results,
         "raw_23_bytes": safe_oracle(payload),
         "46_hex_char_text": safe_oracle(selected.encode("ascii")),
