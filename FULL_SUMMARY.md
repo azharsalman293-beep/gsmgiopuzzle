@@ -839,3 +839,11 @@ The same run now also forms the 7×5 matrix of selector residues mod5, zeroing t
 - Used 7×5 row sums to index seven Architect content words (one-based and zero-based mod7 control), and column sums modulo5 to index the five-word suffix; applied Yin-Yang first/last-letter pairs.
 - 58 distinct candidate strings across seven fixed blobs and three established forms: 1,218 declared combinations, 580 applicable attempts, 638 skips; zero plaintext-gate passes, zero scalar checks, zero target hits.
 - This closes only the tested 7×5 index/word-pair password readings.
+
+
+#### Experiment 102 result — CI verified, no decryptions
+
+- Focused run `52856805221` passed canonical 14×14 matrix reconstruction, C04 controls, and oracle self-check.
+- Tested 120 distinct strings derived from direct row/column sums and opposite-end pair sums (one-based and zero-based modulo14) indexing the Architect's last 14 words, followed by first/last-letter readings.
+- Across seven fixed blobs and three established forms: 2,520 declared combinations, 1,200 applicable attempts, 1,320 skips; zero plaintext-gate passes, zero scalar checks, zero target hits.
+- This closes only direct 14×14 matrixsumlist → last14 words → Yin-Yang password readings.
