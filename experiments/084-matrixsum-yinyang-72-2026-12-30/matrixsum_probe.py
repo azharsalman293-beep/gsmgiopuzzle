@@ -63,7 +63,7 @@ def candidate_texts(rows, cols, window):
 def main():
     matrix, rows, cols = extract_matrix()
     architect = ARCHITECT.read_text(encoding="ascii").strip()
-    assert architect[472:488] == "TAKETHEPRIVATEKEY"
+    assert architect[472:489] == "TAKETHEPRIVATEKEY"
     window = architect[400:472]
     assert len(window) == 72
     rz, cz = zero_prime_slots(rows), zero_prime_slots(cols)
@@ -139,7 +139,7 @@ def main():
             "both_prime_slot_sums_equal_29": sum(rows[i-1] for i in PRIMES) == sum(cols[i-1] for i in PRIMES) == 29,
             "both_post_zero_totals_equal_72": sum(rz) == sum(cz) == 72,
             "architect_window_length_72": len(window) == 72,
-            "architect_choice_boundary": architect[472:488] == "TAKETHEPRIVATEKEY",
+            "architect_choice_boundary": architect[472:489] == "TAKETHEPRIVATEKEY",
             "oracle_self_check": vectors["all_pass"],
             "k1_positive_control": True,
         },
