@@ -86,6 +86,14 @@ def main():
     valid_count=(len(consensus)==EXPECTED)
     low3=all(t[-3:]==LOW_BITS for t in consensus)
     eight=all(len(t)==8 and set(t)<={"0","1"} for t in consensus)
+    source_bytes=bytes(int(t,2) for t in consensus)
+    bit_reversed=bytes(int(f"{value:08b}"[::-1],2) for value in source_bytes)
+    decoded_bytes=bit_reversed[::-1]
+    decoded_message=decoded_bytes.decode("ascii")
+    expected_message=("yellowblueprimesmatrixsumlistlastwordsbeforearchichoiceyinyang"
+                      "wewontgiveawaythepassworditsinfrontofyoureyesbutyourenotseeingit"
+                      "verylaststepisatruegiveawaypromised")
+    decoded_message_exact=(decoded_message==expected_message)
     report={
         "experiment":"094-hint161-transcription-2026-12-31",
         "source_path":"raw/github/Naddiseo-gsmgio-5btc-puzzle/working/hints/2023-02-23.png",
@@ -102,6 +110,11 @@ def main():
         "mismatches_vs_consensus":mismatches,
         "candidate_transcription":consensus,
         "candidate_transcription_sha256":hashlib.sha256("".join(consensus).encode("ascii")).hexdigest(),
+        "source_bytes_sha256":hashlib.sha256(source_bytes).hexdigest(),
+        "bit_reversal_within_each_byte_then_reverse_token_order":True,
+        "decoded_message":decoded_message,
+        "decoded_message_sha256":hashlib.sha256(decoded_bytes).hexdigest(),
+        "decoded_message_exact":decoded_message_exact,
         "interpretation_limit":"OCR transcription only. Do not treat any 7x23 arrangement, Base32 reading, bit reversal, matrix sum, or prime operation as established by this report."
     }
     OUT.parent.mkdir(parents=True,exist_ok=True)
@@ -112,7 +125,7 @@ def main():
           f"psm4_11_agree={consensus_agreement} "
           f"all_modes_agree={report['all_modes_agree']} "
           f"mismatches={len(mismatches)}")
-    return 0 if consensus_agreement and valid_count and low3 and eight else 1
+    return 0 if consensus_agreement and valid_count and low3 and eight and decoded_message_exact else 1
 
 if __name__=="__main__":
     raise SystemExit(main())
