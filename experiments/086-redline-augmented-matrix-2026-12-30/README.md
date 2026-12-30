@@ -59,3 +59,5 @@ New bounded family: the original 14x14 matrix (not the speculative red-row exten
 Red-line interpretation refined: besides the speculative 15th-row diagnostic, test the red divider as one single resistor-coded value 2 appended to the original 28 row/column sums. This is the natural one-object interpretation and is separately reported.
 
 Hill test: decode the original 28-entry row/column sum stream with the exact Phase 3.2 VIC board, reshape each 49-letter output as a 7x7 matrix, and test both row/column block conventions in both directions against only the five B07 reinsertion outputs of length 476 (68 blocks of seven). Report language markers and hashes only, never transformed text.
+
+Convention control: repeat the same 7x7 Hill test with the A=1..26 letter convention (the source's a..i=1..9 notation) as well as standard A=0..25. No extra offsets or key permutations are searched.
