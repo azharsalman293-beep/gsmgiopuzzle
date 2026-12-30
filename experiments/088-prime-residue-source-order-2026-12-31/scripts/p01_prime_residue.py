@@ -84,7 +84,7 @@ def main():
     # features, preserving their within-row dependence.
     rng=np.random.default_rng(SEED)
     exceed={i:0 for i in range(len(tests))}
-    max_exceed=0
+    familywise_exceed={i:0 for i in range(len(tests))}
     obj_cache={}
     for obj,idxs in objects.items():
         chosen=[rows[i] for i in idxs]
@@ -109,17 +109,16 @@ def main():
                 stat=chi(vals,source%t["prime_modulus"])
                 trial_stats.append(stat)
                 if stat>=t["observed_chi2"]-1e-12: exceed[ti]+=1
-        if max(trial_stats)>=max(t["observed_chi2"] for t in tests)-1e-12:
-            max_exceed+=1
-    # Family-wise p for each test compares its observed statistic with the
-    # same trial's maximum over all 24 registered tests.
-    # Re-run a deterministic max-null pass for per-test adjusted values.
-    # Store global max p; it is the conservative gate for the entire family.
-    global_max=max(t["observed_chi2"] for t in tests)
+        trial_max=max(trial_stats)
+        for i,t in enumerate(tests):
+            if trial_max>=t["observed_chi2"]-1e-12:
+                familywise_exceed[i]+=1
     result=[]
     for i,t in enumerate(tests):
         result.append({**t,"exceedances":exceed[i],
-                       "p_mc":(exceed[i]+1)/(TRIALS+1)})
+                       "p_mc":(exceed[i]+1)/(TRIALS+1),
+                       "familywise_exceedances":familywise_exceed[i],
+                       "p_mc_familywise":(familywise_exceed[i]+1)/(TRIALS+1)})
     report={
       "agent":"P01","experiment":"088-prime-residue-source-order",
       "status":"REPRODUCTION_PASS","puzzle_status":"NOT_SOLVED",
@@ -131,9 +130,6 @@ def main():
                                   [0]*16+[1]*16),
         "fixed_moduli":list(PRIMES),"offset_scan":False},
       "results":result,
-      "family_max_null":{"observed_max_chi2":global_max,
-        "exceedances":max_exceed,"trials":TRIALS,
-        "p_mc":(max_exceed+1)/(TRIALS+1)},
       "interpretation_limit":"Conditional position-association diagnostics only; no plaintext, author-intent, or key claim."
     }
     assert report["controls"]["chi_square_fixture"]==8.0
