@@ -797,3 +797,11 @@ The same run now also forms the 7×5 matrix of selector residues mod5, zeroing t
 - Reuses C04's seven fixed blobs, three established crypto forms, full positive/negative controls, plaintext gate, and verified target-address oracle. No new KDFs or offsets.
 - Candidate passwords and plaintexts are never emitted; only hashes, counts and exact target hits.
 - Branch: `codex/experiment-099-matrixsumlist-passwords-20261231`. Focused CI pending.
+
+
+#### Experiment 099 result — CI verified, no decryptions
+
+- Focused run `52854800230` passed all C04 positive/negative controls and the verified oracle self-check.
+- Tested 73 distinct candidate password byte strings from the 7×5 matrix: seven rows, row/column sums, Yin-Yang pair sums, flattened matrix, and direct forward/reverse raw/ASCII/CSV forms.
+- Across seven fixed blobs and three established forms: 1,533 declared combinations, 730 applicable attempts, 803 recorded skips; zero plaintext-gate passes, zero 32-byte scalar checks, zero target hits.
+- This closes only these direct matrixsumlist password serializations. The 7×5 matrix's role is still unresolved.
