@@ -847,3 +847,12 @@ The same run now also forms the 7×5 matrix of selector residues mod5, zeroing t
 - Tested 120 distinct strings derived from direct row/column sums and opposite-end pair sums (one-based and zero-based modulo14) indexing the Architect's last 14 words, followed by first/last-letter readings.
 - Across seven fixed blobs and three established forms: 2,520 declared combinations, 1,200 applicable attempts, 1,320 skips; zero plaintext-gate passes, zero scalar checks, zero target hits.
 - This closes only direct 14×14 matrixsumlist → last14 words → Yin-Yang password readings.
+
+
+### Experiment 103 — seven-password × sixteen-survivor matrix
+
+- Focused run `52857375962` passed all controls.
+- Reproduced seven canonical password SHA-256 digests and the 16 Lucas/XOR-triangle survivors from the 28 unmarked Chain4 blocks. Direct adjacent-XOR triangle equals XOR of the 16 selected survivors.
+- Built the 7×16 matrix and tested cell XOR/add, row/column XOR/sum, Yin-Yang opposite-end pair sums/differences, and Chain4 operand none/plus/minus.
+- 549 valid scalar candidates; zero exact target-address hits.
+- This closes only those direct 7×16 matrix combination families. The 16-survivor/7-password relation remains unresolved.
