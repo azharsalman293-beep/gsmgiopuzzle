@@ -69,3 +69,5 @@ Additional schedule: cycle the seven 7-letter row/column keys over the 68 consec
 The seven-key model also tests blockwise transposition: each consecutive 7-letter source block is permuted using the corresponding row/column key, cycling through all seven keys across 68 blocks, in both directions.
 
 Half/better-half test: take the R2 junction insertion (two prime basics land on each side of the original 236/236 split), split the 476-letter result into 238/238, split the 49-letter VIC matrix key into 25/24, and test the two halves with Beaufort/Vigenere in both key orders.
+
+Direct follow-up: test the full 49-character VIC matrix key and its 25/24 halves as password material and candidate scalar derivation inputs against the three authenticated envelopes/prize checks.
