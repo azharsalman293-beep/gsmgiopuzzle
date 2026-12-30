@@ -55,25 +55,35 @@ def sequences(words,label,merged):
     add(merged,f"{label}_pairs_each_reversed","".join(p[::-1] for p in pairs))
     return pairs,initials,endings,inter
 
-def build_materials(row_pair_sums,col_pair_sums):
+def build_materials(row_sums,col_sums,row_pair_sums,col_pair_sums):
     merged={}
     for base in ("one_based_mod14","zero_based_mod14"):
         if base=="one_based_mod14":
-            rix=[(v-1)%14 for v in row_pair_sums]
-            cix=[(v-1)%14 for v in col_pair_sums]
+            idx=lambda vals:[(v-1)%14 for v in vals]
         else:
-            rix=[v%14 for v in row_pair_sums]
-            cix=[v%14 for v in col_pair_sums]
-        rw=[WORDS14[i] for i in rix]
-        cw=[WORDS14[i] for i in cix]
-        rp,ri,re,rint=sequences(rw,f"{base}_row_pairs",merged)
-        cp,ci,ce,cint=sequences(cw,f"{base}_column_pairs",merged)
-        add(merged,f"{base}_rows_then_columns_interleaved",rint+cint)
-        add(merged,f"{base}_columns_then_rows_interleaved",cint+rint)
-        add(merged,f"{base}_rows_then_columns_grouped",ri+re+ci+ce)
-        add(merged,f"{base}_columns_then_rows_grouped",ci+ce+ri+re)
+            idx=lambda vals:[v%14 for v in vals]
+        streams={
+          "direct_rows":idx(row_sums),
+          "direct_columns":idx(col_sums),
+          "paired_rows":idx(row_pair_sums),
+          "paired_columns":idx(col_pair_sums)
+        }
+        selected={}
+        for label,indices in streams.items():
+            words=[WORDS14[i] for i in indices]
+            selected[label]=words
+            sequences(words,f"{base}_{label}",merged)
+        for kind in ("direct","paired"):
+            rw=selected[f"{kind}_rows"]
+            cw=selected[f"{kind}_columns"]
+            rp,ri,re,rint=sequences(rw,f"{base}_{kind}_rows",merged)
+            cp,ci,ce,cint=sequences(cw,f"{base}_{kind}_columns",merged)
+            add(merged,f"{base}_{kind}_rows_then_columns_interleaved",rint+cint)
+            add(merged,f"{base}_{kind}_columns_then_rows_interleaved",cint+rint)
+            add(merged,f"{base}_{kind}_rows_then_columns_grouped",ri+re+ci+ce)
+            add(merged,f"{base}_{kind}_columns_then_rows_grouped",ci+ce+ri+re)
     # Direct 14-word and 14-pair controls.
-    p,i,e,inter=sequences(WORDS14,"direct_last14",merged)
+    sequences(WORDS14,"direct_last14",merged)
     return [{"labels":labels,"_password":data,"is_32byte_raw":len(data)==32}
             for data,labels in merged.items()]
 
@@ -87,7 +97,7 @@ def main():
     col_pairs=v["column_pair_sums"]
     if row_pairs!=[27,110,96,132,210,246,137] or col_pairs!=[20,65,128,157,173,139,276]:
         raise AssertionError("14x14 Yin-Yang pair-sum list drift")
-    materials=build_materials(row_pairs,col_pairs)
+    materials=build_materials(v["row_sums"],v["column_sums"],row_pairs,col_pairs)
     c04=load_module("c04_architect102",C04_SCRIPT)
     oracle=c04.load_oracle()
     streams,regions=c04.rederive_digit_streams()
@@ -131,7 +141,8 @@ def main():
                 "yellow_total":v["yellow_total"],"row_sums":v["row_sums"],
                 "column_sums":v["column_sums"],"row_pair_sums":row_pairs,
                 "column_pair_sums":col_pairs},
-      "indexing":{"primary":"one_based_mod14","control":"zero_based_mod14"},
+      "indexing":{"primary":"one_based_mod14","control":"zero_based_mod14",
+                  "streams_tested":["direct_row_sums","direct_column_sums","opposite_end_row_pair_sums","opposite_end_column_pair_sums"]},
       "candidate_material_count":len(materials),
       "candidate_materials":[{"labels":m["labels"],"length":len(m["_password"]),
                               "sha256":sha(m["_password"])} for m in materials],
@@ -143,7 +154,7 @@ def main():
                 "attempted":attempted,"skipped":skipped,"plaintext_gate_passes":len(gates),
                 "scalar_checks":scalar_checks,"target_hits":len(hits)},
       "plaintext_gate_passes":gates,"hits":hits,"attempts":attempts,
-      "interpretation_limit":"Tests only 14 opposite-end pair sums as 1-based/zero-based modulo-14 indices into the Architect's last 14 words, then first/last-letter readings and direct concatenations. No pair differences, other word windows, new KDF, arbitrary offsets or custom cipher."
+      "interpretation_limit":"Tests direct row/column sums and opposite-end pair sums as 1-based/zero-based modulo-14 indices into the Architect's last 14 words, then first/last-letter readings and direct concatenations. No pair differences, other word windows, new KDF, arbitrary offsets or custom cipher."
     }
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
