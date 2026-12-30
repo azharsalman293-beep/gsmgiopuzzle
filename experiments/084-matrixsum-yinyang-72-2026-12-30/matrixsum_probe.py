@@ -185,6 +185,27 @@ def polyalpha_encode(text, key, mode):
         out.append(chr(value + 65))
     return "".join(out)
 
+
+def matrix_caesar(text, row_shifts, col_shifts, mode, sign):
+    out = []
+    for i, ch in enumerate(text):
+        row, col = divmod(i, 14)
+        if mode == "row":
+            shift = row_shifts[row]
+        elif mode == "column":
+            shift = col_shifts[col]
+        elif mode == "row_plus_column":
+            shift = row_shifts[row] + col_shifts[col]
+        elif mode == "row_minus_column":
+            shift = row_shifts[row] - col_shifts[col]
+        else:
+            raise ValueError("unknown matrix shift mode")
+        if "A" <= ch <= "Z":
+            out.append(chr((ord(ch) - 65 + sign * shift) % 26 + 65))
+        else:
+            out.append(ch)
+    return "".join(out)
+
 def main():
     matrix, rows, cols = extract_matrix()
     architect = ARCHITECT.read_text(encoding="ascii").strip()
@@ -415,6 +436,46 @@ def main():
     known_bifid_tail = salphaseion_compact[195:765]
     bifid_positive_control = bifid_decode(known_bifid_tail, "DBIFHCEGA", len(known_bifid_tail))
     assert len(known_bifid_tail) == 570 and bifid_positive_control.startswith("BTCSEED")
+
+    matrix_shift_records, matrix_shift_hits = [], []
+    matrix_shift_inputs = {
+        "before_TAKE_196": mask_window,
+    }
+    for input_label, source_text in matrix_shift_inputs.items():
+        for zero_prime_slots, row_values, col_values in (
+            (False, rows, cols),
+            (True, rz, cz),
+        ):
+            for mode in ("row", "column", "row_plus_column", "row_minus_column"):
+                for sign in (-1, 1):
+                    decoded = matrix_caesar(source_text, row_values, col_values, mode, sign)
+                    readings = {
+                        "sha256-decoded": hashlib.sha256(decoded.encode()).digest(),
+                        "double-sha256-decoded": hashlib.sha256(hashlib.sha256(decoded.encode()).digest()).digest(),
+                    }
+                    record = {
+                        "input": input_label,
+                        "zero_prime_slots": zero_prime_slots,
+                        "mode": mode,
+                        "sign": sign,
+                        "decoded_sha256": hashlib.sha256(decoded.encode()).hexdigest(),
+                        "common_english_ngrams": common_english_ngrams(decoded),
+                        "address_hits": [],
+                    }
+                    for reading_name, material in readings.items():
+                        if not O.is_valid_scalar(material):
+                            continue
+                        for serialization, address in O.addresses_from_material(material).items():
+                            if address in TARGETS:
+                                hit = {
+                                    "input": input_label, "zero_prime_slots": zero_prime_slots,
+                                    "mode": mode, "sign": sign, "reading": reading_name,
+                                    "kind": TARGETS[address], "address": address,
+                                    "serialization": serialization,
+                                }
+                                record["address_hits"].append(hit)
+                                matrix_shift_hits.append(hit)
+                    matrix_shift_records.append(record)
 
     polyalpha_control_plain = "ATTACKATDAWN"
     polyalpha_controls = {}
@@ -648,6 +709,12 @@ def main():
         "candidate_forms": list(forms),
         "candidate_count": len(records),
         "hits": hits,
+        "matrix_caesar": {
+            "trial_count": len(matrix_shift_records),
+            "hits": matrix_shift_hits,
+            "best_ngrams": [{"mode":x["mode"],"sign":x["sign"],"zero_prime_slots":x["zero_prime_slots"],"ngrams":x["common_english_ngrams"]} for x in matrix_shift_records if x["common_english_ngrams"]],
+            "records": matrix_shift_records,
+        },
         "polyalphabetic": {
             "controls": polyalpha_controls,
             "inputs": list(cipher_inputs),
@@ -681,6 +748,6 @@ def main():
     }
     assert all(report["controls"].values()) and aes_attempts == len(forms) * 3 * len(blobs) * 2 and all(aes_controls.values())
     (HERE / "matrixsum_report.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"mask_split":report["mask_split"],"prime_basic_transfer":report["prime_basic_transfer"],"polyalphabetic": {"trial_count":len(polyalpha_records),"hits":polyalpha_hits,"controls":polyalpha_controls,"best_ngrams":[{"input":x["input"],"key":x["key"],"mode":x["mode"],"reverse":x["reverse_input"],"ngrams":x["common_english_ngrams"]} for x in polyalpha_records if x["common_english_ngrams"]]}, "bifid": {"trial_count":len(bifid_records),"hits":bifid_hits,"best_ngrams":[{"input":x["input"],"key_order":x["key_order"],"period":x["period"],"ngrams":x["common_english_ngrams"]} for x in bifid_records if x["common_english_ngrams"]]}, "aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
+    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"mask_split":report["mask_split"],"prime_basic_transfer":report["prime_basic_transfer"],"matrix_caesar": {"trial_count":len(matrix_shift_records),"hits":matrix_shift_hits,"best_ngrams":[{"mode":x["mode"],"sign":x["sign"],"zero_prime_slots":x["zero_prime_slots"],"ngrams":x["common_english_ngrams"]} for x in matrix_shift_records if x["common_english_ngrams"]]}, "polyalphabetic": {"trial_count":len(polyalpha_records),"hits":polyalpha_hits,"controls":polyalpha_controls,"best_ngrams":[{"input":x["input"],"key":x["key"],"mode":x["mode"],"reverse":x["reverse_input"],"ngrams":x["common_english_ngrams"]} for x in polyalpha_records if x["common_english_ngrams"]]}, "bifid": {"trial_count":len(bifid_records),"hits":bifid_hits,"best_ngrams":[{"input":x["input"],"key_order":x["key_order"],"period":x["period"],"ngrams":x["common_english_ngrams"]} for x in bifid_records if x["common_english_ngrams"]]}, "aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
 if __name__ == "__main__":
     main()
