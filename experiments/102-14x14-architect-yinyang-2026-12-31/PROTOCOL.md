@@ -10,7 +10,7 @@ The canonical 14×14 yellow/blue prime matrix, after zeroing blue prime5, has 23
 The Architect transcript's last 14 words before the two-door choice are:
 `fundamental flaw is ultimately expressed and the anomaly revealed as both beginning and end`.
 
-This gives 14 pair sums for 14 words. Use modulo14 indexing; one-based is primary because creator hints specify 1-indexed prime positions. Zero-based is a control. For each selected word, take first and last letters (Yin-Yang).
+This gives 14 pair sums for 14 words. Test both direct 14-value row/column lists and the 14 opposite-end pair sums as modulo14 indices. One-based is primary because creator hints specify 1-indexed prime positions; zero-based is a control. For each selected word, take first and last letters (Yin-Yang).
 
 ## Candidate passwords and controls
 Test individual selected words and letter pairs, row/column pair sequences, initials, endings, interleaved and grouped sequences, reversals, and direct 14-word controls against C04's seven fixed blobs with the three established crypto forms and full positive/negative controls. No new KDF or arbitrary offsets.
