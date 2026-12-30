@@ -633,3 +633,24 @@ final encrypted blobs, using the corrected registry slice [195,765] and
 preserving the creator's ingredient order. Any new prime/zeroing operation
 must be derived from a new primary clue and preregistered before testing;
 no fitted masks, offsets, or invented zeroing criteria.
+
+
+### Experiment 090 — selector rail as an order carrier (CI pending)
+
+- The 081 continuation tree's Branch 8(a) identifies the selector rail's own
+  within-position order structure as the next primary object. The 072 prime
+  bit-selector family and the earlier 24 stable bucket routes are distinct
+  and are not repeated.
+- P01 constructs the canonical B/C/D/E selector (256 positions), stable-sorts
+  original indices by (B<C<D<E, original index), and reads only the resulting
+  permutation, inverse-rank, and Lehmer representations, forward and reverse.
+- Six materials × three established password forms × six C03-pinned blobs ×
+  two already-established EVP digests = 216 attempts. The script reuses the
+  081/J04 verified reconstruction, blob pins, Phase-2 known-answer control,
+  and planted round-trip control; it adds permutation/Lehmer/rank inverse
+  checks. No new cipher, KDF, offset, mask, or EC implementation.
+- Branch: `codex/experiment-090-selector-order-carrier-20261231`.
+  Workflow execution is triggered by the CI update; do not claim a result
+  until the report is generated and the controls pass.
+- If negative with controls passing, proceed to 081/CONTINUE Branch 8(b):
+  the Bifid rail-interleaving permutation, then 8(c) key-square geometry.
