@@ -758,3 +758,11 @@ The first draft incorrectly multiplied prime values by the resistor labels 4/6. 
 - Independently rebuilds the Bifid odd stream and extracts the 35-byte selector from prime positions 2,3,5,7 with D=00/B=01/C=10/E=11, MSB-first; requires leftover `DDDCE`.
 - Does not write plaintext, password or scalar blocks. The XOR mask remains secondary-provenance; this is a reproducibility check, not proof of author intent.
 - Branch: `codex/experiment-097-chain4-reconstruction-20261231`. Focused CI pending.
+
+
+### Experiment 097 — Chain4 plaintext and selector reproduced (CI verified)
+
+- Focused run `52853624454` passed. Cosmic 1327B → slice `[158:1327]` 1169B → drop-last 1168B → repeating XOR `b657264f2f6e6921` → Salted__ salt `5bbd88ac32481bca` → raw32 `E_C||E_S||E_B[:2]` with E_B[:2]=`59cc`, EVP-MD5 AES-256-CBC/PKCS#7.
+- Recovered plaintext length1151 and SHA-256 `e4269ed5fbb202a81e5e1aa6b5190fdd1ea126b2c8547ea7cdbdf45387ea135b`; marker `+`; 30-byte operand hash pinned; 35×32-byte candidate-x blocks; 22/35 valid secp256k1 x-coordinates; 0x77 blocks `[0,2,3,8,9,12,26]`.
+- Independently rebuilt the Bifid odd stream and extracted the 35-byte selector using prime positions 2,3,5,7 and D=00/B=01/C=10/E=11, MSB-first. Selector hex `be64aa422c6ae065f5dd0ba67b5c67ded6a0af80865b0d1bbbc7ae2140bebab7a0804b`; SHA-256 `3d93078c454bacb3a96c046f44053d18b99cfb8932579a4756e6417fa5f1dd20`; leftover `DDDCE`.
+- This is a reproduction of a documented chain; XOR mask provenance remains secondary. No final key or point-operation schedule has been verified.
