@@ -740,3 +740,12 @@ no fitted masks, offsets, or invented zeroing criteria.
 #### Experiment 096 correction
 
 The first draft incorrectly multiplied prime values by the resistor labels 4/6. That interpretation is withdrawn. The corrected script stores prime p at each marker cell and keeps B=6/Y=4 separate, matching the actual 069 color-prime sums (484/479). It also records both previously identified zeroing alternatives. Await the corrected focused CI run; the earlier total 4820 belongs only to the withdrawn multiplication.
+
+
+#### Experiment 096 corrected result — CI verified
+
+- Focused run `52852741636` passed all image/grid/marker controls. Canonical 14×14 matrix, marker sequence `BBBBYBBBYYBBBBYBBYYBYYBY`, 15 blue / 9 yellow, first 24 primes, blue sum 484 and yellow sum 479 all reproduced.
+- Correct matrix values are prime p at each colored marker cell (non-markers zero); B=6/Y=4 remain separate resistor labels. Combined matrix total=963.
+- Prime-only row sums (combined): `24,68,53,71,96,156,106,31,90,114,61,43,42,8`. Column sums: `2,36,81,59,71,96,162,114,43,102,103,47,29,18`.
+- Zeroing blue prime5 (marker 3) leaves 23 active markers and balances blue/yellow to 479. Zeroing blue primes2+3 also balances but leaves22. The 23-marker variant aligns with the Architect's 23-cipher count; this is suggestive, not proof.
+- Exact report summary: `experiments/096-marker-matrixsumlist-2026-12-31/results/p01_marker_matrixsumlist_summary.json`. The earlier 4p/6p multiplication is withdrawn.
