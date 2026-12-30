@@ -204,6 +204,9 @@ def main():
     zeroed_nul_chars[zero_stream_index] = "\0"
     zero_stream_nul = "".join(zeroed_nul_chars)
     zero_stream_deleted = zero_stream[:zero_stream_index] + zero_stream[zero_stream_index + 1:]
+    mask_window_zeroed = mask_window[:zero_hit["cell_index_zero_based"]] + "0" + mask_window[zero_hit["cell_index_zero_based"] + 1:]
+    mask_window_nul = mask_window[:zero_hit["cell_index_zero_based"]] + "\\0" + mask_window[zero_hit["cell_index_zero_based"] + 1:]
+    mask_window_deleted = mask_window[:zero_hit["cell_index_zero_based"]] + mask_window[zero_hit["cell_index_zero_based"] + 1:]
     assert one_sum == 1231 and zero_sum == 1234
     assert a1sum(zero_stream_zeroed) == a1sum(zero_stream_deleted) == 1231
     forms.update({
@@ -212,6 +215,10 @@ def main():
         "mask_zero_stream_C_to_ascii0": zero_stream_zeroed,
         "mask_zero_stream_C_to_NUL": zero_stream_nul,
         "mask_zero_stream_C_deleted": zero_stream_deleted,
+        "mask_window_196_original": mask_window,
+        "mask_window_196_C_to_ascii0": mask_window_zeroed,
+        "mask_window_196_C_to_NUL": mask_window_nul,
+        "mask_window_196_C_deleted": mask_window_deleted,
         "mask_one_then_zero_stream_C_to_ascii0": one_stream + zero_stream_zeroed,
         "mask_zero_stream_C_to_ascii0_then_one": zero_stream_zeroed + one_stream,
         "mask_one_then_zero_stream_C_deleted": one_stream + zero_stream_deleted,
@@ -358,6 +365,10 @@ def main():
             "prime_basic_letters_in_one_stream_intersections": one_prime_hits,
             "prime_basic_letters_in_zero_stream_intersections": zero_prime_hits,
             "zero_stream_position_zero_based": zero_stream_index,
+            "source_window_zero_position_zero_based": zero_hit["cell_index_zero_based"],
+            "source_window_zeroed_sha256": hashlib.sha256(mask_window_zeroed.encode()).hexdigest(),
+            "source_window_nul_sha256": hashlib.sha256(mask_window_nul.encode()).hexdigest(),
+            "source_window_deleted_sha256": hashlib.sha256(mask_window_deleted.encode()).hexdigest(),
             "zeroed_character": "C",
             "zeroed_character_a1z26": 3,
             "zero_stream_a1z26_sum_after_zero": a1sum(zero_stream_zeroed),
