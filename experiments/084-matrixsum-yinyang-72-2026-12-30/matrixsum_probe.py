@@ -494,7 +494,16 @@ def main():
         "one_stream_96_after_BEEEE_removal": one_stream_96,
         "zero_stream_96_after_B_reinsertion": zero_stream_96,
     }
-    polyalpha_keys = ["BEEEE", "THEMATRIXHASYOU"]
+    row_sum_key = "".join(chr(64 + value) for value in rows)
+    col_sum_key = "".join(chr(64 + value) for value in cols)
+    row_sum_key_prime_zero = "".join("A" if i + 1 in PRIMES else chr(64 + value) for i, value in enumerate(rows))
+    col_sum_key_prime_zero = "".join("A" if i + 1 in PRIMES else chr(64 + value) for i, value in enumerate(cols))
+    polyalpha_keys = [
+        "BEEEE", "THEMATRIXHASYOU",
+        row_sum_key, col_sum_key,
+        row_sum_key_prime_zero, col_sum_key_prime_zero,
+        row_sum_key + col_sum_key, col_sum_key + row_sum_key,
+    ]
     polyalpha_records, polyalpha_hits = [], []
     for input_label, ciphertext in cipher_inputs.items():
         normalized = re.sub(r"[^A-Z]", "", ciphertext.upper())
@@ -722,6 +731,10 @@ def main():
             "controls": polyalpha_controls,
             "inputs": list(cipher_inputs),
             "keys": polyalpha_keys,
+            "row_sum_key": row_sum_key,
+            "column_sum_key": col_sum_key,
+            "row_sum_key_prime_zero": row_sum_key_prime_zero,
+            "column_sum_key_prime_zero": col_sum_key_prime_zero,
             "trial_count": len(polyalpha_records),
             "hits": polyalpha_hits,
             "records": polyalpha_records,
