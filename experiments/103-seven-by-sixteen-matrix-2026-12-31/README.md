@@ -27,3 +27,16 @@ This yields 7 row outputs + 16 column outputs = 23 base candidates per matrix fa
 Use the verified Bitcoin address oracle. Candidate scalars, raw password digests, Chain4 blocks, and operand are never emitted; reports contain only SHA-256 fingerprints, counts and target-hit metadata. The canonical seven-token XOR prefix and XOR-triangle/Lucas identity are asserted as controls.
 
 No arbitrary offsets, KDFs, block reorderings or private-key output.
+
+
+## Result — focused CI run 52857375962
+
+<badge color="success">Reproduction and controls passed</badge>
+
+- Seven canonical password digests and 16 XOR-triangle survivors produced a 7×16 matrix.
+- 28 unmarked blocks and 16 Lucas survivors were reproduced exactly; repeated adjacent-XOR triangle equals XOR of the 16 selected survivors.
+- Tested 549 candidate scalars across cell XOR/add, row/column XOR/sum, Yin-Yang opposite-end pair sums/differences, and operand none/plus/minus.
+- All 549 were valid scalar-domain candidates; zero matched the target address.
+- The canonical seven-token XOR prefix was verified as `a795de11`; no key or candidate scalar was emitted.
+
+This closes only the tested 7×16 matrix-combination families. The combine function remains unresolved.
