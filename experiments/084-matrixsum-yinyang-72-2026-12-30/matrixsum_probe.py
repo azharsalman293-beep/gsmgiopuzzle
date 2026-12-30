@@ -418,6 +418,7 @@ def main():
                     readings["hex64-decoded"] = bytes.fromhex(decoded)
                 record = {
                     "input": input_label,
+                    "input_metadata": bifid_input_metadata[input_label],
                     "key_order": key_order,
                     "period": period,
                     "decoded_length": len(decoded),
@@ -562,7 +563,7 @@ def main():
         "hits": hits,
         "bifid": {
             "positive_control": {"known_tail_length": len(known_bifid_tail), "decoded_prefix": bifid_positive_control[:7], "passed": bifid_positive_control.startswith("BTCSEED")},
-            "inputs": list(bifid_inputs),
+            "inputs": bifid_input_metadata,
             "key_orders": bifid_keys,
             "periods": bifid_periods,
             "trial_count": len(bifid_records),
