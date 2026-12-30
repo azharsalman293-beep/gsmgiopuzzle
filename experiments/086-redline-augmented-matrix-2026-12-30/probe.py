@@ -153,6 +153,9 @@ def main() -> None:
         "raw_23_bytes": safe_oracle(payload),
         "46_hex_char_text": safe_oracle(selected.encode("ascii")),
         "first_hint_answer_HASHTHETEXT": safe_oracle(b"HASHTHETEXT"),
+        "phase1_form_answer": safe_oracle(b"theflowerblossomsthroughwhatseemstobeaconcretesurface"),
+        "phase2_answer_causality": safe_oracle(b"causality"),
+        "rabbit_url_answer": safe_oracle(b"gsmg.io/theseedisplanted"),
     }
 
     report = {
