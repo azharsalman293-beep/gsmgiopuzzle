@@ -38,6 +38,68 @@ def primes_upto(n: int) -> list[int]:
 
 
 
+
+def vic_decode(digits: str) -> str:
+    alphabet = "FUBCDORA.LETHINGKYMVPS.JQZXW"
+    row_digits = ("1", "4")
+    top_digits = [str(v) for v in range(10) if str(v) not in row_digits]
+    table = {digit: alphabet[i] for i, digit in enumerate(top_digits)}
+    for row, prefix in enumerate(row_digits):
+        for value in range(10):
+            table[prefix + str(value)] = alphabet[8 + row * 10 + value]
+    out = []
+    i = 0
+    while i < len(digits):
+        width = 2 if digits[i] in row_digits else 1
+        code = digits[i:i + width]
+        if len(code) != width or code not in table:
+            raise AssertionError(f"invalid VIC code at {i}: {code}")
+        out.append(table[code])
+        i += width
+    return "".join(out)
+
+def matrix_inverse_mod(matrix: list[list[int]], modulus: int) -> list[list[int]] | None:
+    n = len(matrix)
+    aug = [list(row) + [int(i == j) for j in range(n)] for i, row in enumerate(matrix)]
+    for col in range(n):
+        pivot = next((r for r in range(col, n) if math.gcd(aug[r][col], modulus) == 1), None)
+        if pivot is None:
+            return None
+        aug[col], aug[pivot] = aug[pivot], aug[col]
+        inv = pow(aug[col][col], -1, modulus)
+        aug[col] = [(value * inv) % modulus for value in aug[col]]
+        for r in range(n):
+            if r == col:
+                continue
+            factor = aug[r][col]
+            aug[r] = [(aug[r][j] - factor * aug[col][j]) % modulus for j in range(2 * n)]
+    return [row[n:] for row in aug]
+
+def hill_transform(text: str, matrix: list[list[int]], row_vector: bool) -> str:
+    n = len(matrix)
+    if len(text) % n:
+        raise AssertionError(f"Hill input length {len(text)} is not divisible by {n}")
+    out = []
+    for start in range(0, len(text), n):
+        block = [ord(ch) - 65 for ch in text[start:start + n]]
+        if row_vector:
+            values = [sum(block[i] * matrix[i][j] for i in range(n)) % 26 for j in range(n)]
+        else:
+            values = [sum(matrix[i][j] * block[j] for j in range(n)) % 26 for i in range(n)]
+        out.extend(chr(value + 65) for value in values)
+    return "".join(out)
+
+def english_shape(text: str) -> dict:
+    common = ("THE", "AND", "ING", "ENT", "ION", "HER", "FOR", "THA", "NTH", "INT", "ERE", "TIO", "TER", "EST", "ERS", "ATI", "HAT", "ATE", "ALL", "ETH", "HES", "VER", "HIS", "OFT", "ITH", "YOU", "WAS", "ARE", "NOT", "BUT", "HAVE", "THAT")
+    hits = sum(text.count(token) for token in common)
+    markers = ("PRIVATEKEY", "HALFBETTERHALF", "SEVEN", "PASSWORD", "SOURCE", "REINSERT", "PRIME", "BTCSEED", "YOUWON", "CIAOBELLAO", "FUNDSTOLIVE")
+    return {
+        "trigram_hits": hits,
+        "trigram_rate": round(hits / max(1, len(text) - 2), 5),
+        "known_marker_hits": [marker for marker in markers if marker in text],
+        "sha256": hashlib.sha256(text.encode("ascii")).hexdigest(),
+    }
+
 def main() -> None:
     image = Image.open(IMAGE).convert("RGB")
     if image.size != (1048, 1556):
@@ -170,8 +232,11 @@ def main() -> None:
     spec.loader.exec_module(b07)
     tail570 = b07.load_tail570()
     reinsertion_password_results = {}
+    reinserted_texts = {}
     for rule in b07.RULES:
         reinserted, _offsets = rule["fn"](tail570)
+        if len(reinserted) == 476:
+            reinserted_texts[rule["id"]] = reinserted.upper()
         for material_name, material in b07.materials_for(reinserted).items():
             reinsertion_password_results[rule["id"] + "/" + material_name] = {
                 "output_length": len(reinserted),
