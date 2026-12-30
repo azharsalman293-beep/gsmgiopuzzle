@@ -205,7 +205,7 @@ def main():
     zero_stream_nul = "".join(zeroed_nul_chars)
     zero_stream_deleted = zero_stream[:zero_stream_index] + zero_stream[zero_stream_index + 1:]
     mask_window_zeroed = mask_window[:zero_hit["cell_index_zero_based"]] + "0" + mask_window[zero_hit["cell_index_zero_based"] + 1:]
-    mask_window_nul = mask_window[:zero_hit["cell_index_zero_based"]] + "\\0" + mask_window[zero_hit["cell_index_zero_based"] + 1:]
+    mask_window_nul = mask_window[:zero_hit["cell_index_zero_based"]] + "\0" + mask_window[zero_hit["cell_index_zero_based"] + 1:]
     mask_window_deleted = mask_window[:zero_hit["cell_index_zero_based"]] + mask_window[zero_hit["cell_index_zero_based"] + 1:]
     assert one_sum == 1231 and zero_sum == 1234
     assert a1sum(zero_stream_zeroed) == a1sum(zero_stream_deleted) == 1231
