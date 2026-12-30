@@ -89,6 +89,19 @@ def hill_transform(text: str, matrix: list[list[int]], row_vector: bool) -> str:
         out.extend(chr(value + 65) for value in values)
     return "".join(out)
 
+def hill_transform_a1(text: str, matrix: list[list[int]], row_vector: bool) -> str:
+    n = len(matrix)
+    if len(text) % n:
+        raise AssertionError(f"Hill A=1 input length {len(text)} is not divisible by {n}")
+    out = []
+    for start in range(0, len(text), n):
+        block = [(ord(ch) - 64) % 26 for ch in text[start:start + n]]
+        if row_vector:
+            values = [sum(block[i] * matrix[i][j] for i in range(n)) % 26 for j in range(n)]
+        else:
+            values = [sum(matrix[i][j] * block[j] for j in range(n)) % 26 for i in range(n)]
+        out.extend(chr(((value - 1) % 26) + 65) for value in values)
+    return "".join(out)
 def english_shape(text: str) -> dict:
     common = ("THE", "AND", "ING", "ENT", "ION", "HER", "FOR", "THA", "NTH", "INT", "ERE", "TIO", "TER", "EST", "ERS", "ATI", "HAT", "ATE", "ALL", "ETH", "HES", "VER", "HIS", "OFT", "ITH", "YOU", "WAS", "ARE", "NOT", "BUT", "HAVE", "THAT")
     hits = sum(text.count(token) for token in common)
@@ -260,21 +273,37 @@ def main() -> None:
         key_matrix = [[ord(key_text[r * 7 + c]) - 65 for c in range(7)] for r in range(7)]
         inverse = matrix_inverse_mod(key_matrix, 26)
         vic_matrix_keys[order_name] = {"digits": digit_stream, "key_text": key_text, "shape": [7, 7], "invertible_mod26": inverse is not None}
-        if inverse is None:
-            continue
-        for rule_id, source_text in reinserted_texts.items():
-            for transform_name, transform_matrix, row_vector in (
-                ("decrypt_column_vector", inverse, False),
-                ("decrypt_row_vector", inverse, True),
-                ("encrypt_column_vector", key_matrix, False),
-                ("encrypt_row_vector", key_matrix, True),
-            ):
-                transformed = hill_transform(source_text, transform_matrix, row_vector)
-                hill_probe_results[order_name + "/" + rule_id + "/" + transform_name] = {
-                    "source_length": len(source_text),
-                    "source_sha256": hashlib.sha256(source_text.encode("ascii")).hexdigest(),
-                    "output": english_shape(transformed),
-                }
+        if inverse is not None:
+            for rule_id, source_text in reinserted_texts.items():
+                for transform_name, transform_matrix, row_vector in (
+                    ("A0_decrypt_column_vector", inverse, False),
+                    ("A0_decrypt_row_vector", inverse, True),
+                    ("A0_encrypt_column_vector", key_matrix, False),
+                    ("A0_encrypt_row_vector", key_matrix, True),
+                ):
+                    transformed = hill_transform(source_text, transform_matrix, row_vector)
+                    hill_probe_results[order_name + "/" + rule_id + "/" + transform_name] = {
+                        "source_length": len(source_text),
+                        "source_sha256": hashlib.sha256(source_text.encode("ascii")).hexdigest(),
+                        "output": english_shape(transformed),
+                    }
+        key_matrix_a1 = [[(ord(key_text[r * 7 + c]) - 64) % 26 for c in range(7)] for r in range(7)]
+        inverse_a1 = matrix_inverse_mod(key_matrix_a1, 26)
+        vic_matrix_keys[order_name]["A1_invertible_mod26"] = inverse_a1 is not None
+        if inverse_a1 is not None:
+            for rule_id, source_text in reinserted_texts.items():
+                for transform_name, transform_matrix, row_vector in (
+                    ("A1_decrypt_column_vector", inverse_a1, False),
+                    ("A1_decrypt_row_vector", inverse_a1, True),
+                    ("A1_encrypt_column_vector", key_matrix_a1, False),
+                    ("A1_encrypt_row_vector", key_matrix_a1, True),
+                ):
+                    transformed = hill_transform_a1(source_text, transform_matrix, row_vector)
+                    hill_probe_results[order_name + "/" + rule_id + "/" + transform_name] = {
+                        "source_length": len(source_text),
+                        "source_sha256": hashlib.sha256(source_text.encode("ascii")).hexdigest(),
+                        "output": english_shape(transformed),
+                    }
 
     matrix_prime_positions = primes_upto(28)
     prime_sums_rc = [matrixsumlist_rc[p - 1] for p in matrix_prime_positions]
