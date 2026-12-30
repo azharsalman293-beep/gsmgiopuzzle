@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 IMAGE = ROOT / "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/puzzle.png"
 ARCHITECT = ROOT / "experiments/069-prime-balance-2026-10-13/architect.bin"
 
@@ -29,11 +29,6 @@ def primes_upto(n: int) -> list[int]:
             out.append(value)
     return out
 
-
-def b58_address(private_key: bytes, compressed: bool) -> str:
-    # Not used to print or export a key; retained only for an optional exact
-    # address gate if the 23-byte payload's SHA-256 is tested later.
-    raise NotImplementedError
 
 
 def main() -> None:
