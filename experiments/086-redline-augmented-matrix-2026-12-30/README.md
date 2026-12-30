@@ -55,3 +55,5 @@ Padding-only events are classified by printable-byte fraction and boundary bytes
 The B07 password probe report records only padding quality indicators (printable fraction and boundary bytes), never decrypted plaintext.
 
 New bounded family: the original 14x14 matrix (not the speculative red-row extension) is summed by rows and columns; both list orders, ASCII-byte, decimal, CSV, and 1-based prime-index subsets are tested against the same three envelopes.
+
+Red-line interpretation refined: besides the speculative 15th-row diagnostic, test the red divider as one single resistor-coded value 2 appended to the original 28 row/column sums. This is the natural one-object interpretation and is separately reported.
