@@ -1,0 +1,32 @@
+name: Experiment 095 — matrixsumlist 161 grid
+
+on:
+  push:
+    paths:
+      - ".github/workflows/experiment-095.yml"
+      - "experiments/095-matrixsumlist-161-grid-2026-12-31/**"
+      - "experiments/094-hint161-transcription-2026-12-31/results/p01_hint161_transcription_summary.json"
+  pull_request:
+    paths:
+      - ".github/workflows/experiment-095.yml"
+      - "experiments/095-matrixsumlist-161-grid-2026-12-31/**"
+      - "experiments/094-hint161-transcription-2026-12-31/results/p01_hint161_transcription_summary.json"
+  workflow_dispatch:
+
+jobs:
+  matrixsumlist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run bounded matrix sum census
+        run: python experiments/095-matrixsumlist-161-grid-2026-12-31/scripts/p01_matrixsumlist_161.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-095-matrixsumlist-report
+          path: experiments/095-matrixsumlist-161-grid-2026-12-31/results/*.json
+          if-no-files-found: warn
