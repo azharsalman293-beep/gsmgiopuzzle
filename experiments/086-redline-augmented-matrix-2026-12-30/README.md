@@ -33,3 +33,5 @@ enough. The script never prints a private key or broadcasts/submits anything.
 Execution note: the probe's repository-root path was corrected before the verified rerun.
 
 Geometry note: the source grid is cropped at 1047x1047; the verified red stripe follows it.
+
+Execution note: divider pixels are detected by their red RGB range, then geometry is asserted.
