@@ -17,3 +17,7 @@ Four mappings × two filters (all 35 / only 22 valid-x) × three operand modes (
 
 ## Exclusions
 No arbitrary 5! operation permutations, no offset scans, no point-lift y-parity sweep, no extra masks, no modulo other than the secp256k1 group order. Candidate scalars and addresses are never written; only SHA-256 fingerprints and hit booleans.
+
+
+## Matrixsumlist / Yin-Yang diagnostic
+Using the same 7×5 arrangement (7 groups of five selector residues), zero the 13 positions whose aligned Chain4 x-blocks are invalid. Report the seven row sums and five column sums. Pair rows (1,7), (2,6), (3,5) around center row 4; pair columns (1,5), (2,4) around center column 3. This is a diagnostic list only; it does not alter the 24 scalar candidates or authorize further moduli.
