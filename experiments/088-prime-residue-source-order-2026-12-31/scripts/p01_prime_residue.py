@@ -84,7 +84,7 @@ def main():
     # features, preserving their within-row dependence.
     rng=np.random.default_rng(SEED)
     exceed={i:0 for i in range(len(tests))}
-    familywise_exceed={i:0 for i in range(len(tests))}
+    null_stats=np.zeros((TRIALS,len(tests)),dtype=float)
     obj_cache={}
     for obj,idxs in objects.items():
         chosen=[rows[i] for i in idxs]
@@ -108,17 +108,24 @@ def main():
                 t=tests[ti]; vals=features[t["feature"]][perm]
                 stat=chi(vals,source%t["prime_modulus"])
                 trial_stats.append(stat)
+                null_stats[_,ti]=stat
                 if stat>=t["observed_chi2"]-1e-12: exceed[ti]+=1
-        trial_max=max(trial_stats)
-        for i,t in enumerate(tests):
-            if trial_max>=t["observed_chi2"]-1e-12:
-                familywise_exceed[i]+=1
+    null_mean=null_stats.mean(axis=0)
+    null_sd=null_stats.std(axis=0,ddof=1)
+    observed_z=np.divide(np.array([t["observed_chi2"] for t in tests])-null_mean,
+                         null_sd,out=np.zeros(len(tests)),where=null_sd>0)
+    null_z=np.divide(null_stats-null_mean[None,:],null_sd[None,:],
+                     out=np.zeros_like(null_stats),where=null_sd[None,:]>0)
+    max_z=null_z.max(axis=1)
     result=[]
     for i,t in enumerate(tests):
+        adj=int(np.count_nonzero(max_z>=observed_z[i]-1e-12))
         result.append({**t,"exceedances":exceed[i],
                        "p_mc":(exceed[i]+1)/(TRIALS+1),
-                       "familywise_exceedances":familywise_exceed[i],
-                       "p_mc_familywise":(familywise_exceed[i]+1)/(TRIALS+1)})
+                       "null_mean":float(null_mean[i]),"null_sd":float(null_sd[i]),
+                       "observed_z":float(observed_z[i]),
+                       "familywise_exceedances":adj,
+                       "p_mc_familywise":(adj+1)/(TRIALS+1)})
     report={
       "agent":"P01","experiment":"088-prime-residue-source-order",
       "status":"REPRODUCTION_PASS","puzzle_status":"NOT_SOLVED",
