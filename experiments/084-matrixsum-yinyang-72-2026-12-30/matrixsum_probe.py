@@ -393,10 +393,22 @@ def main():
     bifid_positive_control = bifid_decode(known_bifid_tail, "DBIFHCEGA", len(known_bifid_tail))
     assert len(known_bifid_tail) == 570 and bifid_positive_control.startswith("BTCSEED")
 
-    bifid_inputs = {
+    bifid_inputs_raw = {
         "one_stream_96_after_BEEEE_removal": one_stream_96,
         "zero_stream_96_after_B_reinsertion": zero_stream_96,
-        "zero_stream_96_after_B_reinsertion_C_zero": zero_stream_96_Czero,
+    }
+    bifid_inputs = {
+        label: re.sub(r"[^A-Z]", "", value.upper())
+        for label, value in bifid_inputs_raw.items()
+    }
+    bifid_input_metadata = {
+        label: {
+            "raw_length": len(value),
+            "letters_only_length": len(bifid_inputs[label]),
+            "removed_nonletters": len(value) - len(bifid_inputs[label]),
+            "nonletters": sorted(set(value.upper()) - set("ABCDEFGHIJKLMNOPQRSTUVWXYZ")),
+        }
+        for label, value in bifid_inputs_raw.items()
     }
     bifid_keys = ["DBIFHCEGA", "ECGAHBDIF"]
     bifid_periods = [7, 13, 16, 23, 96]
