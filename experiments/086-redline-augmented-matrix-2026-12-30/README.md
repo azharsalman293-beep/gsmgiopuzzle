@@ -39,3 +39,5 @@ Execution note: divider pixels are detected by their red RGB range, then geometr
 Geometry note: the grid edge is resolved from the measured divider position, not assumed.
 
 Sampling note: classify each 3x-upscaled 75px cell by majority colour, not its centre pixel.
+
+The canonical 23-byte payload and its 46-character hex-text form are also checked against the two authenticated SalPhaseIon envelopes and exact prize/door address gates. Reports suppress all private-key bytes.
