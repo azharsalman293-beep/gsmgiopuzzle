@@ -49,3 +49,5 @@ The answer-too follow-up also tests only previously published answers: the phase
 Next bounded branch: apply the already preregistered B07 reinsertion rules (8 outputs x 2 exact material encodings) as direct/SHA-256 password material to the three authenticated Salted__ envelopes under the existing AES-256-CBC oracle. This is explicitly only one encryption family, not a claim to have tested the full 16.
 
 Implementation note: load the exact eight B07 rules dynamically; no new insertion positions are introduced.
+
+Padding-only events are classified by printable-byte fraction and boundary bytes only; no plaintext or key material is emitted.
