@@ -138,8 +138,26 @@ def main():
     }
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps(report,indent=2)+"\n")
-    print(json.dumps({"status":report["status"],"after_Z":len(objects["after_Z"]),
-                      "measurements":len(results),"hits":0}))
+    # Emit the complete, compact measurement table to CI logs as well as the
+    # artifact, so provenance analysis does not depend on downloading a ZIP.
+    print(json.dumps({
+        "status": report["status"],
+        "after_Z": len(objects["after_Z"]),
+        "measurements": len(results),
+        "hits": 0,
+        "results": [
+            {
+                "object": item["object"],
+                "feature": item["feature"],
+                "size": item["size"],
+                "observed_chi2": item["observed_chi2"],
+                "exceedances": item["calibration"]["exceedances_ge_observed"],
+                "p_mc": item["calibration"]["p_mc"],
+                "trials": item["calibration"]["trials"],
+            }
+            for item in results
+        ],
+    }, sort_keys=True))
     return 0 if reproduced else 1
 
 if __name__=="__main__":
