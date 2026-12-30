@@ -774,3 +774,8 @@ The first draft incorrectly multiplied prime values by the resistor labels 4/6. 
 - Exactly four pair-preserving mappings are tested. Each is combined with two block filters (all35, or only the 22 valid-x blocks with 13 zeroed) and three operand readings (none, +operand, -operand): 24 candidates.
 - Operations are translated exactly into scalar arithmetic modulo secp256k1 order; the verified address oracle checks both compressed and uncompressed P2PKH encodings. No arbitrary 5! mapping sweep.
 - Branch: `codex/experiment-098-yinyang-operation-maps-20261231`. Focused CI pending.
+
+
+#### Experiment 098 matrixsumlist diagnostic added
+
+The same run now also forms the 7×5 matrix of selector residues mod5, zeroing the 13 cells aligned to invalid Chain4 x-coordinates. It records row/column sums and Yin-Yang end pairs (rows 1↔7, 2↔6, 3↔5 around row4; columns 1↔5, 2↔4 around column3). These are diagnostics only; they do not expand the 24 candidate-key tests.
