@@ -21,7 +21,8 @@ EXP=Path(__file__).resolve().parents[1]
 YINYANG_SCRIPT=ROOT/"experiments/098-yinyang-operation-maps-2026-12-31/scripts/p01_yinyang_operation_maps.py"
 C04_SCRIPT=ROOT/"experiments/075-digitstream-blobs-2026-11-29/scripts/c04_digitstream_decrypt.py"
 OUT=EXP/"results"/"p01_architect_yinyang_words_report.json"
-WORDS=["anomaly","revealed","as","both","beginning","and","end"]
+ROW_WORDS=["anomaly","revealed","as","both","beginning","and","end"]
+COL_WORDS=["as","both","beginning","and","end"]
 SOURCE_URL="https://scottmanning.com/content/the-architect-transcript/"
 FORMS=("F1_evp_sha256_salted","F2_evp_md5_salted","F3_sha256key_cbc_zero_iv")
 
@@ -45,48 +46,52 @@ def add_material(merged,label,s):
 
 def build_materials(row_sums,col_sums):
     merged={}
-    for base in ("one_based","zero_based"):
-        if base=="one_based":
-            ri=row_sums
-            ci=[((v-1)%7)+1 for v in col_sums]
-            word_at=lambda ix:WORDS[ix-1]
-        else:
-            ri=[v%7 for v in row_sums]
-            ci=[v%7 for v in col_sums]
-            word_at=lambda ix:WORDS[ix]
-        for axis,indices in (("rows",ri),("columns",ci)):
-            selected=[word_at(i) for i in indices]
-            pairs,initials,endings,inter=make_sequences(selected)
-            add_material(merged,f"{base}_{axis}_words","".join(selected))
-            for i,(w,pair) in enumerate(zip(selected,pairs),1):
-                add_material(merged,f"{base}_{axis}_word{i:02d}",w)
-                add_material(merged,f"{base}_{axis}_pair{i:02d}",pair)
-            add_material(merged,f"{base}_{axis}_initials",initials)
-            add_material(merged,f"{base}_{axis}_endings",endings)
-            add_material(merged,f"{base}_{axis}_interleaved",inter)
-            add_material(merged,f"{base}_{axis}_grouped",initials+endings)
-            add_material(merged,f"{base}_{axis}_grouped_reverse",endings+initials)
-            add_material(merged,f"{base}_{axis}_interleaved_reverse",inter[::-1])
-            add_material(merged,f"{base}_{axis}_pairs_reverse_order","".join(reversed(pairs)))
-            add_material(merged,f"{base}_{axis}_pairs_each_reversed","".join(p[::-1] for p in pairs))
-        # Both axes together, preserving the matrix row/column order.
-        rwords=[WORDS[i-1] for i in ri] if base=="one_based" else [WORDS[i] for i in ri]
-        cwords=[WORDS[i-1] for i in ci] if base=="one_based" else [WORDS[i] for i in ci]
-        rp,ri0,re0,rinter=make_sequences(rwords)
-        cp,ci0,ce0,cinter=make_sequences(cwords)
-        add_material(merged,f"{base}_rows_then_columns_interleaved",rinter+cinter)
-        add_material(merged,f"{base}_columns_then_rows_interleaved",cinter+rinter)
-        add_material(merged,f"{base}_rows_then_columns_grouped",ri0+re0+ci0+ce0)
-        add_material(merged,f"{base}_columns_then_rows_grouped",ci0+ce0+ri0+re0)
-    # Direct last-seven-word Yin-Yang reading, independent of index list.
-    pairs,initials,endings,inter=make_sequences(WORDS)
-    add_material(merged,"direct_last7_words", "".join(WORDS))
-    add_material(merged,"direct_last7_pairs",inter)
-    add_material(merged,"direct_last7_initials",initials)
-    add_material(merged,"direct_last7_endings",endings)
-    add_material(merged,"direct_last7_grouped",initials+endings)
-    add_material(merged,"direct_last7_grouped_reverse",endings+initials)
-    add_material(merged,"direct_last7_interleaved_reverse",inter[::-1])
+    # Seven row sums index the last seven content words; five column sums
+    # index the five-word suffix. Moduli 7 and 5 are explicitly supplied
+    # by the 7x5 structure and the creator's prime basics.
+    row_index_modes={
+      "row_1based_direct":[v-1 for v in row_sums],
+      "row_0based_mod7":[v%7 for v in row_sums]
+    }
+    col_indices=[(v-1)%5 for v in col_sums]
+    def add_axis(label,selected):
+        pairs,initials,endings,inter=make_sequences(selected)
+        add_material(merged,f"{label}_words","".join(selected))
+        for i,(w,pair) in enumerate(zip(selected,pairs),1):
+            add_material(merged,f"{label}_word{i:02d}",w)
+            add_material(merged,f"{label}_pair{i:02d}",pair)
+        add_material(merged,f"{label}_initials",initials)
+        add_material(merged,f"{label}_endings",endings)
+        add_material(merged,f"{label}_interleaved",inter)
+        add_material(merged,f"{label}_grouped",initials+endings)
+        add_material(merged,f"{label}_grouped_reverse",endings+initials)
+        add_material(merged,f"{label}_interleaved_reverse",inter[::-1])
+        add_material(merged,f"{label}_pairs_reverse_order","".join(reversed(pairs)))
+        add_material(merged,f"{label}_pairs_each_reversed","".join(p[::-1] for p in pairs))
+        return pairs,initials,endings,inter
+    for mode,indices in row_index_modes.items():
+        if any(i<0 or i>=7 for i in indices):raise AssertionError("row word index out of range")
+        row_selected=[ROW_WORDS[i] for i in indices]
+        col_selected=[COL_WORDS[i] for i in col_indices]
+        rp,ri,re,rin=add_axis(f"{mode}_rows",row_selected)
+        cp,ci,ce,cin=add_axis(f"{mode}_columns",col_selected)
+        add_material(merged,f"{mode}_rows_then_columns_interleaved",rin+cin)
+        add_material(merged,f"{mode}_columns_then_rows_interleaved",cin+rin)
+        add_material(merged,f"{mode}_rows_then_columns_grouped",ri+re+ci+ce)
+        add_material(merged,f"{mode}_columns_then_rows_grouped",ci+ce+ri+re)
+    # Direct word lists are explicit controls, independent of sum indexing.
+    p7,i7,e7,in7=make_sequences(ROW_WORDS)
+    p5,i5,e5,in5=make_sequences(COL_WORDS)
+    add_material(merged,"direct_last7_words","".join(ROW_WORDS))
+    add_material(merged,"direct_last7_pairs",in7)
+    add_material(merged,"direct_last7_initials",i7)
+    add_material(merged,"direct_last7_endings",e7)
+    add_material(merged,"direct_last7_grouped",i7+e7)
+    add_material(merged,"direct_last5_words","".join(COL_WORDS))
+    add_material(merged,"direct_last5_pairs",in5)
+    add_material(merged,"direct_last5_initials",i5)
+    add_material(merged,"direct_last5_endings",e5)
+    add_material(merged,"direct_last5_grouped",i5+e5)
     return [{"labels":labels,"_password":data,"is_32byte_raw":len(data)==32}
             for data,labels in merged.items()]
 
@@ -139,10 +144,11 @@ def main():
       "experiment":"101-architect-yinyang-words-2026-12-31",
       "status":"REPRODUCTION_PASS",
       "transcript_source":SOURCE_URL,
-      "last_seven_words":WORDS,
+      "last_seven_words":ROW_WORDS,
+      "last_five_word_suffix":COL_WORDS,
       "matrixsumlist":{"rows":matrix,"row_sums":row_sums,"column_sums":col_sums,
                        "total":sum(row_sums),"invalid_x_zeroed":13},
-      "index_bases":["one_based","zero_based"],
+      "indexing":{"rows":"one_based_direct or zero_based_mod7","columns":"one_based_mod5 into the five-word suffix"},
       "candidate_material_count":len(materials),
       "candidate_materials":[{"labels":m["labels"],"length":len(m["_password"]),
                               "sha256":sha(m["_password"])} for m in materials],
