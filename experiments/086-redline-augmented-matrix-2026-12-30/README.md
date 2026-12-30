@@ -77,3 +77,5 @@ Password list control: test each of the seven 7-character VIC rows and seven col
 Final Hill layout control: treat the 476-letter reinserted source as seven interleaved streams of 68 characters, then apply the 7x7 VIC-derived matrix to each aligned 7-letter column (68 blocks), with both A=0/A=1 and row/column vector conventions.
 
 Final literal-answer check: test the exact decoded SalPhaseIon words and Architect terminal token, each directly and in SHA-256 forms.
+
+OpenSSL family test: 16 supported block ciphers (AES, ARIA, Camellia, 3DES, Blowfish, CAST5, SEED) with EVP_BytesToKey MD5/SHA-256; candidates are the eight prime-reinsertion outputs, VIC 7x7 row/column/full/half materials, and exact decoded instruction strings, each direct and SHA-256-hex. A synthetic encrypt/decrypt positive control validates the wrapper. Only plaintext quality metadata is emitted.
