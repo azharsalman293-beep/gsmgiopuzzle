@@ -112,3 +112,22 @@ jobs:
             experiments/080-*/results/*.json
             experiments/081-*/results/*.json
           if-no-files-found: warn
+
+
+  matrixsum-yinyang-72:
+    if: github.ref == 'refs/heads/codex/matrixsum-yinyang-72-2026-12-30'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install verified oracle dependency
+        run: python -m pip install "cryptography>=42,<48"
+      - name: Run bounded matrix-sum probe
+        run: python experiments/084-matrixsum-yinyang-72-2026-12-30/matrixsum_probe.py
+      - name: Upload matrix-sum report
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrixsum-yinyang-72-report
+          path: experiments/084-matrixsum-yinyang-72-2026-12-30/matrixsum_report.json
