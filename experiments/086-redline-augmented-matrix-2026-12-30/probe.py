@@ -519,6 +519,7 @@ def main() -> None:
                 "key_sha256": [hashlib.sha256(first_key.encode("ascii")).hexdigest(), hashlib.sha256(second_key.encode("ascii")).hexdigest()],
                 "output": english_shape(transformed),
             }
+    seven_password_probe_results = {}
     for rule_id, source_text in reinserted_texts.items():
         for layout in ("interleaved", "contiguous", "block_cycle"):
             for method in ("beaufort", "vigenere"):
@@ -529,7 +530,6 @@ def main() -> None:
                     "key_lengths": [len(word) for word in phase32_last_seven_words],
                     "output": english_shape(transformed),
                 }
-    seven_password_probe_results = {}
     for order_name, sums in (("rows_then_columns", matrixsumlist_rc), ("columns_then_rows", matrixsumlist_cr)):
         key_text = vic_decode("".join(f"{value:02d}" for value in sums))
         row_keys = [key_text[i * 7:(i + 1) * 7] for i in range(7)]
