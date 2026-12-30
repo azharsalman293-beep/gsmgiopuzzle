@@ -201,9 +201,28 @@ def main() -> None:
         "prime_sums_columns_then_rows_decimal": "".join(map(str, prime_sums_cr)).encode("ascii"),
     }
     matrixsum_oracle_results = {name: safe_oracle(material) for name, material in matrixsum_materials.items()}
+    # Treat the single red divider as one resistor-coded value (red=2),
+    # appended to the 28-entry original-grid matrixsumlist; do not add a row.
+    matrixsum_rc_red = matrixsumlist_rc + [2]
+    matrixsum_cr_red = matrixsumlist_cr + [2]
+    prime_positions_29 = primes_upto(29)
+    prime_sums_rc_red = [matrixsum_rc_red[p - 1] for p in prime_positions_29]
+    prime_sums_cr_red = [matrixsum_cr_red[p - 1] for p in prime_positions_29]
+    matrixsum_red_materials = {
+        "rows_then_columns_red_ascii": bytes(matrixsum_rc_red),
+        "columns_then_rows_red_ascii": bytes(matrixsum_cr_red),
+        "rows_then_columns_red_decimal": "".join(map(str, matrixsum_rc_red)).encode("ascii"),
+        "columns_then_rows_red_decimal": "".join(map(str, matrixsum_cr_red)).encode("ascii"),
+        "prime_sums_rows_then_columns_red_ascii": bytes(prime_sums_rc_red),
+        "prime_sums_columns_then_rows_red_ascii": bytes(prime_sums_cr_red),
+        "prime_sums_rows_then_columns_red_decimal": "".join(map(str, prime_sums_rc_red)).encode("ascii"),
+        "prime_sums_columns_then_rows_red_decimal": "".join(map(str, prime_sums_cr_red)).encode("ascii"),
+    }
+    matrixsum_red_oracle_results = {name: safe_oracle(material) for name, material in matrixsum_red_materials.items()}
 
     oracle_results = {
         "matrixsumlist_materials": matrixsum_oracle_results,
+        "matrixsumlist_with_single_red_value_2": matrixsum_red_oracle_results,
         "raw_23_bytes": safe_oracle(payload),
         "46_hex_char_text": safe_oracle(selected.encode("ascii")),
         "first_hint_answer_HASHTHETEXT": safe_oracle(b"HASHTHETEXT"),
@@ -247,6 +266,11 @@ def main() -> None:
         "original_grid_matrixsumlist_prime_positions_1based": matrix_prime_positions,
         "original_grid_matrixsumlist_prime_sums_rows_then_columns": prime_sums_rc,
         "original_grid_matrixsumlist_prime_sums_columns_then_rows": prime_sums_cr,
+        "matrixsumlist_with_single_red_value_2_rows_then_columns": matrixsum_rc_red,
+        "matrixsumlist_with_single_red_value_2_columns_then_rows": matrixsum_cr_red,
+        "matrixsumlist_with_single_red_value_2_prime_positions_1based": prime_positions_29,
+        "matrixsumlist_with_single_red_value_2_prime_sums_rows_then_columns": prime_sums_rc_red,
+        "matrixsumlist_with_single_red_value_2_prime_sums_columns_then_rows": prime_sums_cr_red,
         "architect_index_919_excerpt": architect[919:999],
     }
     out = Path(__file__).with_name("redline_prime_report.json")
