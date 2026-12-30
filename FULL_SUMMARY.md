@@ -699,3 +699,10 @@ no fitted masks, offsets, or invented zeroing criteria.
 - Re-runs only those two exact attempts from 092, records non-sensitive plaintext gate metrics (no plaintext bytes), and checks one-byte-mutated negative diagnostics.
 - Reuses J04's six blob pins, Phase-2 known-answer decrypt and planted round-trip. No expanded candidate search.
 - Branch: `codex/experiment-093-padding-event-audit-20261231`.
+
+
+### Experiment 094 — recover the 161-token 2023-02-23 source image (CI pending)
+
+- The creator-authenticated final ingredient order includes `matrixsumlist`, but A01 and Discoveries #27–29 state that the 161 token values are not transcribed locally. Only the count (161 = 7×23 arithmetic) and low-three-bit observation (110) were previously recorded.
+- P01 runs three Tesseract segmentation modes against the original PNG, preserving all OCR outputs and exact token disagreements. It checks count, 8-bit binary form and low-three-bit pattern, but deliberately performs no matrix arrangement, Base32, bit reversal, sum, prime, or zeroing interpretation.
+- Branch: `codex/experiment-094-hint161-transcription-20261231`. Focused OCR workflow pending.
