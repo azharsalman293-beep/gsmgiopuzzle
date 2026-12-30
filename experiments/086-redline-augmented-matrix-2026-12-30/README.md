@@ -1,0 +1,31 @@
+# Red-line / 210-cell prime extraction probe
+
+Status: bounded structural test; no key material is emitted.
+
+## Preregistered construction
+1. Read the preserved full poster at `raw/github/Naddiseo-gsmgio-5btc-puzzle/working/puzzle.png`.
+2. Sample the 14x14 grid from the top 1048x1048 square using cell centres.
+3. Apply the standard resistor digits already used in the source audit:
+   black=0, white=9, blue=6, yellow=4, off-white=0 (the explicit zeroing clue).
+4. Treat the full-width red divider immediately below the grid as one added row
+   with 14 red entries, each value 2. This is the only new geometric assumption.
+5. Read the resulting 15x14 matrix row-major. Select 1-based prime positions
+   2..199. There must be 46 selected nibbles, i.e. 23 bytes.
+6. Report the exact nibble stream, 23-byte hex, printable-text view, SHA-256,
+   and whether the off-white cell (1-based position 103) and red-row prime
+   positions 197 and 199 are selected.
+7. Also report row/column sums and the 1-based prime-position subset of the
+   29-entry row-sums-then-column-sums list.
+
+## Why this is bounded
+- The red line is the only extra object added; no arbitrary insertion offset.
+- Row-major is fixed by the image's natural reading order.
+- Prime positions are 1-based, matching the documented off-white cell at
+  flattened position 103 (a prime).
+- No alternate transpositions, offsets, salts, or wordlists are searched.
+- The 919 total and 919th Architect character are diagnostics, not proof.
+
+## Acceptance criteria
+A coherent 23-byte payload or independently corroborated second-door path would
+promote the construction. A merely valid SHA-256 digest or a prime total is not
+enough. The script never prints a private key or broadcasts/submits anything.
