@@ -14,6 +14,14 @@ Status: source transcription recovered; focused CI run 52851325245 passed. Puzzl
 
 The exact token sequence is stored in `results/p01_hint161_transcription_summary.json`.
 
+## Exact creator-message recovery
+
+Converting the 161 tokens to bytes, reversing the eight bits within each byte, then reversing the order of the bytes yields the exact message:
+
+`yellowblueprimesmatrixsumlistlastwordsbeforearchichoiceyinyangwewontgiveawaythepassworditsinfrontofyoureyesbutyourenotseeingitverylaststepisatruegiveawaypromised`
+
+The decoded byte SHA-256 is `ca3d8ab58d893c9a3b955adbdb4f6bf812dd86941401f2d583729e1c1e16c5f5`, matching the historical validated fingerprint in Discovery #62.
+
 ## Interpretation boundary
 
-This recovers the source values only. It does not establish a 7×23 orientation, Base32 mapping, bit reversal, matrix-sum rule, prime reinsertion, or zeroing criterion. Those must be separately derived from primary instructions.
+The 161 values are transport-encoded message bytes, not an independent numeric operand. The 7×23 count is an arithmetic factorization of the message length; it does not authorize treating the message bytes as a numeric matrix or deriving keys from row/column sums. The clue sequence is recovered exactly; its operations remain to be resolved in creator order.
