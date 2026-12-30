@@ -82,6 +82,7 @@ jobs:
           for probe in experiments/082-*/scripts/*.py; do
             run_probe "$probe"
           done
+          run_probe experiments/087-bifid-source-order-provenance-2026-12-31/scripts/p01_source_order_provenance.py
           status=0
           for pid in $pids; do wait "$pid" || status=1; done
           for log in /tmp/*.py.log; do echo "----- $log -----"; cat "$log"; done
@@ -115,4 +116,5 @@ jobs:
             experiments/080-*/results/*.json
             experiments/081-*/results/*.json
             experiments/082-*/results/*.json
+            experiments/087-*/results/*.json
           if-no-files-found: warn
