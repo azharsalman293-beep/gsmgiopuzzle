@@ -828,6 +828,6 @@ The same run now also forms the 7×5 matrix of selector residues mod5, zeroing t
 
 - Transcript source identifies the seven content words immediately before "There are two doors": `anomaly revealed as both beginning and end`.
 - The 7×5 selector matrix after invalid-x zeroing gives row sums `1,6,6,7,7,3,4` and column sums `6,11,7,3,7`.
-- Uses these as word indices under explicit one-based and zero-based conventions. For each selected word, Yin-Yang means first+last letter.
+- Uses seven row sums as indices into the seven content words (one-based direct, with zero-based mod7 control) and five column sums modulo5 into the five-word suffix. For each selected word, Yin-Yang means first+last letter.
 - Tests each selected word/pair, initials, endings, interleaved/grouped sequences, reversals and row/column combinations against C04's seven blobs using established forms and controls.
 - Branch: `codex/experiment-101-architect-yinyang-words-20261231`. Focused CI pending.
