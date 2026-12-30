@@ -31,8 +31,9 @@ def main():
         one_col = [x for x in one_records if x["cell"] % 14 + 1 == col and x["letter"] in "BCEG"]
         zero_col = [x for x in zero_records if x["cell"] % 14 + 1 == col and x["letter"] in "BCEG"]
         oc, zc = Counter(x["letter"] for x in one_col), Counter(x["letter"] for x in zero_col)
-        for letter in "BCEG":
-            surplus.extend([x for x in one_col if x["letter"] == letter][:max(0, oc[letter]-zc[letter])])
+        if len(one_col) > len(zero_col):
+            for letter in "BCEG":
+                surplus.extend([x for x in one_col if x["letter"] == letter][:max(0, oc[letter]-zc[letter])])
     surplus.sort(key=lambda x: x["cell"])
     assert "".join(x["letter"] for x in surplus) == "EEBEE"
     assert [(x["cell"]//14+1, x["cell"]%14+1) for x in surplus] == [(2,2),(4,5),(5,3),(6,5),(10,5)]
