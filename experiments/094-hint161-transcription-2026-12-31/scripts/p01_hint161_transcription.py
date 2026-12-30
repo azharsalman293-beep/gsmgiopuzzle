@@ -59,7 +59,7 @@ def main():
     enhanced=enhanced.resize((enhanced.width*3,enhanced.height*3))
     enhanced=enhanced.filter(ImageFilter.SHARPEN)
     modes={}
-    for psm in (6,4,11):
+    for psm in (3,4,11):
         raw,rows,tokens=read_tokens(enhanced,psm)
         modes[str(psm)]={
             "raw_ocr":raw,
@@ -72,16 +72,20 @@ def main():
             "all_low3_110":all(t[-3:]==LOW_BITS for t in tokens),
             "all_eight_bits":all(len(t)==8 and set(t)<={"0","1"} for t in tokens),
         }
-    token_sets={k:v["tokens"] for k,v in modes.items()}
-    exact_agreement=all(v==token_sets["6"] for v in token_sets.values())
-    reference=modes["6"]["tokens"]
+    consensus=modes["4"]["tokens"]
+    consensus_agreement=(consensus==modes["11"]["tokens"])
+    all_modes={k:v["tokens"] for k,v in modes.items()}
     mismatches=[]
     for mode,data in modes.items():
-        for i,(a,b) in enumerate(zip(reference,data["tokens"])):
+        other=data["tokens"]
+        for i,(a,b) in enumerate(zip(consensus,other)):
             if a!=b:
-                mismatches.append({"mode":mode,"index":i,"psm6":a,"other":b})
-        if len(data["tokens"])!=len(reference):
-            mismatches.append({"mode":mode,"count":len(data["tokens"]),"psm6_count":len(reference)})
+                mismatches.append({"mode":mode,"index":i,"consensus":a,"other":b})
+        if len(other)!=len(consensus):
+            mismatches.append({"mode":mode,"count":len(other),"consensus_count":len(consensus)})
+    valid_count=(len(consensus)==EXPECTED)
+    low3=all(t[-3:]==LOW_BITS for t in consensus)
+    eight=all(len(t)==8 and set(t)<={"0","1"} for t in consensus)
     report={
         "experiment":"094-hint161-transcription-2026-12-31",
         "source_path":"raw/github/Naddiseo-gsmgio-5btc-puzzle/working/hints/2023-02-23.png",
@@ -89,23 +93,26 @@ def main():
         "source_dimensions":list(original.size),
         "expected_token_count":EXPECTED,
         "ocr_modes":modes,
-        "exact_agreement_across_modes":exact_agreement,
-        "token_count_matches_expected":len(reference)==EXPECTED,
-        "all_low3_bits_110":all(t[-3:]==LOW_BITS for t in reference),
-        "all_tokens_eight_binary_bits":all(len(t)==8 and set(t)<={"0","1"} for t in reference),
-        "mismatches":mismatches,
-        "candidate_transcription":reference,
+        "consensus_modes":["4","11"],
+        "consensus_agreement":consensus_agreement,
+        "all_modes_agree":all(v==consensus for v in all_modes.values()),
+        "token_count_matches_expected":valid_count,
+        "all_low3_bits_110":low3,
+        "all_tokens_eight_binary_bits":eight,
+        "mismatches_vs_consensus":mismatches,
+        "candidate_transcription":consensus,
+        "candidate_transcription_sha256":hashlib.sha256("".join(consensus).encode("ascii")).hexdigest(),
         "interpretation_limit":"OCR transcription only. Do not treat any 7x23 arrangement, Base32 reading, bit reversal, matrix sum, or prime operation as established by this report."
     }
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print("P01 hint161-transcription: "
-          f"tokens={len(reference)}/{EXPECTED} "
-          f"low3_110={report['all_low3_bits_110']} "
-          f"modes_agree={exact_agreement} "
+          f"consensus_tokens={len(consensus)}/{EXPECTED} "
+          f"low3_110={low3} "
+          f"psm4_11_agree={consensus_agreement} "
+          f"all_modes_agree={report['all_modes_agree']} "
           f"mismatches={len(mismatches)}")
-    # Exit 0 on successful extraction; disagreement is recorded for manual review.
-    return 0 if len(reference)==EXPECTED and report["all_tokens_eight_binary_bits"] else 1
+    return 0 if consensus_agreement and valid_count and low3 and eight else 1
 
 if __name__=="__main__":
     raise SystemExit(main())
