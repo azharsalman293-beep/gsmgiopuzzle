@@ -58,6 +58,27 @@ def vic_decode(digits: str) -> str:
         i += width
     return "".join(out)
 
+def vic_decode_trace(digits: str) -> tuple[str, list[str]]:
+    alphabet = "FUBCDORA.LETHINGKYMVPS.JQZXW"
+    row_digits = ("1", "4")
+    top_digits = [str(v) for v in range(10) if str(v) not in row_digits]
+    table = {digit: alphabet[i] for i, digit in enumerate(top_digits)}
+    for row, prefix in enumerate(row_digits):
+        for value in range(10):
+            table[prefix + str(value)] = alphabet[8 + row * 10 + value]
+    out = []
+    double_codes = []
+    i = 0
+    while i < len(digits):
+        width = 2 if digits[i] in row_digits else 1
+        code = digits[i:i + width]
+        if len(code) != width or code not in table:
+            raise AssertionError(f"invalid VIC code at {i}: {code}")
+        if width == 2:
+            double_codes.append(code)
+        out.append(table[code])
+        i += width
+    return "".join(out), double_codes
 def matrix_inverse_mod(matrix: list[list[int]], modulus: int) -> list[list[int]] | None:
     n = len(matrix)
     aug = [list(row) + [int(i == j) for j in range(n)] for i, row in enumerate(matrix)]
@@ -316,6 +337,21 @@ def main() -> None:
     matrixsum_key_text = vic_decode("".join(f"{value:02d}" for value in matrixsumlist_rc))
     key_half_25 = matrixsum_key_text[:25]
     key_half_24 = matrixsum_key_text[25:]
+    matrixsum_key_rows = [matrixsum_key_text[i * 7:(i + 1) * 7] for i in range(7)]
+    matrixsum_key_columns = ["".join(matrixsum_key_text[r * 7 + col] for r in range(7)) for col in range(7)]
+    _trace_text, matrixsum_double_codes = vic_decode_trace("".join(f"{value:02d}" for value in matrixsumlist_rc))
+    matrixsum_double_code_letters = "".join(
+        (vic_decode_trace(code)[0] if len(code) == 1 else vic_decode_trace(code)[0])
+        for code in matrixsum_double_codes
+    )
+    matrixsum_key_materials.update({
+        "row_" + str(i + 1): key.encode("ascii") for i, key in enumerate(matrixsum_key_rows)
+    })
+    matrixsum_key_materials.update({
+        "column_" + str(i + 1): key.encode("ascii") for i, key in enumerate(matrixsum_key_columns)
+    })
+    matrixsum_key_materials["seven_double_code_letters"] = matrixsum_double_code_letters.encode("ascii")
+    matrixsum_key_materials["seven_double_codes_digits"] = "".join(matrixsum_double_codes).encode("ascii")
     matrixsum_key_materials = {
         "full49": matrixsum_key_text.encode("ascii"),
         "first25": key_half_25.encode("ascii"),
