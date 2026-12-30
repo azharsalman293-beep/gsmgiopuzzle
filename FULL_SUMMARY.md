@@ -766,3 +766,11 @@ The first draft incorrectly multiplied prime values by the resistor labels 4/6. 
 - Recovered plaintext length1151 and SHA-256 `e4269ed5fbb202a81e5e1aa6b5190fdd1ea126b2c8547ea7cdbdf45387ea135b`; marker `+`; 30-byte operand hash pinned; 35×32-byte candidate-x blocks; 22/35 valid secp256k1 x-coordinates; 0x77 blocks `[0,2,3,8,9,12,26]`.
 - Independently rebuilt the Bifid odd stream and extracted the 35-byte selector using prime positions 2,3,5,7 and D=00/B=01/C=10/E=11, MSB-first. Selector hex `be64aa422c6ae065f5dd0ba67b5c67ded6a0af80865b0d1bbbc7ae2140bebab7a0804b`; SHA-256 `3d93078c454bacb3a96c046f44053d18b99cfb8932579a4756e6417fa5f1dd20`; leftover `DDDCE`.
 - This is a reproduction of a documented chain; XOR mask provenance remains secondary. No final key or point-operation schedule has been verified.
+
+
+### Experiment 098 — Yin-Yang-symmetric Chain4 operation mappings (CI pending)
+
+- The 161-byte creator message gives the Architect pre-choice suffix `asbothbeginningandend`. The 35-byte selector residues 0..4 are therefore tested as two opposite pairs around central identity: (0,4) ↔ P±G, (1,3) ↔ 2P/P/2, residue2 ↔ P.
+- Exactly four pair-preserving mappings are tested. Each is combined with two block filters (all35, or only the 22 valid-x blocks with 13 zeroed) and three operand readings (none, +operand, -operand): 24 candidates.
+- Operations are translated exactly into scalar arithmetic modulo secp256k1 order; the verified address oracle checks both compressed and uncompressed P2PKH encodings. No arbitrary 5! mapping sweep.
+- Branch: `codex/experiment-098-yinyang-operation-maps-20261231`. Focused CI pending.
