@@ -141,7 +141,9 @@ def main():
     architect = ARCHITECT.read_text(encoding="ascii").strip()
     assert architect[472:489] == "TAKETHEPRIVATEKEY"
     window = architect[400:472]
-    assert len(window) == 72
+    private_window = architect[407:479]
+    assert len(window) == len(private_window) == 72
+    assert architect[479:489] == "PRIVATEKEY"
     rz, cz = zero_prime_slots(rows), zero_prime_slots(cols)
     assert "".join(map(str, rows)) == "610876654997879"
     assert "".join(map(str, cols)) == "8108108736759668"
@@ -163,6 +165,25 @@ def main():
     assert k1["compressed"] == O.K1_ADDRESS_COMPRESSED
     assert k1["uncompressed"] == O.K1_ADDRESS_UNCOMPRESSED
     forms = candidate_texts(rows, cols, window)
+    prime_positions = {2, 3, 5, 7}
+    forms.update({
+        "architect_last72_before_PRIVATEKEY": private_window,
+        "architect_last72_before_PRIVATEKEY_zero_prime_positions": "".join(
+            "0" if i + 1 in prime_positions else ch for i, ch in enumerate(private_window)
+        ),
+        "architect_last72_before_PRIVATEKEY_delete_prime_positions": "".join(
+            ch for i, ch in enumerate(private_window, 1) if i not in prime_positions
+        ),
+        "architect_last72_before_PRIVATEKEY_nul_prime_positions": "".join(
+            "\0" if i + 1 in prime_positions else ch for i, ch in enumerate(private_window)
+        ),
+        "architect_last72_before_PRIVATEKEY_zero_prime_letters_BCEG": "".join(
+            "0" if ch in "BCEG" else ch for ch in private_window
+        ),
+        "architect_last72_before_PRIVATEKEY_delete_prime_letters_BCEG": "".join(
+            ch for ch in private_window if ch not in "BCEG"
+        ),
+    })
     records, hits = [], []
     for label, text in forms.items():
         material = text.encode("ascii")
@@ -269,11 +290,20 @@ def main():
             },
         },
         "architect_window": {
+            "before_TAKE": {
             "start_offset": 400,
             "end_offset_exclusive": 472,
             "length": len(window),
             "ends_at": "TAKETHEPRIVATEKEY",
             "window_sha256": hashlib.sha256(window.encode()).hexdigest(),
+            },
+            "before_PRIVATEKEY": {
+                "start_offset": 407,
+                "end_offset_exclusive": 479,
+                "length": len(private_window),
+                "ends_at": "PRIVATEKEY",
+                "window_sha256": hashlib.sha256(private_window.encode()).hexdigest(),
+            },
         },
         "controls": {
             "source_grid_is_14x14": len(matrix) == 14 and all(len(x) == 14 for x in matrix),
