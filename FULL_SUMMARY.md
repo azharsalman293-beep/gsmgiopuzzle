@@ -779,3 +779,12 @@ The first draft incorrectly multiplied prime values by the resistor labels 4/6. 
 #### Experiment 098 matrixsumlist diagnostic added
 
 The same run now also forms the 7×5 matrix of selector residues mod5, zeroing the 13 cells aligned to invalid Chain4 x-coordinates. It records row/column sums and Yin-Yang end pairs (rows 1↔7, 2↔6, 3↔5 around row4; columns 1↔5, 2↔4 around column3). These are diagnostics only; they do not expand the 24 candidate-key tests.
+
+
+#### Experiment 098 result — CI verified, no target hit
+
+- Focused run `52854166810` passed its reproduction and oracle controls.
+- All 24 candidates across four Yin-Yang pair-preserving maps × two filters (all35 / valid-x22) × none/plus/minus operand produced **zero target-address hits** for compressed and uncompressed P2PKH.
+- This closes only the tested scalar-sum family; it does not close point-lift or matrixsumlist-password interpretations.
+- After zeroing invalid-x positions, the 7×5 selector-residue matrix has row sums `1,6,6,7,7,3,4`, column sums `6,11,7,3,7`, total34. Row end-pair sums are `5,9,13` around center7; column end-pair sums are `13,14` around center7.
+- These 7 row sums / 5 column sums are a concrete next candidate for `matrixsumlist`, but no password/index mapping is asserted.
