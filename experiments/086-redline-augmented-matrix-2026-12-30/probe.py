@@ -123,6 +123,20 @@ def hill_transform_a1(text: str, matrix: list[list[int]], row_vector: bool) -> s
             values = [sum(matrix[i][j] * block[j] for j in range(n)) % 26 for i in range(n)]
         out.extend(chr(((value - 1) % 26) + 65) for value in values)
     return "".join(out)
+def hill_transform_interleaved(text: str, matrix: list[list[int]], row_vector: bool, a1: bool) -> str:
+    if len(text) != 476:
+        raise AssertionError("interleaved Hill input must be 476 letters")
+    streams = [text[i::7] for i in range(7)]
+    output_streams = [[] for _ in range(7)]
+    for pos in range(68):
+        block = [((ord(streams[i][pos]) - (64 if a1 else 65)) % 26) for i in range(7)]
+        if row_vector:
+            values = [sum(block[i] * matrix[i][j] for i in range(7)) % 26 for j in range(7)]
+        else:
+            values = [sum(matrix[i][j] * block[j] for j in range(7)) % 26 for i in range(7)]
+        for i, value in enumerate(values):
+            output_streams[i].append(chr(((value - 1) % 26) + 65) if a1 else chr(value + 65))
+    return "".join(output_streams[i][pos] for pos in range(68) for i in range(7))
 def poly_decrypt(text: str, key: str, method: str) -> str:
     out = []
     for i, ch in enumerate(text):
@@ -337,6 +351,25 @@ def main() -> None:
     matrixsum_key_text = vic_decode("".join(f"{value:02d}" for value in matrixsumlist_rc))
     key_half_25 = matrixsum_key_text[:25]
     key_half_24 = matrixsum_key_text[25:]
+    interleaved_hill_results = {}
+    for order_name, sums in (("rows_then_columns", matrixsumlist_rc), ("columns_then_rows", matrixsumlist_cr)):
+        key_text_for_hill = vic_decode("".join(f"{value:02d}" for value in sums))
+        key_matrix_a0 = [[ord(key_text_for_hill[r * 7 + col]) - 65 for col in range(7)] for r in range(7)]
+        key_matrix_a1 = [[(ord(key_text_for_hill[r * 7 + col]) - 64) % 26 for col in range(7)] for r in range(7)]
+        for convention, matrix, a1 in (("A0", key_matrix_a0, False), ("A1", key_matrix_a1, True)):
+            inverse = matrix_inverse_mod(matrix, 26)
+            transforms = [("encrypt_column_vector", matrix, False), ("encrypt_row_vector", matrix, True)]
+            if inverse is not None:
+                transforms.extend([("decrypt_column_vector", inverse, False), ("decrypt_row_vector", inverse, True)])
+            for rule_id, source_text in reinserted_texts.items():
+                for transform_name, transform_matrix, row_vector in transforms:
+                    transformed = hill_transform_interleaved(source_text, transform_matrix, row_vector, a1)
+                    name = "/".join((order_name, convention, rule_id, transform_name))
+                    interleaved_hill_results[name] = {
+                        "source_length": len(source_text),
+                        "invertible_mod26": inverse is not None,
+                        "output": english_shape(transformed),
+                    }
     matrixsum_key_rows = [matrixsum_key_text[i * 7:(i + 1) * 7] for i in range(7)]
     matrixsum_key_columns = ["".join(matrixsum_key_text[r * 7 + col] for r in range(7)) for col in range(7)]
     _trace_text, matrixsum_double_codes = vic_decode_trace("".join(f"{value:02d}" for value in matrixsumlist_rc))
@@ -481,6 +514,7 @@ def main() -> None:
         "matrixsumlist_materials": matrixsum_oracle_results,
         "vic_matrix_keys_from_matrixsumlist": vic_matrix_keys,
         "hill_7x7_reinsertion_tests": hill_probe_results,
+        "hill_7x7_interleaved_stream_tests": interleaved_hill_results,
         "seven_intertwined_password_tests": seven_password_probe_results,
         "half_and_better_half_two_key_tests": half_better_half_results,
         "vic_matrix_key_halves_as_materials": matrixsum_key_oracle_results,
