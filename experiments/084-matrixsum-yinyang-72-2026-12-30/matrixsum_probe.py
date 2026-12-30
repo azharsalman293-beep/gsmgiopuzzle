@@ -165,6 +165,58 @@ def main():
     assert k1["compressed"] == O.K1_ADDRESS_COMPRESSED
     assert k1["uncompressed"] == O.K1_ADDRESS_UNCOMPRESSED
     forms = candidate_texts(rows, cols, window)
+    # Apply the original 14x14 row-major 1/0 mask to the final 196
+    # Architect characters before TAKE THE PRIVATE KEY.
+    mask = [value for row in matrix for value in row]
+    mask_window = architect[276:472]
+    assert len(mask) == len(mask_window) == 196
+    one_stream = "".join(ch for ch, bit in zip(mask_window, mask) if bit == 1)
+    zero_stream = "".join(ch for ch, bit in zip(mask_window, mask) if bit == 0)
+    a1sum = lambda text: sum(ord(ch) - 64 for ch in text if "A" <= ch <= "Z")
+    assert len(one_stream) == 101 and len(zero_stream) == 95
+    one_sum, zero_sum = a1sum(one_stream), a1sum(zero_stream)
+    prime_intersections = []
+    for row_index in sorted(PRIMES):
+        for col_index in sorted(PRIMES):
+            cell_index = (row_index - 1) * 14 + (col_index - 1)
+            bit = mask[cell_index]
+            letter = mask_window[cell_index]
+            prime_intersections.append({
+                "row": row_index, "column": col_index,
+                "cell_index_zero_based": cell_index,
+                "bit": bit, "stream": "one" if bit else "zero",
+                "letter": letter, "a1z26": ord(letter) - 64,
+                "prime_basic_letter": letter in "BCEG",
+            })
+    zero_prime_hits = [x for x in prime_intersections
+                       if x["stream"] == "zero" and x["prime_basic_letter"]]
+    one_prime_hits = [x for x in prime_intersections
+                      if x["stream"] == "one" and x["prime_basic_letter"]]
+    assert len(zero_prime_hits) == 1
+    zero_hit = zero_prime_hits[0]
+    assert (zero_hit["row"], zero_hit["column"], zero_hit["letter"],
+            zero_hit["a1z26"]) == (3, 3, "C", 3)
+    zero_stream_index = sum(1 for bit in mask[:zero_hit["cell_index_zero_based"]] if bit == 0)
+    zeroed_zero_chars = list(zero_stream)
+    zeroed_zero_chars[zero_stream_index] = "0"
+    zero_stream_zeroed = "".join(zeroed_zero_chars)
+    zeroed_nul_chars = list(zero_stream)
+    zeroed_nul_chars[zero_stream_index] = "\0"
+    zero_stream_nul = "".join(zeroed_nul_chars)
+    zero_stream_deleted = zero_stream[:zero_stream_index] + zero_stream[zero_stream_index + 1:]
+    assert one_sum == 1231 and zero_sum == 1234
+    assert a1sum(zero_stream_zeroed) == a1sum(zero_stream_deleted) == 1231
+    forms.update({
+        "mask_one_stream_101": one_stream,
+        "mask_zero_stream_95": zero_stream,
+        "mask_zero_stream_C_to_ascii0": zero_stream_zeroed,
+        "mask_zero_stream_C_to_NUL": zero_stream_nul,
+        "mask_zero_stream_C_deleted": zero_stream_deleted,
+        "mask_one_then_zero_stream_C_to_ascii0": one_stream + zero_stream_zeroed,
+        "mask_zero_stream_C_to_ascii0_then_one": zero_stream_zeroed + one_stream,
+        "mask_one_then_zero_stream_C_deleted": one_stream + zero_stream_deleted,
+        "mask_zero_stream_C_deleted_then_one": zero_stream_deleted + one_stream,
+    })
     prime_positions = {2, 3, 5, 7}
     forms.update({
         "architect_last72_before_PRIVATEKEY": private_window,
@@ -289,6 +341,31 @@ def main():
                 "probability_equal": balance_probability,
             },
         },
+        "mask_split": {
+            "source_window_start": 276,
+            "source_window_end_exclusive": 472,
+            "source_window_length": len(mask_window),
+            "source_window_ends_at": "TAKETHEPRIVATEKEY",
+            "mask_order": "row-major",
+            "mask_mapping": "black+blue=1; white+yellow=0",
+            "one_stream_length": len(one_stream),
+            "zero_stream_length": len(zero_stream),
+            "one_stream_a1z26_sum": one_sum,
+            "zero_stream_a1z26_sum_before_zero": zero_sum,
+            "difference_before_zero": zero_sum - one_sum,
+            "prime_row_column_indices_one_based": sorted(PRIMES),
+            "prime_intersections": prime_intersections,
+            "prime_basic_letters_in_one_stream_intersections": one_prime_hits,
+            "prime_basic_letters_in_zero_stream_intersections": zero_prime_hits,
+            "zero_stream_position_zero_based": zero_stream_index,
+            "zeroed_character": "C",
+            "zeroed_character_a1z26": 3,
+            "zero_stream_a1z26_sum_after_zero": a1sum(zero_stream_zeroed),
+            "balanced_pair_after_zero": [a1sum(one_stream), a1sum(zero_stream_zeroed)],
+            "one_stream_sha256": hashlib.sha256(one_stream.encode()).hexdigest(),
+            "zero_stream_sha256": hashlib.sha256(zero_stream.encode()).hexdigest(),
+            "zero_stream_zeroed_sha256": hashlib.sha256(zero_stream_zeroed.encode()).hexdigest(),
+        },
         "architect_window": {
             "before_TAKE": {
             "start_offset": 400,
@@ -312,6 +389,11 @@ def main():
             "both_pre_zero_totals_equal_101": sum(rows) == sum(cols) == 101,
             "both_prime_slot_sums_equal_29": sum(rows[i-1] for i in PRIMES) == sum(cols[i-1] for i in PRIMES) == 29,
             "both_post_zero_totals_equal_72": sum(rz) == sum(cz) == 72,
+            "mask_split_length_196": len(mask_window) == 196,
+            "mask_split_ones101_zeros95": len(one_stream) == 101 and len(zero_stream) == 95,
+            "mask_split_a1z26_1231_1234": one_sum == 1231 and zero_sum == 1234,
+            "unique_zero_stream_prime_intersection_C": len(zero_prime_hits) == 1 and zero_hit["row"] == 3 and zero_hit["column"] == 3 and zero_hit["letter"] == "C",
+            "yin_yang_after_zeroing_C": a1sum(one_stream) == a1sum(zero_stream_zeroed) == 1231,
             "architect_window_length_72": len(window) == 72,
             "architect_choice_boundary": architect[472:489] == "TAKETHEPRIVATEKEY",
             "oracle_self_check": vectors["all_pass"],
@@ -336,6 +418,6 @@ def main():
     }
     assert all(report["controls"].values()) and aes_attempts == len(forms) * 3 * len(blobs) * 2 and all(aes_controls.values())
     (HERE / "matrixsum_report.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
+    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"mask_split":report["mask_split"],"aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
 if __name__ == "__main__":
     main()
