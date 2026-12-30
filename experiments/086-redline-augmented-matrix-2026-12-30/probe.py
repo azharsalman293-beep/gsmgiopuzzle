@@ -250,6 +250,32 @@ def main() -> None:
     original_column_sums = [sum(grid[r][c] for r in range(14)) for c in range(14)]
     matrixsumlist_rc = original_row_sums + original_column_sums
     matrixsumlist_cr = original_column_sums + original_row_sums
+    vic_matrix_keys = {}
+    hill_probe_results = {}
+    for order_name, sums in (("rows_then_columns", matrixsumlist_rc), ("columns_then_rows", matrixsumlist_cr)):
+        digit_stream = "".join(f"{value:02d}" for value in sums)
+        key_text = vic_decode(digit_stream)
+        if len(key_text) != 49:
+            raise AssertionError(f"VIC matrix key length for {order_name}: {len(key_text)}")
+        key_matrix = [[ord(key_text[r * 7 + c]) - 65 for c in range(7)] for r in range(7)]
+        inverse = matrix_inverse_mod(key_matrix, 26)
+        vic_matrix_keys[order_name] = {"digits": digit_stream, "key_text": key_text, "shape": [7, 7], "invertible_mod26": inverse is not None}
+        if inverse is None:
+            continue
+        for rule_id, source_text in reinserted_texts.items():
+            for transform_name, transform_matrix, row_vector in (
+                ("decrypt_column_vector", inverse, False),
+                ("decrypt_row_vector", inverse, True),
+                ("encrypt_column_vector", key_matrix, False),
+                ("encrypt_row_vector", key_matrix, True),
+            ):
+                transformed = hill_transform(source_text, transform_matrix, row_vector)
+                hill_probe_results[order_name + "/" + rule_id + "/" + transform_name] = {
+                    "source_length": len(source_text),
+                    "source_sha256": hashlib.sha256(source_text.encode("ascii")).hexdigest(),
+                    "output": english_shape(transformed),
+                }
+
     matrix_prime_positions = primes_upto(28)
     prime_sums_rc = [matrixsumlist_rc[p - 1] for p in matrix_prime_positions]
     prime_sums_cr = [matrixsumlist_cr[p - 1] for p in matrix_prime_positions]
@@ -287,6 +313,8 @@ def main() -> None:
 
     oracle_results = {
         "matrixsumlist_materials": matrixsum_oracle_results,
+        "vic_matrix_keys_from_matrixsumlist": vic_matrix_keys,
+        "hill_7x7_reinsertion_tests": hill_probe_results,
         "matrixsumlist_with_single_red_value_2": matrixsum_red_oracle_results,
         "raw_23_bytes": safe_oracle(payload),
         "46_hex_char_text": safe_oracle(selected.encode("ascii")),
