@@ -1,0 +1,34 @@
+name: Experiment 096 — marker matrixsumlist
+
+on:
+  push:
+    paths:
+      - ".github/workflows/experiment-096.yml"
+      - "experiments/096-marker-matrixsumlist-2026-12-31/**"
+      - "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/puzzle.png"
+  pull_request:
+    paths:
+      - ".github/workflows/experiment-096.yml"
+      - "experiments/096-marker-matrixsumlist-2026-12-31/**"
+      - "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/puzzle.png"
+  workflow_dispatch:
+
+jobs:
+  matrixsumlist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image dependency
+        run: pip install "Pillow>=10,<13"
+      - name: Run canonical marker matrix sum
+        run: python experiments/096-marker-matrixsumlist-2026-12-31/scripts/p01_marker_matrixsumlist.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-096-marker-matrixsumlist-report
+          path: experiments/096-marker-matrixsumlist-2026-12-31/results/*.json
+          if-no-files-found: warn
