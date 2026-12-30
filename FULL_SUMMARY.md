@@ -805,3 +805,12 @@ The same run now also forms the 7×5 matrix of selector residues mod5, zeroing t
 - Tested 73 distinct candidate password byte strings from the 7×5 matrix: seven rows, row/column sums, Yin-Yang pair sums, flattened matrix, and direct forward/reverse raw/ASCII/CSV forms.
 - Across seven fixed blobs and three established forms: 1,533 declared combinations, 730 applicable attempts, 803 recorded skips; zero plaintext-gate passes, zero 32-byte scalar checks, zero target hits.
 - This closes only these direct matrixsumlist password serializations. The 7×5 matrix's role is still unresolved.
+
+
+### Experiment 100 — canonical 14×14 matrixsumlist password readings (CI pending)
+
+- Rebuilds the original 14×14 yellow/blue marker matrix from the canonical image, assigns the first 24 primes in the established spiral, and keeps prime values (not 4p/6p) in marker cells.
+- Tests three explicit zeroing variants: none, blue prime5 (23 active markers; blue=yellow=479), and blue primes2+3 (22 active markers; blue=yellow=479).
+- Tests direct 14 row sums, 14 column sums, opposite-end row/column pair sums and differences, and row/column concatenations in forward/reverse raw-byte, ASCII, CSV, and 16-bit forms.
+- Reuses C04's seven blobs, three established crypto forms, full controls and verified target-address oracle. No new KDF or arbitrary modulo.
+- Branch: `codex/experiment-100-14x14-matrixsumlist-20261231`. Focused CI pending.
