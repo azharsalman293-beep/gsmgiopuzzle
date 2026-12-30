@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -13,6 +14,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 IMAGE = ROOT / "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/puzzle.png"
 ARCHITECT = ROOT / "experiments/069-prime-balance-2026-10-13/architect.bin"
+sys.path.insert(0, str(ROOT / "experiments/069-prime-balance-2026-10-13"))
+import offline_oracle as ORACLE  # noqa: E402
 
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
@@ -120,8 +123,30 @@ def main() -> None:
     if len(architect) != 1539:
         raise AssertionError("Architect plaintext length changed")
 
+    def safe_oracle(material: bytes) -> dict:
+        result = ORACLE.evaluate(material, ORACLE.primary_blobs())
+        return {
+            "direct_hit_count": len(result["direct_hits"]),
+            "direct_hits": [
+                {k: v for k, v in hit.items() if k != "key_hex"}
+                for hit in result["direct_hits"]
+            ],
+            "lock_hit_count": len(result["lock_hits"]),
+            "lock_hits": [
+                {k: v for k, v in hit.items() if k != "key_hex"}
+                for hit in result["lock_hits"]
+            ],
+            "padding_only_events": result["padding_only_events"],
+        }
+
+    oracle_results = {
+        "raw_23_bytes": safe_oracle(payload),
+        "46_hex_char_text": safe_oracle(selected.encode("ascii")),
+    }
+
     report = {
         "status": "STRUCTURE_REPRODUCED",
+        "oracle_results": oracle_results,
         "image_size": list(image.size),
         "red_divider": {"rgb": list(RED), "y_start": red_start, "height_px": len(red_rows), "width_px": 1048},
         "grid_color_counts": {str(k): v for k, v in color_counts.items()},
