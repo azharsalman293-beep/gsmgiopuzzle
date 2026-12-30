@@ -37,69 +37,52 @@ jobs:
       - name: Repository tests
         run: python -m pytest tests/test_repository.py -q
 
-      - name: Run probes phase 1 in parallel (073 A10 + 074 except census)
+      - name: Run probes phase 1 (sequential, per-probe attribution)
         if: always()
         run: |
-          pids=""
-          probe_status_file=/tmp/probe-status.tsv
-          : > "$probe_status_file"
-          run_probe() {
-            echo "=== $1 ==="
-            python "$1" > "/tmp/$(basename "$1").log" 2>&1 &
-            pid=$!
-            pids="$pids $pid"
-            printf '%s\\t%s\\n' "$pid" "$1" >> "$probe_status_file"
-          }
-          run_probe experiments/073-positional-decoder-2026-11-29/scripts/a10_oracle_audit.py
-          for probe in experiments/074-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "b10_controls_census.py" ] && continue
-            run_probe "$probe"
-          done
-          for probe in experiments/075-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "c10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
-          done
-          for probe in experiments/076-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "d10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
-          done
-          for probe in experiments/077-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "e10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
-          done
-          for probe in experiments/078-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "f10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
-          done
-          for probe in experiments/079-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "g10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
-          done
-          for probe in experiments/080-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "h10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
-          done
-          for probe in experiments/081-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "j10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
-          done
-          for probe in experiments/082-*/scripts/*.py; do
-            run_probe "$probe"
-          done
-          run_probe experiments/087-bifid-source-order-provenance-2026-12-31/scripts/p01_source_order_provenance.py
-          run_probe experiments/088-prime-residue-source-order-2026-12-31/scripts/p01_prime_residue.py
           status=0
-          while IFS=
-            if wait "$pid"; then
+          run_probe() {
+            probe="$1"
+            log="/tmp/$(basename "$probe").log"
+            echo "=== $probe ==="
+            if python "$probe" > "$log" 2>&1; then
               rc=0
             else
               rc=$?
               status=1
             fi
             echo "PROBE_EXIT rc=$rc path=$probe"
-          done < "$probe_status_file"
-          for log in /tmp/*.py.log; do echo "----- $log -----"; cat "$log"; done
-          exit $status
+            cat "$log"
+          }
+          run_probe experiments/073-positional-decoder-2026-11-29/scripts/a10_oracle_audit.py
+          for probe in experiments/074-*/scripts/*.py; do
+            [ "$(basename "$probe")" = "b10_controls_census.py" ] || run_probe "$probe"
+          done
+          for probe in experiments/075-*/scripts/*.py; do
+            [ "$(basename "$probe")" = "c10_oracle_guard_census.py" ] || run_probe "$probe"
+          done
+          for probe in experiments/076-*/scripts/*.py; do
+            [ "$(basename "$probe")" = "d10_oracle_guard_census.py" ] || run_probe "$probe"
+          done
+          for probe in experiments/077-*/scripts/*.py; do
+            [ "$(basename "$probe")" = "e10_oracle_guard_census.py" ] || run_probe "$probe"
+          done
+          for probe in experiments/078-*/scripts/*.py; do
+            [ "$(basename "$probe")" = "f10_oracle_guard_census.py" ] || run_probe "$probe"
+          done
+          for probe in experiments/079-*/scripts/*.py; do
+            [ "$(basename "$probe")" = "g10_oracle_guard_census.py" ] || run_probe "$probe"
+          done
+          for probe in experiments/080-*/scripts/*.py; do
+            [ "$(basename "$probe")" = "h10_oracle_guard_census.py" ] || run_probe "$probe"
+          done
+          for probe in experiments/081-*/scripts/*.py; do
+            [ "$(basename "$probe")" = "j10_oracle_guard_census.py" ] || run_probe "$probe"
+          done
+          for probe in experiments/082-*/scripts/*.py; do run_probe "$probe"; done
+          run_probe experiments/087-bifid-source-order-provenance-2026-12-31/scripts/p01_source_order_provenance.py
+          run_probe experiments/088-prime-residue-source-order-2026-12-31/scripts/p01_prime_residue.py
+          exit "$status"
 
       - name: Run census phase 2 (074 B10, then 075 C10, then 076 D10, then 077 E10, then 078 F10, then 079 G10, then 080 H10, then 081 J10)
         if: always()
