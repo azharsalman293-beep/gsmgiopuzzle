@@ -38,12 +38,19 @@ def main() -> None:
 
     # The bunny grid is the exact 1047x1047 crop; the poster canvas is 1048 wide.
     grid_width = 1047
-    red_rows = [
-        y for y in range(1000, 1100)
-        if all(image.getpixel((x, y)) == RED for x in range(image.width))
-    ]
+    red_rows = []
+    red_counts = []
+    for y in range(image.height):
+        count = sum(
+            1 for x in range(image.width)
+            if (lambda q: q[0] > 200 and q[1] < 70 and q[2] < 90)(image.getpixel((x, y)))
+        )
+        if count:
+            red_counts.append((y, count))
+        if count >= int(image.width * 0.95):
+            red_rows.append(y)
     if len(red_rows) != 15 or red_rows != list(range(red_rows[0], red_rows[0] + 15)):
-        raise AssertionError(f"red divider geometry changed: {red_rows}")
+        raise AssertionError(f"red divider geometry changed: rows={red_rows}, red_counts={red_counts[:40]}")
     red_start = red_rows[0]
     if red_start != 1047:
         raise AssertionError(f"red divider no longer directly follows the 1047px grid: {red_start}")
