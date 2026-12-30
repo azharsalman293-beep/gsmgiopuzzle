@@ -814,3 +814,11 @@ The same run now also forms the 7×5 matrix of selector residues mod5, zeroing t
 - Tests direct 14 row sums, 14 column sums, opposite-end row/column pair sums and differences, and row/column concatenations in forward/reverse raw-byte, ASCII, CSV, and 16-bit forms.
 - Reuses C04's seven blobs, three established crypto forms, full controls and verified target-address oracle. No new KDF or arbitrary modulo.
 - Branch: `codex/experiment-100-14x14-matrixsumlist-20261231`. Focused CI pending.
+
+
+#### Experiment 100 result — CI verified, no decryptions
+
+- Focused run `52855146669` passed canonical image/marker controls, C04 positive/negative controls, and oracle self-check.
+- Tested 150 distinct candidate strings from 14×14 prime-matrix row/column sums, opposite-end pair sums/differences and row/column concatenations across unzeroed, blue-prime5-zeroed, and blue-primes2+3-zeroed matrices.
+- Across seven fixed blobs and three established crypto forms: 3,150 declared combinations, 1,500 applicable attempts, 1,650 skips; zero plaintext-gate passes, zero scalar checks, zero target hits.
+- This closes only these direct matrixsumlist-as-password readings. The 14×14 sums may still be selectors/indices under a different source-grounded operation.
