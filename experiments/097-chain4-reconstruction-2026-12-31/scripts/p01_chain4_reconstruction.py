@@ -31,7 +31,7 @@ EXPECTED_PLAINTEXT_SHA="e4269ed5fbb202a81e5e1aa6b5190fdd1ea126b2c8547ea7cdbdf453
 EXPECTED_OPERAND="2dca9ebcdc7722e80ab9aa8bb166ab2cc79c2fef75ce3c638f45b3e70537"
 EXPECTED_77=[0,2,3,8,9,12,26]
 BIFID_MAP={"D":"00","B":"01","C":"10","E":"11"}
-SECP_N=int("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141",16)
+FIELD_P=int("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F",16)
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 
@@ -117,10 +117,14 @@ def main():
     blocks=[plaintext[31+i*32:31+(i+1)*32] for i in range(35)]
     if len(blocks)!=35 or any(len(b)!=32 for b in blocks):
         raise AssertionError("35x32 scalar block layout mismatch")
-    scalars=[int.from_bytes(b,"big") for b in blocks]
-    valid=[1<=s<SECP_N for s in scalars]
-    if sum(valid)!=22:
-        raise AssertionError(f"valid scalar count {sum(valid)} != 22")
+    x_values=[int.from_bytes(b,"big") for b in blocks]
+    def valid_curve_x(x):
+        if x>=FIELD_P:return False
+        rhs=(pow(x,3,FIELD_P)+7)%FIELD_P
+        return rhs==0 or pow(rhs,(FIELD_P-1)//2,FIELD_P)==1
+    valid_x=[valid_curve_x(x) for x in x_values]
+    if sum(valid_x)!=22:
+        raise AssertionError(f"valid secp256k1 x-coordinate count {sum(valid_x)} != 22")
     markers=[i for i,b in enumerate(blocks) if b"\x77" in b]
     if markers!=EXPECTED_77:
         raise AssertionError(f"0x77 marker blocks mismatch: {markers}")
@@ -142,9 +146,9 @@ def main():
       "chain4":{
         "plaintext_length":len(plaintext),"plaintext_sha256":sha(plaintext),
         "instruction_marker":"+", "operand_length":len(operand),
-        "operand_sha256":sha(operand),"scalar_blocks":len(blocks),
-        "scalar_block_bytes":32,"valid_secp256k1_scalars":sum(valid),
-        "invalid_scalars":len(blocks)-sum(valid),
+        "operand_sha256":sha(operand),"candidate_x_blocks":len(blocks),
+        "block_bytes":32,"valid_secp256k1_x_coordinates":sum(valid_x),
+        "invalid_x_coordinates":len(blocks)-sum(valid_x),
         "0x77_block_indices":markers
       },
       "selector":{
@@ -157,7 +161,7 @@ def main():
                   "salt_pin":True,"evp_md5_aes256cbc":True,
                   "pkcs7_unpad":True,"plaintext_hash":True,
                   "operand_pin":True,"35_scalar_blocks":True,
-                  "valid_scalar_count_22":True,"0x77_positions":True,
+                  "valid_x_coordinate_count_22":True,"0x77_positions":True,
                   "selector_35_bytes":True},
       "interpretation_limit":"Reproduces the documented Chain4 plaintext and selector only. The XOR mask has secondary provenance; this is not proof of author intent. No scalar-operation schedule or target key is tested. Plaintext, password and scalar blocks are not written."
     }
