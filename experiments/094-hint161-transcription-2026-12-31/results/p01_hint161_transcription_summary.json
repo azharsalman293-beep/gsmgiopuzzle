@@ -192,5 +192,9 @@
     "10100110",
     "10011110"
   ],
-  "interpretation_limit": "Recovered source transcription only. No matrix orientation, Base32 mapping, bit reversal, row/column sums, prime reinsertion, or zeroing rule is established."
+  "interpretation_limit": "Recovered source transcription only. No matrix orientation, Base32 mapping, bit reversal, row/column sums, prime reinsertion, or zeroing rule is established.",
+  "decoded_message": "yellowblueprimesmatrixsumlistlastwordsbeforearchichoiceyinyangwewontgiveawaythepassworditsinfrontofyoureyesbutyourenotseeingitverylaststepisatruegiveawaypromised",
+  "decoded_message_sha256": "ca3d8ab58d893c9a3b955adbdb4f6bf812dd86941401f2d583729e1c1e16c5f5",
+  "decoding_rule": "reverse the 8 bits within each byte, then reverse the order of the 161 bytes",
+  "decoded_message_exact": true
 }
