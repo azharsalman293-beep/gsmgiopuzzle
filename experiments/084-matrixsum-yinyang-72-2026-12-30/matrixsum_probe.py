@@ -245,6 +245,32 @@ def main():
     a1sum = lambda text: sum(ord(ch) - 64 for ch in text if "A" <= ch <= "Z")
     assert len(one_stream) == 101 and len(zero_stream) == 95
     one_sum, zero_sum = a1sum(one_stream), a1sum(zero_stream)
+    prime_row_records = [
+        {"cell": i, "row": i // 14 + 1, "column": i % 14 + 1,
+         "letter": mask_window[i], "bit": mask[i]}
+        for i in range(196) if i // 14 + 1 in PRIMES
+    ]
+    prime_column_records = [
+        {"cell": i, "row": i // 14 + 1, "column": i % 14 + 1,
+         "letter": mask_window[i], "bit": mask[i]}
+        for i in range(196) if i % 14 + 1 in PRIMES
+    ]
+    def split_axis(records):
+        one_text = "".join(x["letter"] for x in records if x["bit"] == 1)
+        zero_text = "".join(x["letter"] for x in records if x["bit"] == 0)
+        return {
+            "one_length": len(one_text), "zero_length": len(zero_text),
+            "one_text": one_text, "zero_text": zero_text,
+            "one_a1z26": a1sum(one_text), "zero_a1z26": a1sum(zero_text),
+            "one_prime_basics": dict(Counter(x for x in one_text if x in "BCEG")),
+            "zero_prime_basics": dict(Counter(x for x in zero_text if x in "BCEG")),
+            "one_sha256": hashlib.sha256(one_text.encode()).hexdigest(),
+            "zero_sha256": hashlib.sha256(zero_text.encode()).hexdigest(),
+        }
+    prime_axes = {
+        "prime_rows": split_axis(prime_row_records),
+        "prime_columns": split_axis(prime_column_records),
+    }
     prime_intersections = []
     for row_index in sorted(PRIMES):
         for col_index in sorted(PRIMES):
@@ -652,6 +678,7 @@ def main():
             "zero_stream_96_sha256": hashlib.sha256(zero_stream_96.encode()).hexdigest(),
             "zero_stream_96_Czero_sha256": hashlib.sha256(zero_stream_96_Czero.encode()).hexdigest(),
         },
+        "prime_axes": prime_axes,
         "mask_split": {
             "source_window_start": 276,
             "source_window_end_exclusive": 472,
