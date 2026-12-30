@@ -131,6 +131,22 @@ def seven_key_transform(source: str, keys: list[str], layout: str, method: str) 
         decoded = [poly_decrypt(block, keys[i % 7], method) for i, block in enumerate(blocks)]
         return "".join(decoded)
     raise AssertionError(f"unknown seven-key layout: {layout}")
+def seven_key_block_transpose(source: str, keys: list[str], decrypt: bool) -> str:
+    if len(source) != 476 or len(keys) != 7:
+        raise AssertionError("block transpose requires 476 source letters and seven 7-letter keys")
+    out = []
+    for block_index in range(68):
+        block = source[block_index * 7:(block_index + 1) * 7]
+        key = keys[block_index % 7]
+        order = sorted(range(7), key=lambda i: (key[i], i))
+        if decrypt:
+            restored = [""] * 7
+            for j, source_index in enumerate(order):
+                restored[source_index] = block[j]
+            out.extend(restored)
+        else:
+            out.extend(block[i] for i in order)
+    return "".join(out)
 def english_shape(text: str) -> dict:
     common = ("THE", "AND", "ING", "ENT", "ION", "HER", "FOR", "THA", "NTH", "INT", "ERE", "TIO", "TER", "EST", "ERS", "ATI", "HAT", "ATE", "ALL", "ETH", "HES", "VER", "HIS", "OFT", "ITH", "YOU", "WAS", "ARE", "NOT", "BUT", "HAVE", "THAT")
     hits = sum(text.count(token) for token in common)
@@ -297,6 +313,17 @@ def main() -> None:
         key_text = vic_decode("".join(f"{value:02d}" for value in sums))
         row_keys = [key_text[i * 7:(i + 1) * 7] for i in range(7)]
         column_keys = ["".join(key_text[r * 7 + col] for r in range(7)) for col in range(7)]
+        for key_orientation, keys in (("rows", row_keys), ("columns", column_keys)):
+            for rule_id, source_text in reinserted_texts.items():
+                for decrypt in (False, True):
+                    transformed = seven_key_block_transpose(source_text, keys, decrypt)
+                    name = "/".join((order_name, key_orientation, rule_id, "blockwise_columnar", "decrypt" if decrypt else "encrypt"))
+                    seven_password_probe_results[name] = {
+                        "source_length": len(source_text),
+                        "key_lengths": [len(key) for key in keys],
+                        "key_sha256": [hashlib.sha256(key.encode("ascii")).hexdigest() for key in keys],
+                        "output": english_shape(transformed),
+                    }
         for key_orientation, keys in (("rows", row_keys), ("columns", column_keys)):
             for rule_id, source_text in reinserted_texts.items():
                 for layout in ("interleaved", "contiguous", "block_cycle"):
