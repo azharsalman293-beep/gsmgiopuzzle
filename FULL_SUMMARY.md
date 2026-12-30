@@ -715,3 +715,11 @@ no fitted masks, offsets, or invented zeroing criteria.
 - Concatenated 1,288-bit token transcription SHA-256: `f57865d4211d8541c5e6b9b3fe72831e64d7fa81d57137d928ea39b7baa5d2fc`.
 - Exact values are preserved in `experiments/094-hint161-transcription-2026-12-31/results/p01_hint161_transcription_summary.json`.
 - This recovers the source data, not its intended interpretation. The 7×23 arrangement and any matrix-sum / prime / zeroing operation remain hypotheses until supported by the creator's actual ordered instructions.
+
+
+### Experiment 095 — bounded matrixsumlist census on 161 tokens (CI pending)
+
+- Uses the verified 161-token transcription from 094 (PSM4/11 exact agreement). Treats the high five bits of each byte as values 0..31; low three bits remain the constant `110`.
+- Tests only the two natural 7×23 / 23×7 row-major layouts and their raw row/column sums, with prime-valued sums and exact 479/484 coincidences reported. It verifies sum conservation and the affine relation to full-byte sums.
+- No zeroing, reinsertion, modulus, text decoding, cipher, or yin-yang operation is included. The 7×23 arrangement remains a hypothesis, not a primary-quoted instruction.
+- Branch: `codex/experiment-095-matrixsumlist-161-grid-20261231`. Focused CI pending.
