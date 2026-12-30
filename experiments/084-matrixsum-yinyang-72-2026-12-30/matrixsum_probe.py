@@ -258,10 +258,21 @@ def main():
     def split_axis(records):
         one_text = "".join(x["letter"] for x in records if x["bit"] == 1)
         zero_text = "".join(x["letter"] for x in records if x["bit"] == 0)
+        one_sum_axis, zero_sum_axis = a1sum(one_text), a1sum(zero_text)
+        difference_axis = zero_sum_axis - one_sum_axis
+        balance_letter = chr(64 + difference_axis) if 1 <= difference_axis <= 26 else None
+        zero_balance_positions = [
+            {"row": x["row"], "column": x["column"], "cell_index_zero_based": x["cell"],
+             "letter": x["letter"], "bit": x["bit"]}
+            for x in records if x["bit"] == 0 and x["letter"] == balance_letter
+        ] if balance_letter else []
         return {
             "one_length": len(one_text), "zero_length": len(zero_text),
             "one_text": one_text, "zero_text": zero_text,
-            "one_a1z26": a1sum(one_text), "zero_a1z26": a1sum(zero_text),
+            "one_a1z26": one_sum_axis, "zero_a1z26": zero_sum_axis,
+            "zero_minus_one_difference": difference_axis,
+            "difference_as_A1Z26_letter": balance_letter,
+            "zero_stream_occurrences_of_difference_letter": zero_balance_positions,
             "one_prime_basics": dict(Counter(x for x in one_text if x in "BCEG")),
             "zero_prime_basics": dict(Counter(x for x in zero_text if x in "BCEG")),
             "one_sha256": hashlib.sha256(one_text.encode()).hexdigest(),
