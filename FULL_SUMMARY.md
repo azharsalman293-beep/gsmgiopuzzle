@@ -831,3 +831,11 @@ The same run now also forms the 7×5 matrix of selector residues mod5, zeroing t
 - Uses seven row sums as indices into the seven content words (one-based direct, with zero-based mod7 control) and five column sums modulo5 into the five-word suffix. For each selected word, Yin-Yang means first+last letter.
 - Tests each selected word/pair, initials, endings, interleaved/grouped sequences, reversals and row/column combinations against C04's seven blobs using established forms and controls.
 - Branch: `codex/experiment-101-architect-yinyang-words-20261231`. Focused CI pending.
+
+
+#### Experiment 101 result — CI verified, no decryptions
+
+- Focused run `52855791281` passed C04 positive/negative controls and oracle self-check.
+- Used 7×5 row sums to index seven Architect content words (one-based and zero-based mod7 control), and column sums modulo5 to index the five-word suffix; applied Yin-Yang first/last-letter pairs.
+- 58 distinct candidate strings across seven fixed blobs and three established forms: 1,218 declared combinations, 580 applicable attempts, 638 skips; zero plaintext-gate passes, zero scalar checks, zero target hits.
+- This closes only the tested 7×5 index/word-pair password readings.
