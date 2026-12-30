@@ -53,3 +53,5 @@ Implementation note: load the exact eight B07 rules dynamically; no new insertio
 Padding-only events are classified by printable-byte fraction and boundary bytes only; no plaintext or key material is emitted.
 
 The B07 password probe report records only padding quality indicators (printable fraction and boundary bytes), never decrypted plaintext.
+
+New bounded family: the original 14x14 matrix (not the speculative red-row extension) is summed by rows and columns; both list orders, ASCII-byte, decimal, CSV, and 1-based prime-index subsets are tested against the same three envelopes.
