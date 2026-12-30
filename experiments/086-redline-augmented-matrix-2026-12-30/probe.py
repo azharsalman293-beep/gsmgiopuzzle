@@ -36,13 +36,17 @@ def main() -> None:
     if image.size != (1048, 1556):
         raise AssertionError(f"unexpected poster dimensions: {image.size}")
 
-    # Verify the red divider is a full-width, solid 15-pixel stripe.
-    red_rows = []
-    for y in range(1048, 1080):
-        if all(image.getpixel((x, y)) == RED for x in range(image.width)):
-            red_rows.append(y)
-    if red_rows != list(range(1048, 1063)):
+    # The bunny grid is the exact 1047x1047 crop; the poster canvas is 1048 wide.
+    grid_width = 1047
+    red_rows = [
+        y for y in range(1000, 1100)
+        if all(image.getpixel((x, y)) == RED for x in range(image.width))
+    ]
+    if len(red_rows) != 15 or red_rows != list(range(red_rows[0], red_rows[0] + 15)):
         raise AssertionError(f"red divider geometry changed: {red_rows}")
+    red_start = red_rows[0]
+    if red_start != 1047:
+        raise AssertionError(f"red divider no longer directly follows the 1047px grid: {red_start}")
 
     grid = []
     offwhite_positions = []
@@ -50,8 +54,8 @@ def main() -> None:
     for r in range(14):
         row = []
         for c in range(14):
-            x = int((c + 0.5) * 1048 / 14)
-            y = int((r + 0.5) * 1048 / 14)
+            x = int((c + 0.5) * grid_width / 14)
+            y = int((r + 0.5) * grid_width / 14)
             rgb = image.getpixel((x, y))
             if rgb not in DIGITS:
                 raise AssertionError(f"unexpected grid colour at {(r, c)}: {rgb}")
@@ -104,7 +108,7 @@ def main() -> None:
     report = {
         "status": "STRUCTURE_REPRODUCED",
         "image_size": list(image.size),
-        "red_divider": {"rgb": list(RED), "y_start": 1048, "height_px": 15, "width_px": 1048},
+        "red_divider": {"rgb": list(RED), "y_start": red_start, "height_px": len(red_rows), "width_px": 1048},
         "grid_color_counts": {str(k): v for k, v in color_counts.items()},
         "offwhite_cell": {"row_zero_based": 7, "col_zero_based": 4, "flat_position_1based": 103, "zeroed": True},
         "matrix_shape": [15, 14],
