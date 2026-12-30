@@ -3,7 +3,7 @@
 The 1169-byte Cosmic slice is trimmed, XORed by the documented 8-byte
 mask, and decrypted as an OpenSSL Salted__ AES-256-CBC blob using the
 documented 32-byte raw password composition. The script never writes
-plaintext, scalar blocks, password bytes, or the 30-byte operand.
+plaintext, candidate-x blocks, password bytes, or the 30-byte operand.
 It also independently reconstructs the 35-byte selector from the Bifid
 odd stream using 1-indexed prime positions 2,3,5,7.
 """
@@ -116,7 +116,7 @@ def main():
         raise AssertionError("30-byte operand mismatch")
     blocks=[plaintext[31+i*32:31+(i+1)*32] for i in range(35)]
     if len(blocks)!=35 or any(len(b)!=32 for b in blocks):
-        raise AssertionError("35x32 scalar block layout mismatch")
+        raise AssertionError("35x32 candidate-x block layout mismatch")
     x_values=[int.from_bytes(b,"big") for b in blocks]
     def valid_curve_x(x):
         if x>=FIELD_P:return False
@@ -160,14 +160,14 @@ def main():
       "controls":{"slice_and_drop_last":True,"xor_salted_header":True,
                   "salt_pin":True,"evp_md5_aes256cbc":True,
                   "pkcs7_unpad":True,"plaintext_hash":True,
-                  "operand_pin":True,"35_scalar_blocks":True,
+                  "operand_pin":True,"35_candidate_x_blocks":True,
                   "valid_x_coordinate_count_22":True,"0x77_positions":True,
                   "selector_35_bytes":True},
-      "interpretation_limit":"Reproduces the documented Chain4 plaintext and selector only. The XOR mask has secondary provenance; this is not proof of author intent. No scalar-operation schedule or target key is tested. Plaintext, password and scalar blocks are not written."
+      "interpretation_limit":"Reproduces the documented Chain4 plaintext and selector only. The XOR mask has secondary provenance; this is not proof of author intent. No point-operation schedule or target key is tested. Plaintext, password and candidate-x blocks are not written."
     }
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    print(f"P01 chain4-reconstruction: plaintext=1151/{sha(plaintext)[:12]} blocks=35 valid={sum(valid)}/35 selector=35/{sha(selector)[:12]} controls=True")
+    print(f"P01 chain4-reconstruction: plaintext=1151/{sha(plaintext)[:12]} blocks=35 valid_x={sum(valid_x)}/35 selector=35/{sha(selector)[:12]} controls=True")
     return 0
 
 if __name__=="__main__":
