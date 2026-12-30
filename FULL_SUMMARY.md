@@ -699,3 +699,16 @@ no fitted masks, offsets, or invented zeroing criteria.
 - Re-runs only those two exact attempts from 092, records non-sensitive plaintext gate metrics (no plaintext bytes), and checks one-byte-mutated negative diagnostics.
 - Reuses J04's six blob pins, Phase-2 known-answer decrypt and planted round-trip. No expanded candidate search.
 - Branch: `codex/experiment-093-padding-event-audit-20261231`.
+
+
+### Experiment 093 — exact padding-event audit (CI verified)
+
+- Focused run `52850582430` reproduced the two exact 092 padding events with all controls passing. Phase3.2 candidate: 2,431 bytes, 38.87% printable, 498 letters, 19 common digraphs, vowel ratio 0.1767; no magic/JSON/structured signal. Cosmic candidate: 1,327 bytes, 37.68% printable, 268 letters, 13 common digraphs, vowel ratio 0.1828; no magic/JSON/structured signal.
+- Both fail the sustained-printable and A04 letter gates. One-byte-mutated passwords fail padding on both blobs. No prize hit.
+- Verdict: both events are random padding. The exact 092 LEAD91 square-local row/column permutation family is closed at its registered scope. No more widening of this hypothesis.
+
+### Next primary-grounded research priority — recover the 161-token source values
+
+- A01's census and Discoveries #27–29 identify the creator-authenticated final sequence: yellow/blue → primes → `matrixsumlist` → `lastwordsbeforearchichoice` → yin-yang. The clue fixes ingredient order but not matrix shape or operation parameters.
+- The 2023-02-23 artifact has 161 tokens (7×23 arithmetic), but prior records explicitly say the token values are not transcribed locally. That is the missing input preventing a faithful test of the matrixsumlist stage.
+- Next task: inspect and transcribe the original 2023-02-23 image byte-for-byte, verify all 161 tokens and the stated low-bit/checksum observations, then derive only transformations constrained by the creator's order. Do not invent a 7×23 matrix interpretation from the count alone.
