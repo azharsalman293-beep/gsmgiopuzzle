@@ -1,0 +1,63 @@
+{
+  "experiment": "093-padding-event-audit-2026-12-31",
+  "agent": "P01",
+  "workflow_run": 52850582430,
+  "workflow_url": "https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/52850582430",
+  "status": "REPRODUCTION_PASS",
+  "registered_attempts_repeated": 2,
+  "controls": {
+    "construction": true,
+    "six_blob_pins": true,
+    "phase2_known_answer": true,
+    "planted_round_trip": true,
+    "all_pass": true
+  },
+  "events": [
+    {
+      "material": "rows_lehmer/square25/forward",
+      "form": "sha256_hex_ascii",
+      "blob": "phase3.2",
+      "digest": "md5",
+      "padding_valid": true,
+      "plaintext_length": 2431,
+      "plaintext_sha256": "a081327b3df25d3e174cf768fea98857bbeae740fa725b91458fab2a3f74aa6d",
+      "printable_ratio": 0.38872891814068283,
+      "sustained_printable_071": false,
+      "magic_hits": [],
+      "structured_json": false,
+      "structured_071": false,
+      "letter_count": 498,
+      "digraph_count": 19,
+      "vowel_ratio": 0.17670682730923695,
+      "a04_letter_gate_pass": false,
+      "gate_pass": false
+    },
+    {
+      "material": "rows_lehmer/square25/forward",
+      "form": "raw_bytes",
+      "blob": "cosmic",
+      "digest": "md5",
+      "padding_valid": true,
+      "plaintext_length": 1327,
+      "plaintext_sha256": "acbc1bda28a59af559adf0e46aa4823b345a722018d80b75c3b703ab9c70f3f9",
+      "printable_ratio": 0.37678975131876413,
+      "sustained_printable_071": false,
+      "magic_hits": [],
+      "structured_json": false,
+      "structured_071": false,
+      "letter_count": 268,
+      "digraph_count": 13,
+      "vowel_ratio": 0.1828358208955224,
+      "a04_letter_gate_pass": false,
+      "gate_pass": false
+    }
+  ],
+  "one_byte_mutation_negative_control": {
+    "phase3_2_padding_valid": false,
+    "cosmic_padding_valid": false,
+    "all_gate_passes": false
+  },
+  "gate_passes": 0,
+  "hits": [],
+  "interpretation": "Both exact padding events reproduced but were unstructured and failed both components of the plaintext gate. The one-byte mutation controls failed padding as expected. Treat the two events as random padding, not a key."
+}
