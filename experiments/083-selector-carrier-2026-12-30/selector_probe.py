@@ -4,7 +4,7 @@ import hashlib, json, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "experiments/070-binary-partitions-2026-10-13"))
 import probe
 sys.path.insert(0, str(ROOT / "experiments/069-prime-balance-2026-10-13"))
