@@ -94,8 +94,8 @@ def main():
     }
     specs={
       "post_bifid_payload":("payload",lambda r:alphabet.index(r["payload"]),23),
-      "pre_bifid_source_A":("source_a",lambda r:ord(r["source_a"])-ord("A"),9),
-      "pre_bifid_source_B":("source_b",lambda r:ord(r["source_b"])-ord("A"),9),
+      "pre_bifid_source_A":("source_a",lambda r:sq.index(r["source_a"]),25),
+      "pre_bifid_source_B":("source_b",lambda r:sq.index(r["source_b"]),25),
       "selector_square_cell":("selector_cell",lambda r:r["selector_cell"],25),
       "payload_square_cell":("payload_cell",lambda r:r["payload_cell"],25),
     }
