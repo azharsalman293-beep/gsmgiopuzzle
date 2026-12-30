@@ -42,7 +42,7 @@ def candidate_texts(rows, cols, window):
     zero_positions = {2, 3, 5, 7}
     window_zero_positions = "".join("0" if i + 1 in zero_positions else ch for i, ch in enumerate(window))
     window_delete_positions = "".join(ch for i, ch in enumerate(window, 1) if i not in zero_positions)
-    window_nul_positions = "".join("\\0" if i + 1 in zero_positions else ch for i, ch in enumerate(window))
+    window_nul_positions = "".join("\0" if i + 1 in zero_positions else ch for i, ch in enumerate(window))
     window_zero_prime_letters = "".join("0" if ch in "BCEG" else ch for ch in window)
     window_delete_prime_letters = "".join(ch for ch in window if ch not in "BCEG")
     return {
