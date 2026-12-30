@@ -487,6 +487,8 @@ def main():
     assert all(polyalpha_controls.values())
 
     cipher_inputs = {
+        "architect_window_196": mask_window,
+        "architect_window_196_Czero": mask_window_zeroed,
         "one_stream_101": one_stream,
         "zero_stream_95": zero_stream,
         "one_stream_96_after_BEEEE_removal": one_stream_96,
