@@ -654,3 +654,18 @@ no fitted masks, offsets, or invented zeroing criteria.
   until the report is generated and the controls pass.
 - If negative with controls passing, proceed to 081/CONTINUE Branch 8(b):
   the Bifid rail-interleaving permutation, then 8(c) key-square geometry.
+
+
+### Experiment 090 — selector rail order carrier (CI verified)
+
+- Focused run `52849513107` completed successfully. Reconstruction, six C03 blob pins, Phase-2 known-answer decrypt, planted round-trip, permutation bijection, Lehmer inverse and rank inverse all passed.
+- Selector counts: B=51, C=80, D=64, E=61. Six stable-order materials × three established password forms × six blobs × two EVP digests = 216 attempts.
+- Result: 216/216 executed, 0 valid-padding decryptions, 0 plaintext-gate passes, 0 prize hits. This closes only the registered selector stable-sort permutation / inverse-rank / Lehmer forms, not the Bifid rail-interleaving permutation.
+- Report summary: `experiments/090-selector-order-carrier-2026-12-31/results/p01_selector_order_carrier_summary.json`.
+
+### Experiment 091 — Bifid rail-interleaving permutation (CI pending)
+
+- Following 081/CONTINUE Branch 8(b), P01 reconstructs the exact 1,140-coordinate split permutation from full-period Bifid: [0,2,...,1138,1,3,...,1139].
+- It reads only permutation, inverse-rank, and Lehmer representations, uint16 big-endian, forward/reverse; 216 attempts against the six pinned blobs with established EVP forms.
+- Controls reuse J04's blob pins, Phase-2 known-answer decrypt and planted round-trip, plus coordinate-count, bijection, inverse-rank and Lehmer round-trip assertions.
+- Branch: `codex/experiment-091-bifid-rail-permutation-20261231`. Wait for focused workflow results before interpreting the probe.
