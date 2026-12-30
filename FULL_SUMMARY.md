@@ -731,7 +731,12 @@ no fitted masks, offsets, or invented zeroing criteria.
 
 ### Experiment 096 — canonical 14×14 marker matrixsumlist (CI pending)
 
-- Returns to the primary 14×14 puzzle grid, not the 161-message artifact. It applies the established 24-marker spiral and first-24-prime assignment, Y=4/B=6, with non-marker cells zero; emits separate blue, yellow and combined row/column sums.
-- Controls require exact marker sequence `BBBBYBBBYYBBBBYBBYYBYYBY`, 15 blue / 9 yellow, blue prime sum 484, yellow prime sum 479, and combined matrix total 4820.
+- Returns to the primary 14×14 puzzle grid, not the 161-message artifact. It applies the established 24-marker spiral and first-24-prime assignment. Prime values occupy marker cells; Y=4/B=6 remain separate resistor labels, not multipliers. It emits blue, yellow and combined row/column sums, plus the two previously documented zeroing alternatives.
+- Controls require exact marker sequence `BBBBYBBBYYBBBBYBBYYBYYBY`, 15 blue / 9 yellow, blue prime sum 484, yellow prime sum 479, and combined prime-matrix total 963. Explicit zeroing variants are blue prime 5 (23 active markers) and blue primes 2+3 (22 active markers), each balancing the two colour sums to 479.
 - No modulo, text decoding, indexing into Architect, cipher or key checks. The intended use of the sum lists remains unproven.
 - Branch: `codex/experiment-096-marker-matrixsumlist-20261231`. Focused CI pending.
+
+
+#### Experiment 096 correction
+
+The first draft incorrectly multiplied prime values by the resistor labels 4/6. That interpretation is withdrawn. The corrected script stores prime p at each marker cell and keeps B=6/Y=4 separate, matching the actual 069 color-prime sums (484/479). It also records both previously identified zeroing alternatives. Await the corrected focused CI run; the earlier total 4820 belongs only to the withdrawn multiplication.
