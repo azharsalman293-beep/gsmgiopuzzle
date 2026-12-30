@@ -149,10 +149,30 @@ def main() -> None:
             "padding_only_events": result["padding_only_events"],
         }
 
+    b07_path = ROOT / "experiments/074-oracle-recheck-2026-11-29/scripts/b07_prime_reinsertion.py"
+    spec = importlib.util.spec_from_file_location("b07_prime_reinsertion", b07_path)
+    if spec is None or spec.loader is None:
+        raise AssertionError("could not load preregistered B07 reinsertion rules")
+    b07 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b07)
+    tail570 = b07.load_tail570()
+    reinsertion_password_results = {}
+    for rule in b07.RULES:
+        reinserted, _offsets = rule["fn"](tail570)
+        for material_name, material in b07.materials_for(reinserted).items():
+            reinsertion_password_results[rule["id"] + "/" + material_name] = {
+                "output_length": len(reinserted),
+                "output_sha256": hashlib.sha256(reinserted.encode("ascii")).hexdigest(),
+                "material_length": len(material),
+                "material_sha256": hashlib.sha256(material).hexdigest(),
+                "oracle": safe_oracle(material),
+            }
+
     oracle_results = {
         "raw_23_bytes": safe_oracle(payload),
         "46_hex_char_text": safe_oracle(selected.encode("ascii")),
         "first_hint_answer_HASHTHETEXT": safe_oracle(b"HASHTHETEXT"),
+        "prime_reinsertion_outputs_as_passwords": reinsertion_password_results,
         "phase1_form_answer": safe_oracle(b"theflowerblossomsthroughwhatseemstobeaconcretesurface"),
         "phase2_answer_causality": safe_oracle(b"causality"),
         "rabbit_url_answer": safe_oracle(b"gsmg.io/theseedisplanted"),
