@@ -1,0 +1,24 @@
+name: Red-line 210-cell prime probe
+
+on:
+  push:
+    branches: [codex/redline-prime-210-20261230]
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Pillow
+        run: python -m pip install "Pillow>=10,<13"
+      - name: Run bounded probe
+        run: python experiments/086-redline-augmented-matrix-2026-12-30/probe.py
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: redline-prime-report
+          path: experiments/086-redline-augmented-matrix-2026-12-30/redline_prime_report.json
