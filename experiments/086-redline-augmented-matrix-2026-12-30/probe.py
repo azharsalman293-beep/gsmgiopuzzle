@@ -126,6 +126,10 @@ def seven_key_transform(source: str, keys: list[str], layout: str, method: str) 
             for j, ch in enumerate(stream):
                 out[j * 7 + i] = ch
         return "".join(out)
+    if layout == "block_cycle":
+        blocks = [source[i:i + 7] for i in range(0, len(source), 7)]
+        decoded = [poly_decrypt(block, keys[i % 7], method) for i, block in enumerate(blocks)]
+        return "".join(decoded)
     raise AssertionError(f"unknown seven-key layout: {layout}")
 def english_shape(text: str) -> dict:
     common = ("THE", "AND", "ING", "ENT", "ION", "HER", "FOR", "THA", "NTH", "INT", "ERE", "TIO", "TER", "EST", "ERS", "ATI", "HAT", "ATE", "ALL", "ETH", "HES", "VER", "HIS", "OFT", "ITH", "YOU", "WAS", "ARE", "NOT", "BUT", "HAVE", "THAT")
@@ -295,7 +299,7 @@ def main() -> None:
         column_keys = ["".join(key_text[r * 7 + col] for r in range(7)) for col in range(7)]
         for key_orientation, keys in (("rows", row_keys), ("columns", column_keys)):
             for rule_id, source_text in reinserted_texts.items():
-                for layout in ("interleaved", "contiguous"):
+                for layout in ("interleaved", "contiguous", "block_cycle"):
                     for method in ("beaufort", "vigenere"):
                         transformed = seven_key_transform(source_text, keys, layout, method)
                         name = "/".join((order_name, key_orientation, rule_id, layout, method))
