@@ -282,6 +282,43 @@ def main():
         "prime_rows": split_axis(prime_row_records),
         "prime_columns": split_axis(prime_column_records),
     }
+    subset_specs = {
+        "all_cells": lambda x: True,
+        "prime_rows": lambda x: x["row"] in PRIMES,
+        "nonprime_rows": lambda x: x["row"] not in PRIMES,
+        "prime_columns": lambda x: x["column"] in PRIMES,
+        "nonprime_columns": lambda x: x["column"] not in PRIMES,
+        "prime_intersections": lambda x: x["row"] in PRIMES and x["column"] in PRIMES,
+        "prime_row_or_column": lambda x: x["row"] in PRIMES or x["column"] in PRIMES,
+        "nonprime_row_and_column": lambda x: x["row"] not in PRIMES and x["column"] not in PRIMES,
+    }
+    subset_balance_census = {}
+    for subset_name, predicate in subset_specs.items():
+        subset = [x for x in prime_row_records + [
+            {"cell": i, "row": i // 14 + 1, "column": i % 14 + 1,
+             "letter": mask_window[i], "bit": mask[i]}
+            for i in range(196) if i // 14 + 1 not in PRIMES
+        ] if predicate(x)]
+        one_subset = [x for x in subset if x["bit"] == 1]
+        zero_subset = [x for x in subset if x["bit"] == 0]
+        one_total = sum(ord(x["letter"]) - 64 for x in one_subset if "A" <= x["letter"] <= "Z")
+        zero_total = sum(ord(x["letter"]) - 64 for x in zero_subset if "A" <= x["letter"] <= "Z")
+        difference = zero_total - one_total
+        balance_letter = chr(64 + abs(difference)) if 1 <= abs(difference) <= 26 else None
+        target_stream = zero_subset if difference > 0 else one_subset
+        occurrences = [
+            {"row": x["row"], "column": x["column"], "cell_index_zero_based": x["cell"],
+             "letter": x["letter"]}
+            for x in target_stream if balance_letter and x["letter"] == balance_letter
+        ]
+        subset_balance_census[subset_name] = {
+            "cell_count": len(subset),
+            "one_count": len(one_subset), "zero_count": len(zero_subset),
+            "one_a1z26": one_total, "zero_a1z26": zero_total,
+            "zero_minus_one_difference": difference,
+            "difference_letter": balance_letter,
+            "matching_occurrences_in_larger_sum_stream": occurrences,
+        }
     prime_intersections = []
     for row_index in sorted(PRIMES):
         for col_index in sorted(PRIMES):
@@ -690,6 +727,7 @@ def main():
             "zero_stream_96_Czero_sha256": hashlib.sha256(zero_stream_96_Czero.encode()).hexdigest(),
         },
         "prime_axes": prime_axes,
+        "subset_balance_census": subset_balance_census,
         "mask_split": {
             "source_window_start": 276,
             "source_window_end_exclusive": 472,
@@ -802,6 +840,6 @@ def main():
     }
     assert all(report["controls"].values()) and aes_attempts == len(forms) * 3 * len(blobs) * 2 and all(aes_controls.values())
     (HERE / "matrixsum_report.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"mask_split":report["mask_split"],"prime_basic_transfer":report["prime_basic_transfer"],"prime_axes":report["prime_axes"],"matrix_caesar": {"trial_count":len(matrix_shift_records),"hits":matrix_shift_hits,"best_ngrams":[{"mode":x["mode"],"sign":x["sign"],"zero_prime_slots":x["zero_prime_slots"],"ngrams":x["common_english_ngrams"],"decoded_text":x["decoded_text"]} for x in matrix_shift_records if x["common_english_ngrams"]]}, "polyalphabetic": {"trial_count":len(polyalpha_records),"hits":polyalpha_hits,"controls":polyalpha_controls,"best_ngrams":[{"input":x["input"],"key":x["key"],"mode":x["mode"],"reverse":x["reverse_input"],"ngrams":x["common_english_ngrams"]} for x in polyalpha_records if x["common_english_ngrams"]]}, "bifid": {"trial_count":len(bifid_records),"hits":bifid_hits,"best_ngrams":[{"input":x["input"],"key_order":x["key_order"],"period":x["period"],"ngrams":x["common_english_ngrams"]} for x in bifid_records if x["common_english_ngrams"]]}, "aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
+    print(json.dumps({"grid":report["grid"],"architect_window":report["architect_window"],"controls":report["controls"],"candidate_count":report["candidate_count"],"hits":report["hits"],"mask_split":report["mask_split"],"prime_basic_transfer":report["prime_basic_transfer"],"prime_axes":report["prime_axes"],"subset_balance_census":report["subset_balance_census"],"matrix_caesar": {"trial_count":len(matrix_shift_records),"hits":matrix_shift_hits,"best_ngrams":[{"mode":x["mode"],"sign":x["sign"],"zero_prime_slots":x["zero_prime_slots"],"ngrams":x["common_english_ngrams"],"decoded_text":x["decoded_text"]} for x in matrix_shift_records if x["common_english_ngrams"]]}, "polyalphabetic": {"trial_count":len(polyalpha_records),"hits":polyalpha_hits,"controls":polyalpha_controls,"best_ngrams":[{"input":x["input"],"key":x["key"],"mode":x["mode"],"reverse":x["reverse_input"],"ngrams":x["common_english_ngrams"]} for x in polyalpha_records if x["common_english_ngrams"]]}, "bifid": {"trial_count":len(bifid_records),"hits":bifid_hits,"best_ngrams":[{"input":x["input"],"key_order":x["key_order"],"period":x["period"],"ngrams":x["common_english_ngrams"]} for x in bifid_records if x["common_english_ngrams"]]}, "aes": {"attempts":aes_attempts,"padding_events":aes_records,"hits":aes_hits,"controls":aes_controls}},indent=2))
 if __name__ == "__main__":
     main()
