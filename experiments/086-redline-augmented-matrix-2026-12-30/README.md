@@ -37,3 +37,5 @@ Geometry note: the source grid is cropped at 1047x1047; the verified red stripe 
 Execution note: divider pixels are detected by their red RGB range, then geometry is asserted.
 
 Geometry note: the grid edge is resolved from the measured divider position, not assumed.
+
+Sampling note: classify each 3x-upscaled 75px cell by majority colour, not its centre pixel.
