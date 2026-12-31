@@ -100,6 +100,48 @@ def candidate_materials() -> dict[str, bytes]:
                 raw = "".join(seq).encode()
                 add(f"token-combo-{size}-{order_name}", raw)
                 add(f"token-combo-{size}-{order_name}-sha256", hashlib.sha256(raw).digest())
+    # Exact SalPhaseIon stream boundaries: 91-symbol lead, 104-bit label, 570-symbol FAED tail.
+    repo_root = Path(__file__).resolve().parents[5]
+    transcription = (repo_root / "derived/transcriptions/salphaseion/textarea_0.txt").read_text(encoding="utf-8")
+    compact = "".join(transcription.split())
+    if len(compact) < 765:
+        raise ValueError("SalPhaseIon transcription is shorter than the authenticated stream layout")
+    lead91 = compact[:91].upper()
+    label104 = compact[91:195]
+    tail570 = compact[195:765].upper()
+    if not re.fullmatch(r"[A-I]{91}", lead91) or not re.fullmatch(r"[01]{104}", label104) or not re.fullmatch(r"[A-I]{570}", tail570):
+        raise ValueError("SalPhaseIon lead/label/tail boundaries failed validation")
+    for label, value in (("lead91", lead91), ("tail570", tail570),
+                         ("tail570-even-rail", tail570[::2]), ("tail570-odd-rail", tail570[1::2]),
+                         ("tail570-reversed", tail570[::-1])):
+        raw = value.encode("ascii")
+        add(f"salphaseion-{label}", raw)
+        add(f"salphaseion-{label}-sha256", hashlib.sha256(raw).digest())
+        add(f"salphaseion-{label}-letters-lower", value.lower().encode("ascii"))
+    # Creator-stated Beaufort key, applied to the exact extracted streams.
+    beaufort_key = "THEMATRIXHASYOU"
+    def beaufort(text: str, key: str) -> str:
+        return "".join(chr(65 + ((ord(key[i % len(key)]) - 65) - (ord(ch) - 65)) % 26)
+                       for i, ch in enumerate(text))
+    for stream_name, stream in (("lead91", lead91), ("tail570", tail570),
+                                ("tail570-even", tail570[::2]), ("tail570-odd", tail570[1::2])):
+        for key_name, key in (("forward", beaufort_key), ("reverse", beaufort_key[::-1])):
+            transformed = beaufort(stream, key)
+            raw = transformed.encode("ascii")
+            add(f"beaufort-{stream_name}-{key_name}", raw)
+            add(f"beaufort-{stream_name}-{key_name}-sha256", hashlib.sha256(raw).digest())
+    # Recorded DBBI row/column sums and the creator's named matrixsumlist token.
+    for label, value in {
+        "dbbi-row-sums": "55656860496362",
+        "dbbi-column-sums": "28384237243315343539263338",
+        "dbbi-row-mod9": "1256408",
+        "dbbi-column-mod9": "1261666783862",
+        "matrixsumlist": "matrixsumlist",
+        "architect-plaintext": (repo_root / "experiments/069-prime-balance-2026-10-13/architect.bin").read_text(encoding="ascii"),
+    }.items():
+        raw = value.encode("ascii")
+        add(f"matrix-and-architect-{label}", raw)
+        add(f"matrix-and-architect-{label}-sha256", hashlib.sha256(raw).digest())
     add("carried-code-raw", CARRIED_CODE)
     add("carried-code-hex-lower", CARRIED_CODE.hex().encode())
     add("carried-code-hex-upper", CARRIED_CODE.hex().upper().encode())
