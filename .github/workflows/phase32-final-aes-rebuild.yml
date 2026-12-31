@@ -2,7 +2,7 @@ name: Phase 3.2 final AES rebuild
 on:
   push:
     branches:
-      - codex/phase32-final-aes-rebuild-20261231
+      - codex/phase32-final-aes-rebuild-run2-20261231
     paths:
       - "experiments/069-prime-balance-2026-10-13/sources/gsmgio-5btc-puzzle-master/solver/phase32_final_aes_rebuild.py"
       - ".github/workflows/phase32-final-aes-rebuild.yml"
