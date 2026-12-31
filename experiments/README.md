@@ -4,12 +4,12 @@ Each experiment directory contains the exact inputs, parameters, output paths, a
 
 An experiment is not evidence of intent. It is a record of a transformation or falsification test. Reports must distinguish observed output from interpretation and must record failed or anomalous results.
 
-Latest continuation: [072-prime-bit-selector-2026-10-14/REPORT.md](072-prime-bit-selector-2026-10-14/REPORT.md),
-with [the current route tree](072-prime-bit-selector-2026-10-14/CONTINUE.md).
-Confirms residual order under marker-removal and selector-preserving controls;
-tests 5,328 distinct prime bit-selection materials, all negative. All 1,776
-packed outputs are outside the previous static raw-map census. Snapshots 069–071
-remain unchanged. The prize key remains unfound.
+Latest continuation: [083-bifid-pairing-2026-12-31/REPORT.md](083-bifid-pairing-2026-12-31/REPORT.md),
+with [the current route tree](083-bifid-pairing-2026-12-31/CONTINUE.md).
+Confirms the exact full-period Bifid pairing, explains the 10-pair and 49-pair
+marker boundaries, and isolates the two aligned 236-character source halves.
+Corrects K01's subset-order statistic as tautological. The final transform and
+terminal key remain open; no prize claim is made.
 
 Previous continuation: [071-endpoint-instructions-2026-10-14/REPORT.md](071-endpoint-instructions-2026-10-14/REPORT.md),
 with [the current route tree](071-endpoint-instructions-2026-10-14/CONTINUE.md).
