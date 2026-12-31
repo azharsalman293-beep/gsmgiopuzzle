@@ -6,14 +6,7 @@ This repository is an evidence-first investigation of the GSMG.IO Bitcoin puzzle
 
 **The puzzle is NOT SOLVED.** No private key or prize mechanism has been independently established.
 
-Latest continuation, experiment 072 (2026-10-14): the order signal persists
-after removing the SHA header or the entire prefix through Z, including under
-shuffles that preserve the aligned B/C/D/E classes and legal Bifid support.
-The final conditional row diagnostic is p≈0.00065; this is local structural
-evidence, not a decoding or prize claim. A new prime-indexed bit-selector family
-adds 5,328 distinct materials, all negative. See the
-[current report](experiments/072-prime-bit-selector-2026-10-14/REPORT.md) and
-[continuation tree](experiments/072-prime-bit-selector-2026-10-14/CONTINUE.md).
+Latest continuation, experiment 083 (2026-12-31): reconstructs the full-period Bifid pairing and explains the source-pair cutoffs. The first ten odd-rail symbols are `TSEDOMKAHS` (reversed `SHAKMODEST`); the first 49 decoded pairs are `BTCSEED` plus the 91-character block ending in Z. The remaining source suffix is two aligned 236-character halves: `TAIL[49:285]` and `TAIL[334:570]`. K01's D=0 order-preservation is a subset-order tautology, not key evidence. See the [current report](experiments/083-bifid-pairing-2026-12-31/REPORT.md) and [continuation](experiments/083-bifid-pairing-2026-12-31/CONTINUE.md). The puzzle remains unsolved.
 
 Previous continuation, experiment 071 (2026-10-14): the Bifid text splits as `BTCSEED` (7), a
 91-letter block ending in its sole `Z`, and a 472-letter suffix. Header plus
@@ -36,7 +29,7 @@ bounded header-password readings miss the exact prize gates. Read the
 [previous continuation](experiments/070-binary-partitions-2026-10-13/CONTINUE.md).
 Snapshot 072 supersedes these earlier priority lists. No prize key was found.
 
-The strongest unresolved branch is the byte-for-byte interpretation of the two SalPhaseIon digit streams and their relationship to the final encrypted blobs. The official 2023 hint, when bit-reversed per byte and read in reverse token order, names `yellow blue primes matrixsumlist lastwordsbeforearchichoice yinyang` and says the password is in front of the solver's eyes. Public “Half and Better Half” and 1327-byte Cosmic Duality claims are not accepted as final proof: the derived addresses do not match either funded target, and issue #106's full sweep witnesses are not locally available.
+The strongest unresolved branch is the creator-specified operation on the two aligned 236-character source halves. Experiment 083 establishes their exact Bifid pairing and boundaries; the `Yin-Yang`, `superpositions`, and `temporary dissemination` instructions remain unparameterized. No candidate has passed terminal AES decryption and both target oracles.
 
 ## Evidence policy
 
