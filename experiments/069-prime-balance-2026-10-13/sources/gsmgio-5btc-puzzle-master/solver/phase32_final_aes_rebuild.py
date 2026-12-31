@@ -130,6 +130,33 @@ def candidate_materials() -> dict[str, bytes]:
             raw = transformed.encode("ascii")
             add(f"beaufort-{stream_name}-{key_name}", raw)
             add(f"beaufort-{stream_name}-{key_name}-sha256", hashlib.sha256(raw).digest())
+    # Bifid decryption of the 570-symbol FAED stream using the recovered 3x3 key square.
+    square = "DBIFHCEGA"
+    coordinates = {ch: (i // 3, i % 3) for i, ch in enumerate(square)}
+    def bifid_decrypt(ciphertext: str, period: int) -> str:
+        out = []
+        for start in range(0, len(ciphertext), period):
+            block = ciphertext[start:start + period]
+            pairs = [coordinates[ch] for ch in block]
+            flattened = [row for row, _ in pairs] + [col for _, col in pairs]
+            for i in range(0, len(flattened), 2):
+                row, col = flattened[i], flattened[i + 1]
+                out.append(square[row * 3 + col])
+        return "".join(out)
+    bifid_period_results = {}
+    for period in (570, 38, 26, 19, 13, 10, 7, 5, 3, 1):
+        decoded = bifid_decrypt(tail570, period)
+        bifid_period_results[str(period)] = decoded
+        raw = decoded.encode("ascii")
+        add(f"bifid-dbifhcega-period-{period}", raw)
+        add(f"bifid-dbifhcega-period-{period}-sha256", hashlib.sha256(raw).digest())
+        for key_name, key in (("forward", beaufort_key), ("reverse", beaufort_key[::-1])):
+            transformed = beaufort(decoded, key)
+            transformed_raw = transformed.encode("ascii")
+            add(f"bifid-beaufort-period-{period}-{key_name}", transformed_raw)
+            add(f"bifid-beaufort-period-{period}-{key_name}-sha256", hashlib.sha256(transformed_raw).digest())
+    if not any(value.startswith("BTCSEEDDEOEMCKEADHBS") for value in bifid_period_results.values()):
+        add("bifid-prefix-check-failed", b"no-period-matched-reported-prefix")
     # Recorded DBBI row/column sums and the creator's named matrixsumlist token.
     for label, value in {
         "dbbi-row-sums": "55656860496362",
