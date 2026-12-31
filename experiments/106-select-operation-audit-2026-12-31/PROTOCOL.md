@@ -1,66 +1,57 @@
-# Experiment 106 — SELECT instruction audit (preregistered)
+# Experiment 106 — primary-source positional-operation audit
 
-**Status: PROTOCOL FROZEN / EXECUTION NOT YET CLAIMED.**
+**Status: corrected protocol; execution pending.**
 
-Branch: `fix/experiment-104-cosmic-control-id-20261231`
+## Latest evidence baseline
 
-## Research question
+The default-branch README and experiment 072 supersede older 069/071 continuation priorities:
+- Residual order survives removal of the SHA marker prefix and the full prefix through the sole Z.
+- The signal survives conditional shuffles preserving aligned B/C/D/E selector classes and legal Bifid support.
+- After-Z conditional row statistic: p≈0.00065 under the declared local model; not globally corrected significance.
+- Prime-bit interpretation: 5,328 distinct materials, zero exact prize/open-door hits; do not repeat.
+- No primary-supported positional decoder has been identified.
 
-The authenticated Architect plaintext contains the instruction sequence:
+The 83/84-cell DBBI and 16/7 vs 15/8 readings are not established by experiments 069–072 and are excluded unless primary evidence supports them.
 
-- carry / reinsert the prime basics;
-- after that, select from “over twenty three ciphers, sixteen encryptions and/or seven intertwined passwords”;
-- find the actual private key.
+## Confirmed facts versus interpretations
 
-Experiment 106 asks whether **SELECT** specifies a finite, reproducible operation over creator-authored source objects, rather than inviting arbitrary selection or combinatorial brute force.
+1. Poster arithmetic: blue 484, yellow 479. Two balancing subsets: zero {5} (23 active markers) or zero {2,3} (22). Neither is proven intended.
+2. Architect offset 479 begins PRIVATEKEY; promising fitted pointer, not a key.
+3. LEAD-derived Bifid output: BTCSEED7 | block91 ending Z | suffix472; header plus suffix =479. Boundary arithmetic confirmed; intended cut/reinsertion rule unconfirmed.
+4. Inverse encoding suffix472 yields original source spans TAIL[49:285] + TAIL[334:570]. Preserve original offsets.
+5. Experiment 072 confirms residual ordering under its declared models, but does not identify a cipher or prove the 16-column layout is intended.
+6. SalPhaseIon directly yields four fields: matrixsumlist, lastwordsbeforearchichoice, thispassword, enter; plus visible strings shabefourfirsthintisyourlastcommand and shabefanstoo. Seven independent password literals were not decoded.
 
-## Evidence boundary
+## Main question
 
-Primary-source computations already recorded in experiment 069:
-- canonical poster marker stream: `BBBBYBBBYYBBBBYBBYYBYYBY`;
-- first 24 consecutive primes 2..89;
-- blue sum 484, yellow sum 479;
-- zeroing blue prime 5 yields 479 active markers and a 479 pointer to `PRIVATEKEY` in the authenticated Architect text.
+Find a primary-source-supported position-dependent operation on the paired source and residual order. Experiment 072 is the latest continuation authority.
 
-Important limitations:
-- The balancing operation is not unique: experiment 069 records both zeroing {5} (23 active markers) and zeroing {2,3} (22 active markers).
-- The 479 pointer is promising, not proven creator intent or a private key.
-- Experiment 105 already tested 546 materials / 14,178 scalar derivations from its enumerated families against both funded prize addresses; do not repeat that family.
-- The old 83-cell / 84-cell DBBI readings and 16/7 vs 15/8 split are **not accepted as inputs** in this protocol unless exact primary-source bytes, offsets, and a creator instruction supporting that reading are independently located. They are not established by experiments 069, 071, or 105.
+### Preregistered constraints
 
-## Frozen protocol
+- Inputs must be authenticated primary artifacts or descendants with path, SHA-256, length, decoding and offsets.
+- Preserve original positions in TAIL[49:285] and TAIL[334:570]; do not reset indices after diagnostic cuts.
+- Derive key, period, index base, grouping and direction from explicit primary instructions or an independently forced source relation.
+- The observed 16-column layout is exploratory, not automatically an intended cipher parameter.
+- Do not invent arbitrary transpositions, masks, offsets, prime grids, password schedules, cipher catalogues or child derivation paths.
+- Freeze the transformation and expected invariants before evaluating outputs. Verify inverse/re-encoding or a planted control.
+- If no primary clue specifies the operation, report underdetermination rather than generating arbitrary candidates.
 
-### A. Source inventory
-1. Use only authenticated creator artifacts already preserved in `raw/` and their verified decoded descendants.
-2. Record each source path, byte length, SHA-256, decoding, and exact offset range.
-3. Separate literal creator text from solver-added labels, inferred operands, and community claims.
-4. Inventory every object plausibly described by the Architect as a cipher, encryption, or password. No object may enter a candidate list solely because its length or output looks convenient.
+## SELECT wording: separate audit
 
-### B. Interpret SELECT before testing
-For each candidate interpretation, preregister:
-- the exact candidate set and its provenance;
-- whether selection is by index, marker, prime position, ordering, or another explicitly stated rule;
-- index base and direction;
-- treatment of the 23-marker / 22-marker ambiguity;
-- the role and order of the 16 encryptions and seven intertwined passwords;
-- the exact output representation and inverse/reconstruction check.
+The Architect wording about “over twenty three ciphers, sixteen encryptions and/or seven intertwined passwords” must be read in full authenticated context. It does not prove 23 source cipher objects, 16 operations, or seven independently decoded passwords. Resolve references from primary evidence before building any candidate list. Do not conflate this with the unresolved positional decoder.
 
-A rule is eligible only if its choices are directly specified by a primary clue or forced by an independently verified source relation. No post-hoc offsets, masks, permutations, password schedules, or cipher modes.
+## Avoid repeats
 
-### C. Controls
-1. Demonstrate the selection operation on a planted/synthetic control with a known answer.
-2. Verify that the operation is deterministic and reversible where the proposed mechanism requires reversibility.
-3. Run both admissible prime-balance readings separately; do not merge their outputs.
-4. Keep every intermediate and negative result, with hashes and exact indices.
+- Experiment 070: 16,777,216 static map/order combinations and other declared families.
+- Experiment 071: 96 AES readings, 70 bridge materials, 15 source materials.
+- Experiment 072: 6,912 labeled prime-bit paths / 5,328 distinct materials.
+- Experiment 105: 546 materials / 14,178 derivations.
+No reruns without a genuinely new primary input or operation.
 
-### D. Prize gate
-A candidate is accepted only if the resulting scalar, under the supported compressed or uncompressed P2PKH serialization, independently reproduces one of the two funded prize HASH160/address targets. Readable text, valid padding, a plausible phrase, a valid WIF, or a 16/7 count alone is not a solution.
+## Acceptance gate
 
-## Stop conditions
-- If the source does not define the candidate objects or selection rule, stop and report underdetermination rather than inventing a search.
-- If a finite preregistered family produces no exact target match, report only that bounded negative.
-- Do not repeat experiment 105's 546-material / 14,178-derivation family.
-- Do not merge PR #17 without explicit user instruction.
+Readable fragments, statistical order, valid scalars/WIFs, padding, or matching lengths are not solutions. Require reproducible derivation and exact equality to either funded prize address under both public-key serializations. Keep candidates offline; no submissions, transactions or external secret disclosure.
 
-## Next action
-Locate and bind the primary-source operands for the 23 ciphers / 16 encryptions / seven intertwined passwords, then freeze a machine-readable manifest before any key derivation. If those operands cannot be tied to primary evidence, return to experiment 071's open question: the rule for prime placement/reinsertion across the 91-letter boundary and the removed 49 source pairs.
+## Immediate next step
+
+Audit authenticated Architect and SalPhaseIon text in context against exact source spans and experiment 072's order report. Determine whether primary wording defines a deterministic positional operation. If yes, preregister exact algorithm and controls. If not, document the missing rule and stop that branch rather than inventing one.
