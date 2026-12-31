@@ -67,15 +67,6 @@ def matrix_scalars():
             rows=[reduce_cells(row,red) for row in cells]
             cols=[reduce_cells([cells[i][j] for i in range(7)],red) for j in range(16)]
             fam=f"cell_{cop}_reduce_{red}"
-            for i,v in enumerate(rows): emit(f"{fam}_row{i+1}",v)
-            for j,v in enumerate(cols): emit(f"{fam}_column{j+1}",v)
-            for label,vals in ((fam+"_rows",rows),(fam+"_cols",cols)):
-                for i in range(len(vals)//2):
-                    a,b=vals[i],vals[-1-i]
-                    emit(f"{label}_pair{i}_sum",(a+b)%N)
-                    emit(f"{label}_pair{i}_diff",abs(a-b)%N)
-                if len(vals)%2: emit(f"{label}_center",vals[len(vals)//2])
-            # Operand modes are applied to each 23-value row/column output and YY output.
             base=[]
             base.extend((f"{fam}_row{i+1}",v) for i,v in enumerate(rows))
             base.extend((f"{fam}_column{j+1}",v) for j,v in enumerate(cols))
@@ -86,9 +77,9 @@ def matrix_scalars():
                     base.append((f"{label}_pair{i}_diff",abs(a-b)%N))
                 if len(vals)%2: base.append((f"{label}_center",vals[len(vals)//2]))
             for label,v in base:
-                emit(label+"_operand_none",v)
-                emit(label+"_operand_plus",(v+operand)%N)
-                emit(label+"_operand_minus",(v-operand)%N)
+                for mode,candidate in (("none",v%N),("plus",(v+operand)%N),("minus",(v-operand)%N)):
+                    if candidate:
+                        candidates.append((label+"_operand_"+mode,candidate.to_bytes(32,"big")))
     # Match the exact 549-candidate construction from Experiment 103.
     if len(candidates)!=549: raise AssertionError(f"candidate count {len(candidates)} != 549")
     return candidates, source
