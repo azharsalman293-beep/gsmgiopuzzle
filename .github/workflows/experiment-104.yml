@@ -11,6 +11,7 @@ on:
       - "experiments/102-14x14-architect-yinyang-2026-12-31/**"
       - "experiments/103-seven-by-sixteen-matrix-2026-12-31/**"
       - "experiments/104-phase32-final-aes-2026-12-31/**"
+      - "experiments/105-yinyang-479-prize-gate-2026-12-31/**"
       - "experiments/075-digitstream-blobs-2026-11-29/**"
       - ".github/workflows/experiment-104.yml"
   pull_request:
@@ -50,6 +51,8 @@ jobs:
           python experiments/103-seven-by-sixteen-matrix-2026-12-31/scripts/p01_seven_by_sixteen_matrix.py
       - name: Run experiment 104 directly
         run: python experiments/104-phase32-final-aes-2026-12-31/scripts/p01_phase32_final_aes.py
+      - name: Gate primary-hint Yin-Yang derivations against funded addresses
+        run: python experiments/105-yinyang-479-prize-gate-2026-12-31/scripts/p01_yinyang_479_prize_gate.py
       - name: Upload experiment 104 report
         if: always()
         uses: actions/upload-artifact@v4
@@ -65,4 +68,5 @@ jobs:
             experiments/102-14x14-architect-yinyang-2026-12-31/results/*.json
             experiments/103-seven-by-sixteen-matrix-2026-12-31/results/*.json
             experiments/104-phase32-final-aes-2026-12-31/results/*.json
+            experiments/105-yinyang-479-prize-gate-2026-12-31/results/*.json
           if-no-files-found: warn
