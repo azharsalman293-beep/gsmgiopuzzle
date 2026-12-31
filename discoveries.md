@@ -1687,3 +1687,28 @@ Batch 001's 528 materials `VERIFIED NEGATIVE`; oracle settled on
 Batch 003 onward. The puzzle is NOT SOLVED.
 
 Reproducible script: `experiments/074-oracle-recheck-2026-11-29/scripts/b01_oracle_crosscheck.py`, `experiments/074-oracle-recheck-2026-11-29/scripts/oracle_verified.py`, `experiments/074-oracle-recheck-2026-11-29/scripts/b03_recheck_a02_a03.py`, `experiments/074-oracle-recheck-2026-11-29/scripts/b04_recheck_a04.py`, `experiments/074-oracle-recheck-2026-11-29/scripts/b05_recheck_a05_a06.py`, `experiments/074-oracle-recheck-2026-11-29/scripts/b06_recheck_a07_a08.py`, `experiments/074-oracle-recheck-2026-11-29/scripts/b10_controls_census.py`; CI reports under `experiments/074-oracle-recheck-2026-11-29/results/`.
+
+
+## Discovery #79 — Bifid pair provenance explains the 10/49 cutoffs
+
+Date: 2026-12-31. Experiment: `experiments/083-bifid-pairing-2026-12-31/`.
+
+The full-period Bifid decode of TAIL570 pairs source characters `TAIL[k]` and
+`TAIL[k+285]`. Decoded even positions combine their row coordinates; decoded
+odd positions combine their column coordinates. The first ten odd-rail symbols
+are `TSEDOMKAHS`, the reverse of `SHAKMODEST`; the I/O filter removes the O,
+so nine of those ten positions appear in the retained set. The first 49 decoded
+pairs are `BTCSEED` plus the 91-character block ending in Z. After that prefix,
+the original source is exactly two aligned 236-character spans:
+`TAIL[49:285]` and `TAIL[334:570]`.
+
+This explains the K01 source-pair cutoffs as known marker boundaries. K01's
+D=0 relative-order result is a subset-order tautology because the restricted
+sets retain original indices; it is not cryptographic evidence. A bounded
+1:4 prime-weighted grouping test did not produce a verified plaintext or key.
+
+Status: Bifid pair mapping and boundary provenance `CONFIRMED`; final
+Yin-Yang/superposition/temporary-dissemination operation `OPEN`; puzzle NOT
+SOLVED.
+
+Reproducible script: `experiments/083-bifid-pairing-2026-12-31/reproduce.py`.
