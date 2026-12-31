@@ -215,16 +215,67 @@ def main():
                 if out is not None:
                     add_material(merged,f"beaufort_{stream_name}_{aname}_{direction}",out)
 
-    # The 096-102/098 helper scripts referenced by the earlier draft are
-    # not present in this repository tree. Do not invent or silently import
-    # substitutes: run the reproducible source-derived AES families here and
-    # record the unavailable families explicitly for a later restoration.
-    matrix_candidates=[]
+    # Restore and execute the exact helper families 096-103 from their
+    # dedicated experiment branches. Their outputs are derived in-memory;
+    # reports retain hashes/counts only, never passwords or private scalars.
+    yy=load_module("yy_104",YY_SCRIPT)
+    values,valid,residues,operand,source=yy.reconstruct()
+    marker_indices=source["0x77_block_indices"]
+    if marker_indices != [0,2,3,8,9,12,26]:
+        raise AssertionError("Chain4 marker provenance mismatch in 104")
+
+    # 099: 7x5 selector matrix -> row/column sums and Yin-Yang pair readings.
+    m99=load_module("matrixsumlist_099",M099_SCRIPT)
+    matrix_values=[residues[i] if valid[i] else 0 for i in range(35)]
+    matrix=[matrix_values[i*5:(i+1)*5] for i in range(7)]
+    row_sums=[sum(row) for row in matrix]
+    col_sums=[sum(matrix[r][col] for r in range(7)) for col in range(5)]
+    row_pairs=[row_sums[i]+row_sums[6-i] for i in range(3)]+[row_sums[3]]
+    col_pairs=[col_sums[0]+col_sums[4],col_sums[1]+col_sums[3],col_sums[2]]
+    m099_materials=m99.build_candidates(matrix,row_sums,col_sums,row_pairs,col_pairs)
+    import_materials(merged,m099_materials,"experiment_099")
+
+    # 100: canonical 14x14 marker matrix variants and serializations.
+    m96=load_module("marker_matrix_096",ROOT/"experiments/096-marker-matrixsumlist-2026-12-31/scripts/p01_marker_matrixsumlist.py")
+    m100=load_module("matrixsumlist_100",M100_SCRIPT)
+    variants,image_sha=m100.matrix_variants(m96)
+    m100_materials=m100.build_materials(variants)
+    import_materials(merged,m100_materials,"experiment_100")
+
+    # 101: seven Architect words selected by the 7x5 matrixsumlist.
+    m101=load_module("architect_words_101",W101_SCRIPT)
+    m101_materials=m101.build_materials(row_sums,col_sums)
+    import_materials(merged,m101_materials,"experiment_101")
+
+    # 102: the 14x14 blue-prime-5 balanced matrix and last-14-word readings.
+    m102=load_module("architect_words_102",W102_SCRIPT)
+    blue_prime5=next(v for v in variants if v["name"]=="blue_prime5")
+    if blue_prime5["active_markers"]!=23 or blue_prime5["blue_total"]!=479 or blue_prime5["yellow_total"]!=479:
+        raise AssertionError("14x14 balanced matrix control mismatch in 104")
+    m102_materials=m102.build_materials(blue_prime5["row_sums"],blue_prime5["column_sums"],
+        blue_prime5["row_pair_sums"],blue_prime5["column_pair_sums"])
+    import_materials(merged,m102_materials,"experiment_102")
+
+    # 103: reconstruct the 7x16 password-hash/survivor matrix and include
+    # its 549 explicitly enumerated scalar outputs as raw32 and ASCII-hex
+    # candidate materials for the final Phase-3.2 AES blob.
+    matrix_candidates,unmarked_indices,survivor_positions,survivor_source_indices=matrix_103_candidates(
+        values,marker_indices,operand)
+    for label,data in matrix_candidates:
+        add_material(merged,"experiment_103:"+label,data)
+        add_material(merged,"experiment_103_hex:"+label,data.hex())
+
     matrix_dependency_status={
-      "yinyang_098": "missing_from_repository",
-      "matrixsumlist_096_100": "missing_from_repository",
-      "architect_yinyang_101_102": "missing_from_repository",
-      "seven_by_sixteen_103": "not_run_without_reconstruct_inputs"
+      "yinyang_098":"restored_and_reconstructed",
+      "matrixsumlist_096_100":"restored_and_reconstructed",
+      "architect_yinyang_101_102":"restored_and_reconstructed",
+      "seven_by_sixteen_103":"restored_and_reconstructed",
+      "chain4_marker_indices":marker_indices,
+      "seven_by_sixteen_candidate_count":len(matrix_candidates),
+      "experiment_099_material_count":len(m099_materials),
+      "experiment_100_material_count":len(m100_materials),
+      "experiment_101_material_count":len(m101_materials),
+      "experiment_102_material_count":len(m102_materials)
     }
 
     # B8 is the exact final Salted__ AES string in phase3.2.ipynb.
@@ -288,9 +339,17 @@ def main():
       "beaufort":{"stated_key":"THEMATRIXHASYOU","source_stream_lengths":
         {k:len(v) for k,v in beaufort_inputs.items()},
         "even256_length":len(even),"odd256_length":len(odd)},
-      "matrixsumlist":{"status":"not_run_missing_dependencies"},
-      "seven_by_sixteen":{"status":"not_run_missing_reconstruct_inputs",
-        "candidate_scalar_count":len(matrix_candidates)},
+      "matrixsumlist":{"status":"restored_and_tested",
+        "experiment_099_materials":len(m099_materials),
+        "experiment_100_materials":len(m100_materials)},
+      "architect_yinyang":{"status":"restored_and_tested",
+        "experiment_101_materials":len(m101_materials),
+        "experiment_102_materials":len(m102_materials)},
+      "seven_by_sixteen":{"status":"restored_and_tested",
+        "candidate_scalar_count":len(matrix_candidates),
+        "unmarked_block_count":len(unmarked_indices),
+        "survivor_positions":survivor_positions,
+        "survivor_source_block_indices":survivor_source_indices},
       "dependency_status":matrix_dependency_status,
       "candidate_material_count":len(materials),
       "forms":list(FORMS),
