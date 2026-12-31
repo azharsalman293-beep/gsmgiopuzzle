@@ -2,6 +2,14 @@ name: Experiment 104 isolated
 on:
   push:
     paths:
+      - "experiments/096-marker-matrixsumlist-2026-12-31/**"
+      - "experiments/097-chain4-reconstruction-2026-12-31/**"
+      - "experiments/098-yinyang-operation-maps-2026-12-31/**"
+      - "experiments/099-matrixsumlist-passwords-2026-12-31/**"
+      - "experiments/100-14x14-matrixsumlist-2026-12-31/**"
+      - "experiments/101-architect-yinyang-words-2026-12-31/**"
+      - "experiments/102-14x14-architect-yinyang-2026-12-31/**"
+      - "experiments/103-seven-by-sixteen-matrix-2026-12-31/**"
       - "experiments/104-phase32-final-aes-2026-12-31/**"
       - "experiments/075-digitstream-blobs-2026-11-29/**"
       - ".github/workflows/experiment-104.yml"
@@ -22,6 +30,16 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install "beautifulsoup4>=4.12,<5" "cryptography>=42,<48" "numpy>=2,<3" "Pillow>=10,<13" "requests>=2.31,<3"
+      - name: Rebuild clue-derived helper families in dependency order
+        run: |
+          python experiments/096-marker-matrixsumlist-2026-12-31/scripts/p01_marker_matrixsumlist.py
+          python experiments/097-chain4-reconstruction-2026-12-31/scripts/p01_chain4_reconstruction.py
+          python experiments/098-yinyang-operation-maps-2026-12-31/scripts/p01_yinyang_operation_maps.py
+          python experiments/099-matrixsumlist-passwords-2026-12-31/scripts/p01_matrixsumlist_passwords.py
+          python experiments/100-14x14-matrixsumlist-2026-12-31/scripts/p01_14x14_matrixsumlist.py
+          python experiments/101-architect-yinyang-words-2026-12-31/scripts/p01_architect_yinyang_words.py
+          python experiments/102-14x14-architect-yinyang-2026-12-31/scripts/p01_14x14_architect_yinyang.py
+          python experiments/103-seven-by-sixteen-matrix-2026-12-31/scripts/p01_seven_by_sixteen_matrix.py
       - name: Run experiment 104 directly
         run: python experiments/104-phase32-final-aes-2026-12-31/scripts/p01_phase32_final_aes.py
       - name: Upload experiment 104 report
@@ -29,5 +47,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: experiment-104-phase32-final-aes-report
-          path: experiments/104-phase32-final-aes-2026-12-31/results/p01_phase32_final_aes_report.json
+          path: |
+            experiments/096-marker-matrixsumlist-2026-12-31/results/*.json
+            experiments/097-chain4-reconstruction-2026-12-31/results/*.json
+            experiments/098-yinyang-operation-maps-2026-12-31/results/*.json
+            experiments/099-matrixsumlist-passwords-2026-12-31/results/*.json
+            experiments/100-14x14-matrixsumlist-2026-12-31/results/*.json
+            experiments/101-architect-yinyang-words-2026-12-31/results/*.json
+            experiments/102-14x14-architect-yinyang-2026-12-31/results/*.json
+            experiments/103-seven-by-sixteen-matrix-2026-12-31/results/*.json
+            experiments/104-phase32-final-aes-2026-12-31/results/*.json
           if-no-files-found: warn
