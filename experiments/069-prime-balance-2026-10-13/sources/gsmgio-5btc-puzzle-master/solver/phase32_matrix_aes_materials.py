@@ -50,7 +50,11 @@ def matrix_scalars():
     expected=[0,1,2,3,8,9,10,11,16,17,18,19,24,25,26,27]
     if pos!=expected: raise AssertionError("Lucas survivor indices drifted")
     survivors=[unmarked[i] for i in pos]
-    if bxor(unmarked) != __import__("functools").reduce(lambda a,b:bytes(x^y for x,y in zip(a,b)), survivors):
+    triangle=list(unmarked)
+    while len(triangle)>1:
+        triangle=[bytes(a^b for a,b in zip(triangle[i],triangle[i+1]))
+                  for i in range(len(triangle)-1)]
+    if triangle[0] != __import__("functools").reduce(lambda a,b:bytes(x^y for x,y in zip(a,b)), survivors):
         raise AssertionError("XOR-triangle survivor identity failed")
     hashes=[hashlib.sha256(t.encode()).digest() for t in TOKENS]
     if bxor(hashes)[:4].hex()!="a795de11": raise AssertionError("canonical token XOR control failed")
