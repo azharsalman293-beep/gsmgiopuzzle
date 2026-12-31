@@ -48,7 +48,6 @@ PHASE32_AES_KEY = bytes.fromhex(
     "250f37726d6862939f723edc4f993fde9d33c6004aab4f2203d9ee489d61ce4c"
 )
 
-HALF_PUBLIC = HALF_PUBLIC_UNCOMPRESSED
 def primes_through(limit: int) -> list[int]:
     return [
         value
