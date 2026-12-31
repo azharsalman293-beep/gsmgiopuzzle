@@ -11,7 +11,7 @@
 
 ## Next research priority
 
-Recover primary provenance for the Chain4 operands and rule before widening cryptographic sweeps. Specifically investigate the origin and exact source bytes for EC, ES, the 8-byte XOR mask, and the asserted 1168-byte Chain4 ciphertext. Compare only against authenticated creator captures or creator statements; community issue comments and solver notes remain secondary. Preserve exact byte offsets, hashes, and source provenance.
+Recover creator-primary provenance for the Chain4 wiring before widening cryptographic sweeps. E_C and E_S already have reproduced derivations from earlier primary-artifact chains, and E_B[:2] comes from the primary-derived Cosmic plaintext. The unresolved item is chiefly the 8-byte XOR mask (currently secondary-only, GalloClaudio64 issue #68) and whether the drop-last/XOR/EVP-MD5 interpretation is creator-intended. Also distinguish the 1169-byte slice cut from the primary Cosmic payload from the separate community-described 1168-byte Chain4 object whose independent bytes are not present. Compare only against authenticated creator captures or creator statements; community issue comments and solver notes remain secondary. Preserve exact byte offsets, hashes, and source provenance.
 
 If primary provenance cannot be recovered, keep the current Chain4 family classified as a reproducible secondary construction and pivot to a fresh primary-census of creator hints rather than inventing more key schedules.
 
