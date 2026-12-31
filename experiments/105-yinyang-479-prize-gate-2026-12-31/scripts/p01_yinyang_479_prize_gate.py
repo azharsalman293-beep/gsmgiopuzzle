@@ -6,10 +6,9 @@ This keeps the new observation separate from the unauthenticated Cosmic branch:
 * verify blue=484 and yellow=479, then zero blue prime 5 to balance 479=479;
 * use 479 as a zero-based index into the authenticated Architect plaintext;
 * enumerate only literal text/heart/140/source-code/prime/23-16-7 derivations;
-* exact-gate every resulting scalar against Half and Better Half.
+* exact-gate every resulting scalar against both funded prize addresses.
 
-The audit emits hashes and near-match diagnostics, but emits private material only
-if it exactly matches a prize target.
+The audit emits hashes and exact target-match metadata only; it never writes private scalars or WIFs.
 """
 
 from __future__ import annotations
@@ -479,7 +478,7 @@ def run() -> dict[str, object]:
         "cosmic_used": False,
         "authenticated_plaintext": {
             "length": len(plaintext),
-            "sha256": recovery["plaintext_sha256"],
+            "sha256": architect_sha256,
             "anchors_zero_based": anchors,
             "continuation_479_prefix": plaintext[479:639],
             "slice_479_484": plaintext[479:484],
