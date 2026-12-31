@@ -27,19 +27,6 @@ TARGETS = {
 def hash160(data: bytes) -> bytes:
     return hashlib.new("ripemd160", hashlib.sha256(data).digest()).digest()
 
-def wif(scalar: bytes, compressed: bool = True) -> str:
-    payload = b"\\x80" + scalar + (b"\\x01" if compressed else b"")
-    checksum = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
-    raw = payload + checksum
-    alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
-    value = int.from_bytes(raw, "big")
-    encoded = ""
-    while value:
-        value, rem = divmod(value, 58)
-        encoded = alphabet[rem] + encoded
-    pad = len(raw) - len(raw.lstrip(b"\\x00"))
-    return "1" * pad + (encoded or "")
-
 BLOB_B64 = (
     "U2FsdGVkX1+0Wl49gnWTyiimluu7V3+vl7st0gUt9sWDzNLxDmlPMsDSiuW2a46z"
     "gKlIi8aaqY5gpJPPEzW1n9n3/26qs4zstWtPKF8Zs/BTNN4IiEh4qu18mdC0NAv4"
@@ -152,7 +139,6 @@ def gate(scalar: bytes) -> dict | None:
         "prize": prize, "serialization": serialization,
         "target_hash160": TARGETS[prize].hex(),
         "private_key_hex": scalar.hex(),
-        "wif": wif(scalar, compressed=serialization == "compressed"),
     }
 
 def run() -> dict:
