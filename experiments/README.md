@@ -1,5 +1,8 @@
 # Experiments
 
+> **Audit update — 2026-12-31:** The puzzle remains **NOT SOLVED**. The repository now has audited experiment records through 108, including corrections to unverified, tautological, or withdrawn claims. This file's original continuation narrative is historical and must not be read as a complete summary of experiments 073–108. See the [master experiment status register](MASTER_EXPERIMENT_STATUS_069_108.md) and [audit addendum for 069–072/root documentation](AUDIT_ADDENDUM_2026-12-31_EXPERIMENTS_069_072_AND_ROOT_DOCS.md). No verified private key matches either funded target; PR #17 remains open and unmerged.
+
+
 Each experiment directory contains the exact inputs, parameters, output paths, and reports for one reproducible investigation.
 
 An experiment is not evidence of intent. It is a record of a transformation or falsification test. Reports must distinguish observed output from interpretation and must record failed or anomalous results.
