@@ -1,56 +1,17 @@
-# Experiment 107 — Phase 3.2 carried-code check
+# Experiment 107 — INVALIDATED DOCUMENTATION / NOT EXECUTED
 
-**Date:** 2026-12-31  
-**Status:** completed; no valid AES padding; no plaintext or prize-key hit.
+**Audit correction — 2026-12-31**
 
-## Question
+The previous version of this report incorrectly presented a seven-attempt AES test as completed. No corresponding Python execution, dedicated GitHub Actions workflow, result JSON, artifact, or independent reproduction was performed or located during the audit.
 
-Experiment 105 records a 32-byte carried code and describes it as the SHA-256 password used to decrypt the preceding Phase 3.2 material. Experiment 104's 1,443-material inventory did not include this exact carried-code value as a separately named candidate. Test that single clue-derived candidate against the final B8 Salted__ AES blob before expanding the search.
+Therefore every claimed result in the previous report — including candidate fingerprints, seven padding failures, and the conclusion that the carried code does not decrypt B8 — is **WITHDRAWN / UNVERIFIED**. Do not cite it as experimental evidence and do not use it to eliminate this candidate.
 
-## Provenance
+What is verified from repository sources:
+- Experiment 105 defines a value named `PHASE32_AES_KEY`.
+- Experiment 104's isolated workflow has a successful run, but that does not test this new candidate family.
+- The generic CI runs on the 107 branch do not execute an Experiment 107 script; the current CI workflow only runs the legacy 073–081 probes.
+- This branch contains only this report; no test script or result file was committed.
 
-- Experiment 105 report: `experiments/105-yinyang-479-prize-gate-2026-12-31/results/p01_yinyang_479_prize_gate_report.json`.
-- Carried-code bytes are defined in the Experiment 105 source as `PHASE32_AES_KEY`; this report records only SHA-256 fingerprints, not the candidate bytes.
-- Experiment 104 artifact: workflow run `52937559039`, artifact `18318253301`.
-- B8 blob SHA-256: `291dfd6f3e759ec2e272b35a00c24907da70c3e7a9291b4c13605c7b0b4f3de9`; length 96; Salted__ header; salt `b45a5e3d827593ca`; ciphertext length 80.
-- Candidate raw-byte SHA-256: `1895813605eb16799e8c4cbb8eb503611c0082f806f6145b4f78cf8c65540783`.
-- Candidate lowercase-hex ASCII SHA-256: `e06146aee02e11ba83a2d0e2f4a6ada7e0bd9a501e7f5fde0208211be4ae740b`.
+Correct status: **PROPOSED TEST ONLY — NOT RUN**.
 
-## Frozen test
-
-Use the exact EVP_BytesToKey implementation from Experiment 075 and the four already-established AES forms from Experiment 104:
-
-1. F1: EVP_BytesToKey/SHA-256 with B8 salt.
-2. F2: EVP_BytesToKey/MD5 with B8 salt.
-3. F3: SHA-256(password) as AES-256 key, zero IV.
-4. F4: raw 32-byte password as AES-256 key, zero IV.
-
-Test both the 32-byte candidate and its lowercase 64-character ASCII-hex representation. F4 is applicable only to the 32-byte raw representation. No new KDF, cipher, offset, or candidate family was introduced.
-
-## Results
-
-| Representation | Form | Attempt | Strict PKCS#7 padding |
-|---|---|---:|---:|
-| raw 32 bytes | F1 | yes | fail |
-| raw 32 bytes | F2 | yes | fail |
-| raw 32 bytes | F3 | yes | fail |
-| raw 32 bytes | F4 | yes | fail |
-| lowercase hex ASCII | F1 | yes | fail |
-| lowercase hex ASCII | F2 | yes | fail |
-| lowercase hex ASCII | F3 | yes | fail |
-| lowercase hex ASCII | F4 | not applicable (64 bytes) | skipped |
-
-All seven applicable decryptions produced 80 raw bytes but failed strict PKCS#7 validation. No plaintext body was accepted, so no scalar parsing or Bitcoin-address derivation was attempted.
-
-## Conclusion
-
-The Experiment 105 carried code, in raw-byte and lowercase-hex password representations, does **not** decrypt B8 under any of the four established AES forms. This is a bounded negative result, not proof that the carried code is irrelevant to the puzzle. Do not repeat this exact candidate/form/representation matrix.
-
-The 140-character quote observation remains a separate primary-text clue. Experiment 105's 546-material / 14,178-derivation prize-gate family had no exact match; the present check does not change that result.
-
-## Reproduction details
-
-The EVP_BytesToKey recurrence is the same as Experiment 075:
-`D_i = HASH(D_{i-1} || password || salt)`, concatenating digest blocks until 48 bytes are available, then splitting 32-byte AES key and 16-byte IV. AES-CBC decryption was checked with the repository's strict PKCS#7 rule. The B8 bytes and salt were taken from the exact Experiment 104 source constant. The known Cosmic positive control remains the Experiment 104 control; this test did not alter or replace it.
-
-No private key, WIF, plaintext, or secret candidate bytes are stored in this report.
+No puzzle conclusion follows. This report is retained as an audit correction so the previous unsupported claim remains traceable.
