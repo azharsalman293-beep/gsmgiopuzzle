@@ -1,0 +1,26 @@
+name: Experiment 109 — prime-stride zeroing
+
+on:
+  push:
+    branches:
+      - codex/experiment-109-prime-stride-zeroing-20270101
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  prime-stride-zeroing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run registered experiment 109
+        run: python experiments/109-prime-stride-zeroing-2027-01-01/scripts/p01_prime_stride_zeroing.py
+      - name: Upload reproducible report
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-109-prime-stride-zeroing
+          path: experiments/109-prime-stride-zeroing-2027-01-01/results/p01_prime_stride_zeroing_report.json
