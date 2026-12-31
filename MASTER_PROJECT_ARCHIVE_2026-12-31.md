@@ -234,3 +234,9 @@ Never write “solved”, “key found”, or “negative” without the exact s
 
 ---
 **Final status at archive creation:** this file consolidates the currently available records; it does not claim that every prior chat message has been recovered verbatim. The 2026-12-06 ZIP is a historical 956-entry snapshot, and current 069–108 records are maintained separately in the live GitHub audit branch. The remaining work is to continue source recovery and evidence-backed solving without losing any prior result.
+
+
+## 11. Latest source-audit addendum (2026-12-31)
+A direct review of the creator-source transcription and the complete 871-line historical attempt log is recorded here:
+[Creator-hint and historical attempt-log audit](CREATOR_HINT_AND_ATTEMPT_LOG_AUDIT_2026-12-31.md).
+This addendum distinguishes the historical v1–v78 attempt numbering from experiment IDs 003–108; preserves the exact seven-line 2023 pipeline; records the 2023/2025 YinYang + two-hour clue relationship; corrects the unsupported assumption that “Better Half” proves a private-key split or a named person's identity; and flags that the literal word “classic” must be verified against raw creator messages before being quoted. It also lists existing bounded YinYang, NOTES, close-friends, split-envelope, and post-479 negative tests, and defines the next task: build a v1–v78 ↔ 003–108 artifact crosswalk.
