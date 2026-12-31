@@ -18,10 +18,10 @@
 
 | Experiment | Topic | Current audit status | Main finding / caution |
 |---|---|---|---|
-| 069 | Prime balance / Architect anchor | Historical / source-backed | 484 blue, 479 yellow, and offset 479→PRIVATEKEY are structural clues/pointers, not a private key. |
-| 070 | Binary partitions / SHA-KMODEST | Historical / source-backed; bounded negative | Tested declared static mapping families without exact target hit; not exhaustive of all possible cryptographic constructions. |
-| 071 | Endpoint instructions / 91-472-479 | Historical / source-backed; bounded negative | Boundary relation reproducible; meaning/cut rule not confirmed. |
-| 072 | Prime-bit selector / order signal | Historical / structural | Order statistic exists under its declared model; not a decoder or key. |
+| 069 | Prime balance / Architect anchor | Local run recorded; no GitHub Actions run found | 484 blue, 479 yellow, and offset 479→PRIVATEKEY are structural clues/pointers, not a private key. Repaired local run and 15 controls; no CI run ID/artifact identified. |
+| 070 | Binary partitions / SHA-KMODEST | Local verification recorded; no GitHub Actions run found | 16,777,216 static map/order combinations and 3,000 wallet-chain comparisons; no exact hit. Local controls pass; not exhaustive of all possible cryptographic constructions. |
+| 071 | Endpoint instructions / 91-472-479 | Local verification recorded; no GitHub Actions run found | Boundary relation reproducible; 96 AES readings, 70 bridge materials and 15 source/prime materials negative; meaning/cut rule not confirmed. |
+| 072 | Prime-bit selector / order signal | Local verification recorded; no GitHub Actions run found | 5,328 materials negative; conditional order statistic p≈0.00065 under the declared model; not a decoder or key. |
 | 073 | Positional decoder batch | Executed / bounded negative | A10 passed 3/3 vectors; do not attribute general CI failure to A10. |
 | 074 | Oracle recheck | Executed / controls complete | Oracle cross-check passed; declared rechecks produced no prize hit. |
 | 075 | Digit streams / blob families | Executed / controls complete; bounded negative | One padding event did not pass plaintext gate; padding is not valid decryption. |
@@ -69,6 +69,7 @@
 - [Artifact addendum 090–105](AUDIT_ADDENDUM_2026-12-31_ARTIFACT_090_105.md)
 - [Experiment 095 correction](AUDIT_ADDENDUM_2026-12-31_EXPERIMENT_095.md)
 - [Register 106–108](EXPERIMENT_REGISTER_106_108.md)
+- [069–072 and root-doc provenance addendum](AUDIT_ADDENDUM_2026-12-31_EXPERIMENTS_069_072_AND_ROOT_DOCS.md)
 
 ## Cross-cutting conclusions
 
@@ -81,7 +82,7 @@
 
 ## Remaining audit work
 
-- Tie 069–072 historical reports to original run IDs/artifacts where possible, or retain the historical/source-backed label.
+- Do not label 069–072 as CI-verified: their saved verification files document local runs, and no GitHub Actions run for the saved main commit was found. Preserve this distinction in every future summary.
 - Reconcile the master register with root-level project docs (README.md, FULL_SUMMARY.md, FINAL_SOLUTION.md, INVESTIGATION_PROGRAM.md, ATTEMPT_LOG.md) using dated status corrections without rewriting historical evidence.
 - Locate any external source for experiments 084–086 if the project archive contains them; otherwise keep them not located.
 - Decide whether 083's 1:4 family is worth reconstructing as a new, preregistered test only after verifying its exact intended operation from primary wording. Do not silently promote the old unsupported claim.
