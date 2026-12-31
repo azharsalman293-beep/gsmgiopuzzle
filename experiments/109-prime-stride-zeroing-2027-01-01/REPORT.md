@@ -6,7 +6,7 @@ Puzzle status: **NOT SOLVED**
 
 ## Result
 
-Dedicated GitHub Actions run [53045797599](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53045797599) succeeded (job 164255982815). Artifact 18361988572 was uploaded; ZIP SHA-256: `2fd6f6d09f2a8f73fb386eab0e1544a184dc755cc5604c0ba955e13902801e33`.
+Dedicated GitHub Actions runs [53045797599](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53045797599) and [53045989240](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53045989240) both succeeded (jobs 164255982815 and 164256638727). The latest run uploaded artifact 18362258200; ZIP SHA-256: `8d9890d9b2b336f249c6b2f6c65b19ffdd85a2098dd912042540b1cc2a45d7e2`. The first run's artifact was 18361988572 (ZIP SHA-256 `2fd6f6d09f2a8f73fb386eab0e1544a184dc755cc5604c0ba955e13902801e33`). Both runs produced identical counts and verdicts.
 
 - Primary source hash matched; TAIL570 split into two verified 285-character A-I rails.
 - All 24 preregistered combinations ran (four prime strides × three rail masks × two semantics); all fixtures and preservation checks passed.
