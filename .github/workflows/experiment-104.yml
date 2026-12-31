@@ -25,6 +25,7 @@ on:
       - "experiments/102-14x14-architect-yinyang-2026-12-31/**"
       - "experiments/103-seven-by-sixteen-matrix-2026-12-31/**"
       - "experiments/104-phase32-final-aes-2026-12-31/**"
+      - "experiments/105-yinyang-479-prize-gate-2026-12-31/**"
       - "experiments/075-digitstream-blobs-2026-11-29/**"
       - ".github/workflows/experiment-104.yml"
 jobs:
