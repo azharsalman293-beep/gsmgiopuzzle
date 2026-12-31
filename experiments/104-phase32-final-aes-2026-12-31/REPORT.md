@@ -37,6 +37,6 @@ All ten padding-valid outputs are 79-byte bodies. Their printable ratios range f
 
 ## Provenance boundary
 
-The helper scripts were recovered from their dedicated experiment branches, not invented. However, reproducibility is not proof of creator intent. In particular, experiment 097's EC/ES components and XOR mask have secondary/solver provenance; the 1151-byte Chain4 plaintext and the 1168-byte mystery blob are not creator-primary bytes in this repository. Keep all Chain4/Yin-Yang conclusions conditional on those inputs until primary provenance is established.
+The helper scripts were recovered from their dedicated experiment branches, not invented. However, reproducibility is not proof of creator intent. In particular, E_C and E_S are reproduced from earlier primary-artifact chains, and E_B[:2] comes from the primary-derived Cosmic plaintext. The eight-byte XOR mask is secondary-only (attributed to GalloClaudio64 issue #68, with no creator source). The 1151-byte Chain4 plaintext is therefore a reproducible solver reconstruction, not authenticated creator plaintext. Its input is a 1169-byte slice of the primary Cosmic payload with a drop-last/XOR construction; do not confuse that derived 1168-byte buffer with the separate community-described 1168-byte Chain4 object whose independent bytes were never recovered. Keep Chain4/Yin-Yang conclusions conditional on the secondary mask and solver interpretation.
 
 A complete solution still requires an independently reproducible private scalar whose address equals `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`.
