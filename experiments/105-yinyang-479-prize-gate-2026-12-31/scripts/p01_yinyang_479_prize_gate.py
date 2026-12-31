@@ -131,6 +131,35 @@ def b58decode_check(value: str) -> bytes | None:
     return payload if checksum == expected else None
 
 
+def gate_selftest() -> dict[str, object]:
+    known = ec.derive_private_key(1, ec.SECP256K1()).public_key()
+    compressed = known.public_bytes(Encoding.X962, PublicFormat.CompressedPoint)
+    uncompressed = known.public_bytes(Encoding.X962, PublicFormat.UncompressedPoint)
+    observed = {
+        "compressed_scalar_1_hash160": hash160(compressed).hex(),
+        "uncompressed_scalar_1_hash160": hash160(uncompressed).hex(),
+    }
+    expected = {
+        "compressed_scalar_1_hash160": "751e76e8199196d454941c45d1b3a323f1433bd6",
+        "uncompressed_scalar_1_hash160": "91b24bf9f5288532960ac687abb035127b1d28a5",
+    }
+    if observed != expected:
+        raise ValueError("secp256k1/hash160 positive control failed")
+    target_hashes = {}
+    expected_targets = {
+        "prize_1": "a9553269572a317e39f0f518cb87c1a0ee1dbae4",
+        "prize_2": "4bc468447fe1b048ad030a2f9a125478eabc4ed6",
+    }
+    for name, address in TARGET_ADDRESSES.items():
+        payload = b58decode_check(address)
+        if payload is None or len(payload) != 21 or payload[0] != 0:
+            raise ValueError(f"invalid P2PKH target address: {name}")
+        target_hashes[name] = payload[1:].hex()
+    if target_hashes != expected_targets:
+        raise ValueError("Base58Check target-address control failed")
+    return {"secp256k1_hash160": observed, "target_hash160": target_hashes, "all_pass": True}
+
+
 class Audit:
     def __init__(self) -> None:
         self.materials: dict[str, bytes] = {}
@@ -432,6 +461,7 @@ def run() -> dict[str, object]:
     if anchors["PRIVATEKEY"] != yellow_sum:
         raise ValueError("balanced sum no longer indexes PRIVATEKEY")
 
+    oracle_controls = gate_selftest()
     audit = Audit()
     add_anchor_text_materials(audit, plaintext, anchors)
     quote_meta = add_quote_materials(audit)
@@ -506,6 +536,7 @@ def run() -> dict[str, object]:
             "hex": PHASE32_AES_KEY.hex(),
         },
         "targets": TARGET_ADDRESSES,
+        "oracle_controls": oracle_controls,
         "counts": {
             "materials": len(audit.materials),
             "materials_by_family": dict(sorted(audit.material_families.items())),
