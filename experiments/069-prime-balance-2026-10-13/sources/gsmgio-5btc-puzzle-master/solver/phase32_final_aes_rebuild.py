@@ -109,7 +109,7 @@ def candidate_materials() -> dict[str, bytes]:
     lead91 = compact[:91].upper()
     label104 = compact[91:195]
     tail570 = compact[195:765].upper()
-    if not re.fullmatch(r"[A-I]{91}", lead91) or not re.fullmatch(r"[01]{104}", label104) or not re.fullmatch(r"[A-I]{570}", tail570):
+    if not re.fullmatch(r"[A-I]{91}", lead91) or not re.fullmatch(r"[ab]{104}", label104) or not re.fullmatch(r"[A-I]{570}", tail570):
         raise ValueError("SalPhaseIon lead/label/tail boundaries failed validation")
     for label, value in (("lead91", lead91), ("tail570", tail570),
                          ("tail570-even-rail", tail570[::2]), ("tail570-odd-rail", tail570[1::2]),
