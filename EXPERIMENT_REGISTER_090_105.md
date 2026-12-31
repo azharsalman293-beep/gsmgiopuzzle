@@ -36,8 +36,8 @@
 - 098: `ec73392c9fa3d2dda368aa6268e0a1e6d2248a808681e738d7e684f28ca59102`
 - 099: `b1090f075a9bb99d58ee5ef167a5d9ccd025aafdfa4189800e5a717d6e306f44`
 - 100: `ef6deba08b3c06ed9967105faacbe622373a2a880c07dff52480df2989aa05b6`
-- 101 and 102 artifact hashes were inspected and recorded in the downloaded ZIPs; their machine-readable reports agree with the counts above.
-- Both 104/105 suite ZIPs contain the same 10 JSON files and identical inner file contents. They are separate uploads from two successful runs, with different ZIP-level hashes.
+- 101 artifact SHA-256: `9d609b51bace62348ddf9e47a3cfe52fcc7619e1877e2bcff4a48483769237bb`\n- 102 artifact SHA-256: `2daf266e506234322cbe56ba6913a4ae60a76c9bca48109700795bd4a6bd9f0f`
+- Run 52933012751 artifact SHA-256: `2806ae38bf4d38d4cad396c9189f205d911b5b1ad7bec628574602dcdf8189d8`\n- Run 52937559039 artifact SHA-256: `f7345bce3fa35c2cde3661206fa856ec104911e6b820f699062a00f710c17a8d`\n- Both 104/105 suite ZIPs contain the same 10 JSON files and identical inner file contents. They are separate uploads from two successful runs; the ZIP-level hashes differ.
 - The artifact name `experiment-104-phase32-final-aes-report` is misleading because its upload path includes reports for 096–105, including 105.
 
 ## Audit conclusions
