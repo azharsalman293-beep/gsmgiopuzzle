@@ -1,11 +1,26 @@
 # Experiment 109 — prime-stride zeroing
 
 Date: 2027-01-01  
-Status: **CI PENDING**  
+Status: **EXECUTED / BOUNDED NEGATIVE**  
 Puzzle status: **NOT SOLVED**
 
-The protocol and runner are committed on branch `codex/experiment-109-prime-stride-zeroing-20270101`. No result is claimed until the dedicated Actions workflow completes and its report artifact is inspected.
+## Result
 
-The test applies the fixed strides 2, 3, 5, and 7 to the original paired TAIL570 rails, zeroing/deleting the A rail, B rail, or both. It evaluates the pre-registered equal-half A1Z26 sum observable. It is deliberately distinct from 088's residue-association statistic and 074/B08's character-value/literal-position zeroing rules.
+Dedicated GitHub Actions run [53045797599](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53045797599) succeeded (job 164255982815). Artifact 18361988572 was uploaded; ZIP SHA-256: `2fd6f6d09f2a8f73fb386eab0e1544a184dc755cc5604c0ba955e13902801e33`.
 
-No key material is generated or reported.
+- Primary source hash matched; TAIL570 split into two verified 285-character A-I rails.
+- All 24 preregistered combinations ran (four prime strides × three rail masks × two semantics); all fixtures and preservation checks passed.
+- 20 outputs had even length and were eligible for the equal-half A1Z26 comparison; four deletion outputs were odd-length and correctly marked ineligible.
+- **Zero** exact equal-half balance events.
+- Smallest nonzero half-sum difference was 4: prime stride 5, A-rail only, replace selected characters with `0` (half sums 1390 and 1386).
+- The nearest result is not a match and is not promoted as a signal.
+
+This closes only periodic one-based prime-stride zeroing of the original paired TAIL570 rails under the declared A/B/both × delete/replace rules. It does not test arbitrary offsets, other masks, alternate split rules, or cryptographic derivations.
+
+## Reproduction
+
+```text
+python experiments/109-prime-stride-zeroing-2027-01-01/scripts/p01_prime_stride_zeroing.py
+```
+
+Machine-readable output: [p01_prime_stride_zeroing_report.json](results/p01_prime_stride_zeroing_report.json). Protocol: [PROTOCOL.md](PROTOCOL.md).
