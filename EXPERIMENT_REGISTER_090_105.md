@@ -13,7 +13,7 @@
 | 092 — Bifid square geometry | Run 52850259211; job 163605831763; artifact 18280079601 | 432 attempts; 2 padding-valid, 0 plaintext gates, 0 hits. Row/column permutation, inverse-rank and Lehmer controls pass. | Executed, controls pass, bounded negative. The two padding events are not successful decryptions. |
 | 093 — padding event audit | Run 52850582430; job 163606917304; artifact 18281937227 | Repeated only the two pre-existing 092 padding events. Both fail sustained-printable/structured-text gates; gate_passes=0; one-byte mutation negative control. | Executed, controls pass. This is a forensic recheck of two events, not an expanded search. Padding validity alone is weak evidence. |
 | 094 — hint 161 transcription | Run 52851325245; job 163609421633; artifact 18282740987 | OCR mode 3 returned 160 tokens; modes 4 and 11 returned the same 161-token consensus. Exactly one mode disagrees by count. | Executed transcription audit. **Do not call the transcription unanimous across all OCR modes.** The 161-token text is supported by two matching modes; mode 3 is a 160-token outlier. No matrix/Base32/bit operation is established by this report. |
-| 095 — intermediate proposal | No dedicated run/artifact identified in this audit; the prior project record describes a script/protocol but no CI result. | No machine-verified execution result was available to bind. | Report/protocol-only; execution unverified. Do not count as a completed negative experiment until a run and output are located. |
+| 095 — MatrixSumList 161 grid | PR workflow run 52851669872; job 163610584434; artifact 18281972364; artifact digest `4f6866ba2c1963c5743af11301e694618392329bdffd5bf3b8c4c633f1dcc69c` | Script executed successfully on merged PR test commit `0ddf62b728ef950012f4fdb4a2fb672d9b85d94b`; one JSON report, 1,369-byte ZIP. Two layouts, raw row/column sums; top5 total 2,721, byte total 22,734; all conservation/affine checks true; no row/column sum equals 479 or 484. | Executed / controls pass / bounded arithmetic census. **Not unverified.** The original “CI pending” header is stale. It tests only two row-major orientations and raw sums; it does not test zeroing, reinsertion, modulo, decoding, crypto, or Yin-Yang. |
 | 096 — marker MatrixSumList | Run 52933012751 and rerun 52937559039; included in suite artifact 18317475130 / 18318253301 | Canonical 14×14 marker matrix; blue total 484 and yellow total 479, with the explicit zeroing alternatives recorded; matrix total 963. | Executed as part of integrated suite, not a standalone workflow. Primary-object hypothesis only; matrix construction is reproducible, but intended creator operation is not proven. |
 | 097 — Chain4 reconstruction | Run 52853624454; job 163617213394; artifact 18282887582; also present in integrated suite artifacts | Reproduces 1,151-byte Chain4 plaintext and 35-block selector; 22 valid secp256k1 x-coordinates, 13 invalid. Controls pass. | Executed/reproduced. **Provenance caveat:** the XOR mask is secondary/community provenance, not creator-authenticated. This is not proof of intended point-operation schedule or target key. |
 | 098 — Yin-Yang operation maps | Run 52854166810; job 163619045463; artifact 18283636580 | 24 declared and executed attempts; oracle self-check passes; 0 hits. | Executed, controls pass, bounded negative. Only four pair-preserving maps, stated filters and three operand choices were tested. |
@@ -44,7 +44,7 @@
 
 1. 090–093 are bounded, control-passing negative tests. 092's two padding events were correctly followed up by 093 and failed the structured plaintext gate.
 2. 094 has a concrete OCR discrepancy: mode 3 is short by one token; modes 4 and 11 agree on 161.
-3. 095 remains unverified in this audit. Do not infer it ran merely because it appears in a prior protocol summary.
+3. 095 was located on branch `codex/experiment-095-matrixsumlist-161-grid-20261231` and did execute successfully in PR workflow run 52851669872. Its original `CI pending` report header is stale. The two raw layouts conserve the same total (2,721) and yield no exact 479/484 row/column sum. This closes only that bounded arithmetic census.
 4. 096 and 103 are integrated into the 104/105 suite; do not represent them as standalone workflows.
 5. 097's reconstruction is reproducible, but the XOR mask's secondary provenance remains a material limitation.
 6. 098–102 are bounded negatives under their registered transformations; the equal 479 matrix totals in 102 are structural and not a prize-key result.
@@ -55,7 +55,7 @@
 
 ## Next audit work
 
-- Locate the authoritative 095 branch/file and establish whether its script ever ran.
+- Preserve the 095 run/artifact identity and append a dated correction to its stale report header.
 - Add 094 OCR discrepancy and 105 metadata/artifact-name corrections as dated addenda on their source branches; preserve original history.
 - Finish the 069–108 unified register and reconcile main/root documentation with verified status.
 - Update Gmail only after the remaining discrepancies are resolved.
