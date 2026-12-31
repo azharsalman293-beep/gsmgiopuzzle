@@ -58,7 +58,7 @@
 | 106 | Primary-source positional-operation audit | Protocol only | No script/result/CI run. Do not describe as executed. |
 | 107 | Phase 3.2 carried-code audit | Withdrawn / not run | Previous seven-attempt/padding-failure claims withdrawn; no script/result/workflow. |
 | 108 | IBM-1141 quote audit | Withdrawn / not run | Previous twelve-attempt/padding-failure claims withdrawn; no script/result/workflow. |
-| 109 | Prime-stride source-character zeroing | Executed / bounded negative | Dedicated Actions runs 53045797599 and repeat 53045989240 both pass; 24 preregistered cases, 20 even-length eligible, zero equal-half events; minimum difference 4. Distinct from 088 residue association and 074/B08 value/literal-position zeroing. |
+| 109 | Prime-stride source-character zeroing | Executed / bounded negative | Dedicated Actions runs 53045797599, 53045989240, and 53046062597 all pass; 24 preregistered cases, 20 even-length eligible, zero equal-half events; minimum difference 4. Distinct from 088 residue association and 074/B08 value/literal-position zeroing. |
 
 ## Detailed evidence files
 
@@ -92,7 +92,7 @@
 ## Continuation update — Experiment 109 (2027-01-01)
 
 - Branch: `codex/experiment-109-prime-stride-zeroing-20270101`.
-- Dedicated Actions runs 53045797599/job 164255982815 and repeat 53045989240/job 164256638727 both succeeded. Latest artifact 18362258200 (ZIP SHA-256 `8d9890d9b2b336f249c6b2f6c65b19ffdd85a2098dd912042540b1cc2a45d7e2`); first artifact 18361988572.
+- Dedicated Actions runs 53045797599/job 164255982815, 53045989240/job 164256638727, and 53046062597/job 164256877893 all succeeded. Third run artifact 18361479826 (ZIP SHA-256 `d107c1a5c4cf4e45d5c423f24f78569cc70fc7fce1c4677d02f3965b63f4e8c4`).
 - Fixed source-pair strides 2/3/5/7 were used to delete or replace with `0` characters in original TAIL570 rail A, rail B, or both. All 24 cases and source/order/unit controls passed.
 - Twenty outputs were eligible for equal-half A1Z26 comparison; four odd-length deletions were ineligible. No balance event occurred. Minimum absolute half-sum difference was 4 (stride 5, A rail, zero replacement; sums 1390 and 1386).
 - Verdict: bounded negative for periodic one-based prime-stride zeroing under the declared rules. No plaintext, key, author-intent, or prize inference.
