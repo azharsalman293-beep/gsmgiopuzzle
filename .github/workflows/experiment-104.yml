@@ -15,6 +15,14 @@ on:
       - ".github/workflows/experiment-104.yml"
   pull_request:
     paths:
+      - "experiments/096-marker-matrixsumlist-2026-12-31/**"
+      - "experiments/097-chain4-reconstruction-2026-12-31/**"
+      - "experiments/098-yinyang-operation-maps-2026-12-31/**"
+      - "experiments/099-matrixsumlist-passwords-2026-12-31/**"
+      - "experiments/100-14x14-matrixsumlist-2026-12-31/**"
+      - "experiments/101-architect-yinyang-words-2026-12-31/**"
+      - "experiments/102-14x14-architect-yinyang-2026-12-31/**"
+      - "experiments/103-seven-by-sixteen-matrix-2026-12-31/**"
       - "experiments/104-phase32-final-aes-2026-12-31/**"
       - "experiments/075-digitstream-blobs-2026-11-29/**"
       - ".github/workflows/experiment-104.yml"
