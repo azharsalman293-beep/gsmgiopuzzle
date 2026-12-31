@@ -1,0 +1,88 @@
+# GSMG.IO — Master experiment status index (069–108)
+
+**Audit date:** 2026-12-31  
+**Audit branch:** audit/experiment-integrity-2026-12-31  
+**Purpose:** Single navigation index to evidence-backed experiment records. This index distinguishes executed tests from reports, protocols, and invalidated claims. It is not a puzzle solution.
+
+## Status key
+
+- **Historical / source-backed:** reports and source files exist; exact dedicated CI run was not tied in the audit.
+- **Executed / bounded negative:** run and output verified; no positive result within declared scope.
+- **Executed / structural only:** reproducible structural output, not a key or proof of intent.
+- **Partial / controls failed:** control or census failure prevents promotion of affected claims.
+- **Report-only / unverified:** a report claims execution but no matching execution evidence was found.
+- **Protocol only:** proposed test; no execution result.
+- **Withdrawn / not run:** prior claimed result explicitly invalidated.
+
+## Master register
+
+| Experiment | Topic | Current audit status | Main finding / caution |
+|---|---|---|---|
+| 069 | Prime balance / Architect anchor | Historical / source-backed | 484 blue, 479 yellow, and offset 479→PRIVATEKEY are structural clues/pointers, not a private key. |
+| 070 | Binary partitions / SHA-KMODEST | Historical / source-backed; bounded negative | Tested declared static mapping families without exact target hit; not exhaustive of all possible cryptographic constructions. |
+| 071 | Endpoint instructions / 91-472-479 | Historical / source-backed; bounded negative | Boundary relation reproducible; meaning/cut rule not confirmed. |
+| 072 | Prime-bit selector / order signal | Historical / structural | Order statistic exists under its declared model; not a decoder or key. |
+| 073 | Positional decoder batch | Executed / bounded negative | A10 passed 3/3 vectors; do not attribute general CI failure to A10. |
+| 074 | Oracle recheck | Executed / controls complete | Oracle cross-check passed; declared rechecks produced no prize hit. |
+| 075 | Digit streams / blob families | Executed / controls complete; bounded negative | One padding event did not pass plaintext gate; padding is not valid decryption. |
+| 076 | Order signal / stream relations | Executed / structural | Signal remains a statistical/structural observation, not a key. |
+| 077 | Restricted decoder | Executed / controls complete; bounded negative | Registered restricted readings did not yield prize hit. |
+| 078 | Parity residues / cell census | Partial / claims downgraded | U1/U2 reproducible; U3/U4 unverifiable; cell-localization claims downgraded due failed later positive control. |
+| 079 | Odd-row stream | Partial / controls failed | G09 positive control failed; G10 census incomplete. Odd-row framing not validated. |
+| 080 | Controls repair | Partial / controls failed | H03 cell positive control failed; H09 8/10; H10 census incomplete. |
+| 081 | Order as carrier | Executed / controls complete, but J05 tautological | J10 census complete; J05 D=0 is construction-tautological, not independent evidence. |
+| 082 | Cut relation map | Executed / structural tautology | K01 D=0 in all three relations is guaranteed by stable sorting then restricting the parent set. Monte Carlo p=0.0 is not valid evidence. |
+| 083 | Bifid pair provenance / boundaries | Structural reconstruction code; one claim unverified | reproduce.py reconstructs pairing and 236+236 spans, but does not execute the reported 1:4 prime-weighted negative test. |
+| 084 | — | Not located | No experiment folder/branch evidence found in examined repository inventory. |
+| 085 | — | Not located | No experiment folder/branch evidence found in examined repository inventory. |
+| 086 | — | Not located | No experiment folder/branch evidence found in examined repository inventory. |
+| 087 | Bifid source-order provenance | Executed / exploratory | Nominal low p-values for post-Bifid payload; payload symbol and payload-cell index are the same feature encoded twice; no family-wise correction across measurements. |
+| 088 | Prime-residue source-order | Executed / no corrected signal | 24 comparisons; 10,000 conditional trials; family-wise max-statistic p-values high (minimum ≈0.738). |
+| 089 | CI probe exit attribution | CI/infrastructure audit only | Branch has no experiment-089 folder; generic CI runs are not a separate cryptanalytic test. |
+| 090 | Selector order carrier | Executed / bounded negative | 216 attempts; zero padding-valid/gates/hits; controls pass. |
+| 091 | Bifid rail permutation | Executed / bounded negative | 216 attempts; zero padding-valid/gates/hits; controls pass. |
+| 092 | Bifid square geometry | Executed / bounded negative | 432 attempts; two padding events; zero plaintext gates/hits. |
+| 093 | Padding event audit | Executed / forensic recheck | Both 092 events failed sustained-printable/structured-text gates. |
+| 094 | Hint 161 transcription | Executed / OCR discrepancy | OCR mode 3 returned 160 tokens; modes 4 and 11 agreed on 161. Not unanimous across all modes. |
+| 095 | MatrixSumList 161 grid | Executed / bounded arithmetic census | CI run 52851669872 and artifact 18281972364 verified; two raw layouts, no 479/484 row/column sums. Old CI-pending header corrected. |
+| 096 | Marker MatrixSumList | Executed in integrated 104/105 suite | Matrix total 963; blue 484/yellow 479 under explicit conventions; creator-intended operation not proven. |
+| 097 | Chain4 reconstruction | Executed / reproducible, provenance-limited | 1,151-byte plaintext reconstruction; XOR mask is secondary/community provenance, not creator-authenticated. |
+| 098 | Yin-Yang operation maps | Executed / bounded negative | 24 attempts; controls pass; zero hits. |
+| 099 | MatrixSumList passwords | Executed / bounded negative | 73 materials, 730 attempts; zero gates/scalar checks/target hits. |
+| 100 | 14×14 MatrixSumList | Executed / bounded negative | 150 materials, 1,500 attempts; zero gates/scalar checks/target hits. |
+| 101 | Architect/Yin-Yang words | Executed / bounded negative | 58 materials, 580 attempts; zero gates/scalar checks/target hits. |
+| 102 | 14×14 Architect/Yin-Yang | Executed / bounded negative | 120 materials, 1,200 attempts; equal 479 totals under selected zeroing convention; structural only. |
+| 103 | 7×16 matrix | Executed in integrated 104/105 suite | Exact registered matrix/XOR-triangle/Lucas reduction; controls pass; bounded to listed operations. |
+| 104 | Phase 3.2 final AES | Executed twice / bounded negative | 4,841 attempts, 10 padding-valid events, zero scalar observations and zero target hits. |
+| 105 | Yin-Yang 479 prize gate | Executed twice / bounded negative | 10,693 unique scalars; zero valid WIF inputs and no target match in declared family. JSON metadata/artifact naming defect documented. |
+| 106 | Primary-source positional-operation audit | Protocol only | No script/result/CI run. Do not describe as executed. |
+| 107 | Phase 3.2 carried-code audit | Withdrawn / not run | Previous seven-attempt/padding-failure claims withdrawn; no script/result/workflow. |
+| 108 | IBM-1141 quote audit | Withdrawn / not run | Previous twelve-attempt/padding-failure claims withdrawn; no script/result/workflow. |
+
+## Detailed evidence files
+
+- [Base audit report](AUDIT_2026-12-31.md)
+- [Register 069–081](EXPERIMENT_REGISTER_069_081.md)
+- [Artifact addendum 073–081](AUDIT_ADDENDUM_2026-12-31_ARTIFACT_073_081.md)
+- [Register 082–089](EXPERIMENT_REGISTER_082_089.md)
+- [Register 090–105](EXPERIMENT_REGISTER_090_105.md)
+- [Artifact addendum 090–105](AUDIT_ADDENDUM_2026-12-31_ARTIFACT_090_105.md)
+- [Experiment 095 correction](AUDIT_ADDENDUM_2026-12-31_EXPERIMENT_095.md)
+- [Register 106–108](EXPERIMENT_REGISTER_106_108.md)
+
+## Cross-cutting conclusions
+
+1. Several prior results were overstated: 081's stale pending header, 082's tautological D=0, 083's unsupported 1:4 negative claim, 094's OCR unanimity, 095's stale pending header, and 107/108's withdrawn tests.
+2. Positive-control failures in 079/080 limit those experiments; do not use their outputs as validated evidence for odd-row or cell-localization claims.
+3. Statistical p-values must be interpreted under the exact conditional null and multiplicity structure. In particular, 087's nominal p-values are exploratory and 088's family-wise corrected results do not support the prime-residue hypothesis.
+4. A padding-valid event, structural pointer, statistical signal, or valid scalar is not a solution.
+5. The verified negative results only close their preregistered families. They do not prove the puzzle impossible.
+6. No verified private key matches the funded prize address. No puzzle-solving tests were launched during this audit phase, and no PR was merged.
+
+## Remaining audit work
+
+- Tie 069–072 historical reports to original run IDs/artifacts where possible, or retain the historical/source-backed label.
+- Reconcile the master register with root-level project docs (README.md, FULL_SUMMARY.md, FINAL_SOLUTION.md, INVESTIGATION_PROGRAM.md, ATTEMPT_LOG.md) using dated status corrections without rewriting historical evidence.
+- Locate any external source for experiments 084–086 if the project archive contains them; otherwise keep them not located.
+- Decide whether 083's 1:4 family is worth reconstructing as a new, preregistered test only after verifying its exact intended operation from primary wording. Do not silently promote the old unsupported claim.
+- Keep PR #17 open/unmerged unless the user explicitly directs otherwise.
