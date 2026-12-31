@@ -166,7 +166,7 @@ def main():
     # Positive control: canonical seven-token XOR key decrypts Cosmic Duality.
     token_hashes=[hashlib.sha256(t.encode()).digest() for t in TOKENS]
     k7=bxor(token_hashes)
-    cosmic=next(b for b in base_blobs if b["blob_id"]=="B2_cosmic_duality")
+    cosmic=next(b for b in base_blobs if b["blob_id"]=="B2_cosmic_salted")
     st,raw,reason=c04.attempt_decrypt(cosmic,{"_password":k7,"is_32byte_raw":True},
                                       "F2_evp_md5_salted")
     if st!="attempted" or raw is None:raise AssertionError("canonical Cosmic decrypt unavailable")
