@@ -1,0 +1,33 @@
+name: Experiment 104 isolated
+on:
+  push:
+    paths:
+      - "experiments/104-phase32-final-aes-2026-12-31/**"
+      - "experiments/075-digitstream-blobs-2026-11-29/**"
+      - ".github/workflows/experiment-104.yml"
+  pull_request:
+    paths:
+      - "experiments/104-phase32-final-aes-2026-12-31/**"
+      - "experiments/075-digitstream-blobs-2026-11-29/**"
+      - ".github/workflows/experiment-104.yml"
+jobs:
+  phase32-final-aes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install experiment dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "beautifulsoup4>=4.12,<5" "cryptography>=42,<48" "numpy>=2,<3" "Pillow>=10,<13" "requests>=2.31,<3"
+      - name: Run experiment 104 directly
+        run: python experiments/104-phase32-final-aes-2026-12-31/scripts/p01_phase32_final_aes.py
+      - name: Upload experiment 104 report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-104-phase32-final-aes-report
+          path: experiments/104-phase32-final-aes-2026-12-31/results/p01_phase32_final_aes_report.json
+          if-no-files-found: warn
