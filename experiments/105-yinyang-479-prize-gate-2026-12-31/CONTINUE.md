@@ -7,7 +7,7 @@
 - Do not rerun the same 546 materials / 14,178 derivations under the same scalar forms and serializations.
 - Do not use Half or Better Half as the prize target; they are secondary wallets/derivations, not the funded prize addresses.
 - Do not treat a 479 balance or the `PRIVATEKEY` text anchor as a solved key derivation. The operation after that anchor remains open.
-- Do not continue the Cosmic/Chain4 branch as a mandatory puzzle stage. The 8-byte mask construction is fitted to make the OpenSSL `Salted__` header appear; the creator/community maintainer explicitly rejected `cosmic_A` as an unrelated community artifact in issue #123, and described PR #68 as a rabbit hole of faulty assumptions in issue #84.
+- Do not continue the Cosmic/Chain4 branch as a mandatory puzzle stage. The 8-byte mask construction is fitted to make the OpenSSL `Salted__` header appear; the repository contributor Naddiseo explicitly rejected `cosmic_A` as an unrelated community artifact in issue #123, and described PR #68 as a rabbit hole of faulty assumptions in issue #84.
 
 ## Best next direction
 
