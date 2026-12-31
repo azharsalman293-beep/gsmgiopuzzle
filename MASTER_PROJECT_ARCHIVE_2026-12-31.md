@@ -24,7 +24,7 @@
 7. Do not repeat a registered experiment unless a specific implementation defect, new primary-source evidence, or materially different hypothesis justifies it. Record the reason before running.
 8. Keep candidate private keys and secret material local. Never send a seed, private key, WIF, or secret candidate to an external service.
 
-## 1. Puzzle identity and hard constraints
+## Arabic comprehensive study\n- [FULL_PUZZLE_STUDY_AR_2026-12-31.md](FULL_PUZZLE_STUDY_AR_2026-12-31.md) — comprehensive Arabic synthesis of the stage chain, source hints, first-image evidence, SalPhaseIon, historical tests, 069–108 audit, public solve claims, open questions, and session-start rules.\n\n## 1. Puzzle identity and hard constraints
 - Project: GSMG.IO 5 BTC Bitcoin puzzle.
 - Official puzzle start: https://gsmg.io/puzzle
 - Final stage URL recorded in project materials: https://gsmg.io/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32
