@@ -18,11 +18,27 @@ from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from coincurve import PrivateKey
 
-from .targets import (
-    HALF_ADDRESS, HALF_H160, HALF_PUBLIC_UNCOMPRESSED,
-    BETTER_ADDRESS, BETTER_H160,
-)
-from .secp256k1_verify import N, hash160, wif
+N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+TARGETS = {
+    "prize-main": bytes.fromhex("a9553269572a317e39f0f518cb87c1a0ee1dbae4"),
+    "prize-halving": bytes.fromhex("4bc468447fe1b048ad030a2f9a125478eabc4ed6"),
+}
+
+def hash160(data: bytes) -> bytes:
+    return hashlib.new("ripemd160", hashlib.sha256(data).digest()).digest()
+
+def wif(scalar: bytes, compressed: bool = True) -> str:
+    payload = b"\\x80" + scalar + (b"\\x01" if compressed else b"")
+    checksum = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
+    raw = payload + checksum
+    alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+    value = int.from_bytes(raw, "big")
+    encoded = ""
+    while value:
+        value, rem = divmod(value, 58)
+        encoded = alphabet[rem] + encoded
+    pad = len(raw) - len(raw.lstrip(b"\\x00"))
+    return "1" * pad + (encoded or "")
 
 BLOB_B64 = (
     "U2FsdGVkX1+0Wl49gnWTyiimluu7V3+vl7st0gUt9sWDzNLxDmlPMsDSiuW2a46z"
@@ -123,19 +139,18 @@ def gate(scalar: bytes) -> dict | None:
     hu, hc = hash160(pub_u), hash160(pub_c)
     prize = None
     serialization = None
-    if pub_u == HALF_PUBLIC_UNCOMPRESSED or hu == HALF_H160:
-        prize, serialization = "Half", "uncompressed"
-    elif hc == HALF_H160:
-        prize, serialization = "Half", "compressed"
-    elif hu == BETTER_H160:
-        prize, serialization = "Better_Half", "uncompressed"
-    elif hc == BETTER_H160:
-        prize, serialization = "Better_Half", "compressed"
+    for prize_name, target_h160 in TARGETS.items():
+        if hu == target_h160:
+            prize, serialization = prize_name, "uncompressed"
+            break
+        if hc == target_h160:
+            prize, serialization = prize_name, "compressed"
+            break
     if not prize:
         return None
     return {
         "prize": prize, "serialization": serialization,
-        "address": HALF_ADDRESS if prize == "Half" else BETTER_ADDRESS,
+        "target_hash160": TARGETS[prize].hex(),
         "private_key_hex": scalar.hex(),
         "wif": wif(scalar, compressed=serialization == "compressed"),
     }
