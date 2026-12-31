@@ -1,6 +1,6 @@
-# GSMG.IO — Master experiment status index (069–108)
+# GSMG.IO — Master experiment status index (069–109)
 
-**Audit date:** 2026-12-31  
+**Audit date:** 2027-01-01  
 **Audit branch:** audit/experiment-integrity-2026-12-31  
 **Purpose:** Single navigation index to evidence-backed experiment records. This index distinguishes executed tests from reports, protocols, and invalidated claims. It is not a puzzle solution.
 
@@ -58,6 +58,7 @@
 | 106 | Primary-source positional-operation audit | Protocol only | No script/result/CI run. Do not describe as executed. |
 | 107 | Phase 3.2 carried-code audit | Withdrawn / not run | Previous seven-attempt/padding-failure claims withdrawn; no script/result/workflow. |
 | 108 | IBM-1141 quote audit | Withdrawn / not run | Previous twelve-attempt/padding-failure claims withdrawn; no script/result/workflow. |
+| 109 | Prime-stride source-character zeroing | Executed / bounded negative | Dedicated Actions run 53045797599; 24 preregistered cases, 20 even-length eligible, zero equal-half events; minimum difference 4. Distinct from 088 residue association and 074/B08 value/literal-position zeroing. |
 
 ## Detailed evidence files
 
@@ -87,3 +88,12 @@
 - Locate any external source for experiments 084–086 if the project archive contains them; otherwise keep them not located.
 - Decide whether 083's 1:4 family is worth reconstructing as a new, preregistered test only after verifying its exact intended operation from primary wording. Do not silently promote the old unsupported claim.
 - Keep PR #17 open/unmerged unless the user explicitly directs otherwise.
+
+## Continuation update — Experiment 109 (2027-01-01)
+
+- Branch: `codex/experiment-109-prime-stride-zeroing-20270101`.
+- Dedicated Actions run 53045797599, job 164255982815, success; artifact 18361988572 (ZIP SHA-256 `2fd6f6d09f2a8f73fb386eab0e1544a184dc755cc5604c0ba955e13902801e33`).
+- Fixed source-pair strides 2/3/5/7 were used to delete or replace with `0` characters in original TAIL570 rail A, rail B, or both. All 24 cases and source/order/unit controls passed.
+- Twenty outputs were eligible for equal-half A1Z26 comparison; four odd-length deletions were ineligible. No balance event occurred. Minimum absolute half-sum difference was 4 (stride 5, A rail, zero replacement; sums 1390 and 1386).
+- Verdict: bounded negative for periodic one-based prime-stride zeroing under the declared rules. No plaintext, key, author-intent, or prize inference.
+- The independent legacy CI workflow on the same branch is tracked separately; it must not be conflated with the dedicated Experiment 109 success.
