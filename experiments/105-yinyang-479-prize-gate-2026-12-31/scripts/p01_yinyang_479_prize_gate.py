@@ -218,8 +218,9 @@ class Audit:
                 raise ValueError(f"invalid P2PKH target address: {name}")
             target_h160[name] = payload[1:]
 
-        for scalar, labels in self.scalar_labels.items():
-            private_key = ec.derive_private_key(scalar, ec.SECP256K1())
+        for scalar_bytes, labels in self.scalar_labels.items():
+            scalar_value = int.from_bytes(scalar_bytes, "big")
+            private_key = ec.derive_private_key(scalar_value, ec.SECP256K1())
             public_key = private_key.public_key()
             serializations = {
                 "compressed": public_key.public_bytes(Encoding.X962, PublicFormat.CompressedPoint),
@@ -233,7 +234,7 @@ class Audit:
                             "target": target_name,
                             "address": TARGET_ADDRESSES[target_name],
                             "serialization": serialization,
-                            "scalar_sha256": hashlib.sha256(scalar.to_bytes(32, "big")).hexdigest(),
+                            "scalar_sha256": hashlib.sha256(scalar_bytes).hexdigest(),
                             "labels": labels,
                         })
 
