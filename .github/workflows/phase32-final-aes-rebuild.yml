@@ -28,3 +28,5 @@ jobs:
           name: phase32-final-aes-rebuild
           path: experiments/069-prime-balance-2026-10-13/sources/gsmgio-5btc-puzzle-master/solver/phase32_final_aes_rebuild.json
           if-no-files-found: error
+
+# Trigger rebuild for the expanded Bifid and Beaufort candidate family.
