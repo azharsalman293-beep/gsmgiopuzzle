@@ -26,10 +26,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p puzle
-          git clone https://github.com/AppleLamps/combined-puzzle.git puzle/gsmgio-5btc-puzzle-master
-          git -C puzle/gsmgio-5btc-puzzle-master checkout --detach c48349a0ccb4fcb363dc79221925e17b9a7a8d08
-          actual="$(git -C puzle/gsmgio-5btc-puzzle-master rev-parse HEAD)"
+          mkdir -p vendor
+          git clone https://github.com/AppleLamps/combined-puzzle.git vendor/combined-puzzle
+          git -C vendor/combined-puzzle checkout --detach c48349a0ccb4fcb363dc79221925e17b9a7a8d08
+          actual="$(git -C vendor/combined-puzzle rev-parse HEAD)"
           test "$actual" = "c48349a0ccb4fcb363dc79221925e17b9a7a8d08"
           echo "Pinned solver source verified: $actual"
 
@@ -40,7 +40,7 @@ jobs:
 
       - name: Run canonical dual-prize gate
         run: |
-          python puzle/gsmgio-5btc-puzzle-master/solver/targets.py
+          PYTHONPATH=vendor/combined-puzzle/puzle/gsmgio-5btc-puzzle-master python -m solver.targets
           python experiments/142-colour-stream-dual-prize-execution/colour_stream_dual_gate.py
 
       - name: Upload experiment result
