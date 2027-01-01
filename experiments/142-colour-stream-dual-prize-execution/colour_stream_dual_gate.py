@@ -20,17 +20,18 @@ import sys
 from PIL import Image
 
 # Support direct execution from the repository root while preserving package imports.
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[2]
+SOLVER_ROOT = ROOT / "puzle" / "gsmgio-5btc-puzzle-master"
+if str(SOLVER_ROOT) not in sys.path:
+    sys.path.insert(0, str(SOLVER_ROOT))
 
-from puzle.gsmgio_5btc_puzzle_master.solver import targets
-from puzle.gsmgio_5btc_puzzle_master.solver.prime_reinsertion_audit import BLUE, YELLOW
-from puzle.gsmgio_5btc_puzzle_master.solver.salphaseion_preregister_v12 import _spiral_positions
-from puzle.gsmgio_5btc_puzzle_master.solver.secp256k1_verify import hash160, scalar_multiply
+from solver import targets
+from solver.prime_reinsertion_audit import BLUE, YELLOW
+from solver.salphaseion_preregister_v12 import _spiral_positions
+from solver.secp256k1_verify import hash160, scalar_multiply
 
 
-IMAGE = Path(__file__).resolve().parents[1] / "puzzle.png"
+IMAGE = SOLVER_ROOT / "puzzle.png"
 RESULT = Path(__file__).with_name("colour_stream_dual_gate_results.json")
 
 
