@@ -46,11 +46,15 @@ Neither orientation yields readable plaintext. The standard A=0 mapping is the c
 
 For comparison, the fully restored surname alone `WITTEVEEN` as a 3×3 A=0 matrix has determinant -868 ≡16 (mod 26), gcd=2, and is not invertible. The HJ-prefixed incomplete S570 spelling is the only direct nine-letter construction in this test.
 
+### Literal HILLONE control
+
+Because the clue literally says HILLONE, the one-dimensional Hill special case was also checked using H as the one-character key (A=0 gives H=7; inverse is 15 modulo 26). Decrypting the same 15-letter stream gives `SDNUFEBEUSFLFDN`, not readable plaintext. J as the secondary initial gives `OLNEBGVGEOBXBLN`, also not readable. Under A=1, H=8 and J=10 are not invertible modulo 26, so those do not define valid one-dimensional Hill keys.
+
 ## Result
 
 **NO PLAINTEXT / NO KEY CANDIDATE.**
 
-The HILLONE + H.J. + WITVEEN alignment justifies this bounded test, but the direct Hill transform fails. This does not establish that the clue is false; it establishes that the direct 3×3 row-major Hill interpretation of these exact inputs is not the answer.
+The HILLONE + H.J. + WITVEEN alignment justifies these bounded direct tests, but neither the direct 3×3 Hill key nor the literal 1×1 H/J cases yield readable plaintext. This does not establish that the clue is false; it closes only these exact constructions.
 
 No scalar was produced and no private-key/address test was applicable. No wallet, server, private account, or creator device was accessed.
 
