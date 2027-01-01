@@ -38,7 +38,7 @@ RESULT = Path(__file__).with_name("colour_stream_dual_gate_results.json")
 def _positive_control() -> dict[str, object]:
     """Prove the same canonical point gate recognises both serialization forms."""
     x, y = scalar_multiply(1)
-    uncompressed = b"\\x04" + x.to_bytes(32, "big") + y.to_bytes(32, "big")
+    uncompressed = b"\x04" + x.to_bytes(32, "big") + y.to_bytes(32, "big")
     compressed = bytes([2 + (y & 1)]) + x.to_bytes(32, "big")
     hit = targets.gate_point(
         x,
@@ -184,7 +184,7 @@ def run() -> dict[str, object]:
             "colour-stream generator is tested. This is not a general impossibility result."
         ),
     }
-    RESULT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    RESULT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return result
 
 
