@@ -21,7 +21,7 @@ from PIL import Image
 
 # Support direct execution from the repository root while preserving package imports.
 ROOT = Path(__file__).resolve().parents[2]
-SOLVER_ROOT = ROOT / "puzle" / "gsmgio-5btc-puzzle-master"
+SOLVER_ROOT = ROOT / "vendor" / "combined-puzzle" / "puzle" / "gsmgio-5btc-puzzle-master"
 if str(SOLVER_ROOT) not in sys.path:
     sys.path.insert(0, str(SOLVER_ROOT))
 
