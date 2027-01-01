@@ -1,0 +1,52 @@
+name: GSMG.IO Experiment 142 — runtime dual-prize gate
+
+on:
+  push:
+    branches:
+      - codex/gsmgio-runtime-execution-2027-01-01
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  colour-stream-dual-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out puzzle repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch pinned canonical solver source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p puzle
+          git clone https://github.com/AppleLamps/combined-puzzle.git puzle/gsmgio-5btc-puzzle-master
+          git -C puzle/gsmgio-5btc-puzzle-master checkout --detach c48349a0ccb4fcb363dc79221925e17b9a7a8d08
+          actual="$(git -C puzle/gsmgio-5btc-puzzle-master rev-parse HEAD)"
+          test "$actual" = "c48349a0ccb4fcb363dc79221925e17b9a7a8d08"
+          echo "Pinned solver source verified: $actual"
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "Pillow>=10,<13" "cryptography>=42,<48" "coincurve>=20,<22"
+
+      - name: Run canonical dual-prize gate
+        run: |
+          python puzle/gsmgio-5btc-puzzle-master/solver/targets.py
+          python experiments/142-colour-stream-dual-prize-execution/colour_stream_dual_gate.py
+
+      - name: Upload experiment result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-142-colour-stream-dual-prize-results
+          path: experiments/142-colour-stream-dual-prize-execution/colour_stream_dual_gate_results.json
+          if-no-files-found: warn
