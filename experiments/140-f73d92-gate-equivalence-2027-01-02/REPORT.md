@@ -62,3 +62,27 @@ python3 experiments/140-f73d92-gate-equivalence-2027-01-02/verify_f73d92_gate_eq
 ```
 
 The script uses only Python's standard library. Its output is deterministic JSON and contains the per-form candidate digest and gate route.
+
+
+## Critical provenance correction (2027-01-02 follow-up)
+
+A source-level audit found that the joint audit does not independently discover
+`F73D92` from the image: it explicitly inserts it into the candidate bank
+with `expand("markers/F73D92", bytes.fromhex("F73D92"), bank)`.
+Therefore the 3/3 result above proves only that the three transformations of
+this preselected seed are routed through the gate as described. It is **not**
+an independent confirmation that the image-derived marker stream was
+reconstructed by the joint audit, and it is not new search coverage.
+
+A separate direct calculation confirms why this seed is not new information:
+the low bit of each ASCII character in
+`gsmg.io/theseedisplanted` packs to `F73D92` exactly (24 bits,
+15 ones, 9 zeroes). The seed is the URL's character-parity stream. This is
+consistent with the source audit's conclusion that the 24 blue/yellow markers
+are redundant with the already-decoded URL.
+
+**Corrected disposition:** retain the arithmetic equivalence as a reproducible
+unit check, but do not count it as a puzzle advance, an independently derived
+candidate, or evidence toward the prize key. The next experiment must start
+from a source-authenticated input not explicitly hardcoded into the candidate
+bank.
