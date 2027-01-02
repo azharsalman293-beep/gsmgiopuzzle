@@ -1,0 +1,141 @@
+{
+  "source_branch": "main",
+  "source_prefix": "experiments/next_stage/",
+  "file_count": 49,
+  "python_probes": 22,
+  "json_reports": 22,
+  "markdown_docs": 5,
+  "key_results": [
+    {
+      "probe": "hint161_matrix_probe",
+      "candidates": 2337,
+      "hash_checks": 4674,
+      "exact_matches": 0
+    },
+    {
+      "probe": "grid_instruction_battery",
+      "candidates": 797,
+      "valid_padding": 22,
+      "exact_matches": 0
+    },
+    {
+      "probe": "yinyang_selector_battery",
+      "candidates": 304,
+      "valid_padding": 6,
+      "target_matches": 0
+    },
+    {
+      "probe": "semantic_hint_battery",
+      "candidates": 3724,
+      "valid_padding": 105,
+      "target_matches": 0
+    },
+    {
+      "probe": "full_password_synthesis_probe",
+      "candidates": 115,
+      "target_matches": 0
+    },
+    {
+      "probe": "prime_selector_battery",
+      "candidates": 24432,
+      "valid_padding": 745,
+      "target_matches": 0
+    },
+    {
+      "probe": "even256_prime_matrix_battery",
+      "candidates": 4608,
+      "valid_padding": 146,
+      "target_matches": 0
+    },
+    {
+      "probe": "frequency_even_battery",
+      "candidates": 604,
+      "valid_padding": 8,
+      "target_matches": 0
+    },
+    {
+      "probe": "order_genesis_battery",
+      "candidates": 820,
+      "valid_padding": 21,
+      "target_matches": 0
+    },
+    {
+      "probe": "genesis_matrixsum_battery",
+      "candidates": 4210,
+      "valid_padding": 114,
+      "target_matches": 0
+    },
+    {
+      "probe": "bifid_prime_matrix_battery",
+      "candidates": 640,
+      "valid_padding": 18,
+      "target_matches": 0
+    },
+    {
+      "probe": "by_diagonal_chain_battery",
+      "candidates": 202,
+      "valid_padding": 5,
+      "target_matches": 0
+    },
+    {
+      "probe": "front_prefix_probe",
+      "candidates": 252,
+      "valid_padding": 12,
+      "target_matches": 0
+    },
+    {
+      "probe": "issue67_merlon_battery",
+      "candidates": 300,
+      "valid_padding": 30,
+      "target_matches": 0
+    },
+    {
+      "probe": "lead_triangle_matrix_probe",
+      "candidates": 2880,
+      "valid_padding": 0,
+      "target_matches": 0
+    },
+    {
+      "probe": "lead_triangle_tail_selector_probe",
+      "candidates": 1728,
+      "valid_padding": 0,
+      "target_matches": 0
+    },
+    {
+      "probe": "prime_basic_position_probe",
+      "candidates": 864,
+      "valid_padding": 0,
+      "target_matches": 0
+    },
+    {
+      "probe": "gf256_polynomial_probe",
+      "polynomials": 30,
+      "exact_matches": 0
+    },
+    {
+      "probe": "gf256_matrix_probe",
+      "pairs": 2549,
+      "prefix_2byte_near_hits": 2,
+      "exact_matches": 0
+    },
+    {
+      "probe": "gf256_full_scan",
+      "polynomials": 30,
+      "orders_per_polynomial": 2520,
+      "levels": 7,
+      "hash_forms": 2,
+      "exact_matches": 0
+    },
+    {
+      "probe": "cosmic_39_block_witness",
+      "blocks": 39,
+      "target_match": false
+    },
+    {
+      "probe": "esrever_binary_probe",
+      "records": 180,
+      "direct_target_matches": 0
+    }
+  ],
+  "note": "Counts are transcribed from the archived JSON reports on main. Padding hits and short hash prefixes are not successful decryptions or key matches."
+}
