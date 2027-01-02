@@ -164,8 +164,8 @@ def main():
             T=1-plane if inv else plane
             comparisons.append({"layout":name,"hint_orientation":hn,"bitplane":bit,
               "yin_yang_complement":inv,"hamming":int(np.sum(A!=T)),
-              "row_sum_l1":int(np.abs(A.sum(axis=1)-T.sum(axis=1)).sum()),
-              "col_sum_l1":int(np.abs(A.sum(axis=0)-T.sum(axis=0)).sum())})
+              "row_sum_l1":int(np.abs(A.sum(axis=1).astype(int)-T.sum(axis=1).astype(int)).sum()),
+              "col_sum_l1":int(np.abs(A.sum(axis=0).astype(int)-T.sum(axis=0).astype(int)).sum())})
     resistor_comparisons=[]
     for name,A in resistor_layouts.items():
       for hn,B in H_orients.items():
