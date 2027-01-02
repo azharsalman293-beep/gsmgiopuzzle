@@ -22,7 +22,7 @@ G = (0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798,
      0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8)
 HALF_X = int("f4d1bbd91e65e2a019566a17574e97dae908b784b388891848007e4f55d5a464", 16)
 HALF_Y = int("9c73d25fc5ed8fd7227cab0be4e576c0c6404db5aa546286563e4be12bf33559", 16)
-HALF_U = b"\\x04" + HALF_X.to_bytes(32, "big") + HALF_Y.to_bytes(32, "big")
+HALF_U = b"\x04" + HALF_X.to_bytes(32, "big") + HALF_Y.to_bytes(32, "big")
 HALF_H160 = bytes.fromhex("a9553269572a317e39f0f518cb87c1a0ee1dbae4")
 BETTER_H160 = bytes.fromhex("4bc468447fe1b048ad030a2f9a125478eabc4ed6")
 
@@ -61,7 +61,7 @@ def point_mul(k: int):
 
 def encodings(scalar: int):
     x,y = point_mul(scalar)
-    uncompressed = b"\\x04" + x.to_bytes(32,"big") + y.to_bytes(32,"big")
+    uncompressed = b"\x04" + x.to_bytes(32,"big") + y.to_bytes(32,"big")
     compressed = bytes([2+(y&1)]) + x.to_bytes(32,"big")
     return uncompressed, compressed
 
@@ -136,7 +136,7 @@ def main():
     assert (HALF_Y*HALF_Y - (HALF_X**3+7)) % P == 0
     assert hash160(HALF_U) == HALF_H160
     p1u,p1c=encodings(1)
-    assert p1u == b"\\x04"+G[0].to_bytes(32,"big")+G[1].to_bytes(32,"big")
+    assert p1u == b"\x04"+G[0].to_bytes(32,"big")+G[1].to_bytes(32,"big")
     synthetic = gate(1, half_public=p1u, half_h160=hash160(p1u),
                      better_h160=hash160(p1c))
     assert synthetic == {"half_exact_public_key":True,
