@@ -1,0 +1,109 @@
+{
+  "experiment": "102-14x14-architect-yinyang-2026-12-31",
+  "workflow_run": 52856805221,
+  "workflow_url": "https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/52856805221",
+  "status": "REPRODUCTION_PASS",
+  "matrix": {
+    "image_sha256": "38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830",
+    "zeroing": "blue_prime5",
+    "active_markers": 23,
+    "blue_total": 479,
+    "yellow_total": 479,
+    "row_sums": [
+      24,
+      68,
+      53,
+      71,
+      96,
+      156,
+      106,
+      31,
+      90,
+      114,
+      61,
+      43,
+      42,
+      3
+    ],
+    "column_sums": [
+      2,
+      36,
+      81,
+      59,
+      71,
+      96,
+      162,
+      114,
+      43,
+      102,
+      98,
+      47,
+      29,
+      18
+    ],
+    "row_pair_sums": [
+      27,
+      110,
+      96,
+      132,
+      210,
+      246,
+      137
+    ],
+    "column_pair_sums": [
+      20,
+      65,
+      128,
+      157,
+      173,
+      139,
+      276
+    ]
+  },
+  "last_14_words": [
+    "fundamental",
+    "flaw",
+    "is",
+    "ultimately",
+    "expressed",
+    "and",
+    "the",
+    "anomaly",
+    "revealed",
+    "as",
+    "both",
+    "beginning",
+    "and",
+    "end"
+  ],
+  "candidate_material_count": 120,
+  "blobs": 7,
+  "forms": [
+    "F1_evp_sha256_salted",
+    "F2_evp_md5_salted",
+    "F3_sha256key_cbc_zero_iv"
+  ],
+  "indexing": [
+    "one_based_mod14",
+    "zero_based_mod14"
+  ],
+  "streams": [
+    "direct_row_sums",
+    "direct_column_sums",
+    "opposite_end_row_pair_sums",
+    "opposite_end_column_pair_sums"
+  ],
+  "counts": {
+    "declared_combinations": 2520,
+    "attempted": 1200,
+    "skipped": 1320,
+    "plaintext_gate_passes": 0,
+    "scalar_checks": 0,
+    "target_hits": 0
+  },
+  "controls": {
+    "C04_baseline_controls_all_pass": true,
+    "oracle_self_check": true
+  },
+  "interpretation_limit": "No tested direct or paired 14x14 sum index into the Architect's last 14 words, followed by first/last-letter reading, decrypted a fixed blob or produced a target scalar."
+}

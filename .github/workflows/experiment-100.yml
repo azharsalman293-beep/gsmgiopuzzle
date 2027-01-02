@@ -1,0 +1,42 @@
+name: Experiment 100 — 14x14 matrixsumlist passwords
+
+on:
+  push:
+    paths:
+      - ".github/workflows/experiment-100.yml"
+      - "experiments/100-14x14-matrixsumlist-2026-12-31/**"
+      - "experiments/096-marker-matrixsumlist-2026-12-31/scripts/p01_marker_matrixsumlist.py"
+      - "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/puzzle.png"
+      - "experiments/075-digitstream-blobs-2026-11-29/scripts/c04_digitstream_decrypt.py"
+      - "experiments/004-cosmic/cosmic_decrypted.bin"
+      - "raw/web/live/salphaseion/response.bin"
+  pull_request:
+    paths:
+      - ".github/workflows/experiment-100.yml"
+      - "experiments/100-14x14-matrixsumlist-2026-12-31/**"
+      - "experiments/096-marker-matrixsumlist-2026-12-31/scripts/p01_marker_matrixsumlist.py"
+      - "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/puzzle.png"
+      - "experiments/075-digitstream-blobs-2026-11-29/scripts/c04_digitstream_decrypt.py"
+      - "experiments/004-cosmic/cosmic_decrypted.bin"
+      - "raw/web/live/salphaseion/response.bin"
+  workflow_dispatch:
+
+jobs:
+  matrixsumlist-14x14:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install crypto and image dependencies
+        run: pip install "cryptography>=42,<48" "Pillow>=10,<13"
+      - name: Run bounded 14x14 matrixsumlist candidates
+        run: python experiments/100-14x14-matrixsumlist-2026-12-31/scripts/p01_14x14_matrixsumlist.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-100-14x14-matrixsumlist-report
+          path: experiments/100-14x14-matrixsumlist-2026-12-31/results/*.json
+          if-no-files-found: warn
