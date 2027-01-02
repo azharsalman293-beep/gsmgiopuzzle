@@ -32,3 +32,12 @@ No AES/password trials, external wallet calls, transactions, or key imports are 
 ## Interpretation
 
 A no-match result closes only this prime-position complement under the declared grid, prime limits, off-white treatments, deletion/zero semantics, and SHA-256 scalar derivations. It does not disprove the second-door clue or rule out a different operation.
+
+## Execution — 2027-01-02
+
+- GitHub Actions run: [53275423608](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53275423608), dedicated experiment job completed successfully.
+- Artifact: [experiment-145-prime-slot-complement-zeroing, ID 18455444284](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53275423608/artifacts/18455444284); ZIP SHA-256 `3463eb2121bc0d1307e679002a80e627373205153b30da1607e7f56b44b40dfc`.
+- 12 unique candidate streams and 60 unique scalar derivations were checked. Result: **zero exact matches** against either registered address.
+- Both scalar-1 positive controls passed: compressed `1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH`; uncompressed `1EHNa6Q4Jz2uvNExL497mE43ikXhwF6kZm`.
+
+**Verdict: BOUNDED NEGATIVE.** This closes only the prime-position complement under the exact limits, off-white treatments, zero/delete semantics, and SHA-256 scalar derivations registered above. It is not an AES-password test and does not close the broader second-door clue.
