@@ -1,0 +1,35 @@
+{
+  "experiment": 141,
+  "source": {
+    "repository": "AppleLamps/combined-puzzle",
+    "commit": "c48349a0ccb4fcb363dc79221925e17b9a7a8d08",
+    "image_path": "puzle/gsmgio-5btc-puzzle-master/puzzle.png",
+    "git_blob_sha": "4e727182dc7cd07e5d3e6d999ed585d740ea891a"
+  },
+  "input_checks": {
+    "blue_cells": 15,
+    "yellow_cells": 9,
+    "spiral_marker_hex": "F73D92",
+    "spiral_marker_sequence": "BBBBYBBBYYBBBBYBBYYBYYBY",
+    "row_major_marker_sequence": "BYBBBBBYYYBYBYBBBYYBBYBB"
+  },
+  "candidate_counts": {
+    "unique_preimages": 40,
+    "password_forms_per_preimage": 3,
+    "candidate_scalar_records": 120,
+    "unique_candidate_scalars": 120,
+    "scalars_requiring_mod_n": 0
+  },
+  "gate": {
+    "targets": [
+      "Half exact uncompressed public key",
+      "Half HASH160 compressed and uncompressed",
+      "Better Half HASH160 compressed and uncompressed"
+    ],
+    "positive_control": "PASS (synthetic scalar 1, all three gate routes)",
+    "half_point_and_hash160_self_check": "PASS",
+    "prize_matches": []
+  },
+  "verdict": "COMPLETE_NO_MATCH",
+  "note": "Full 120-row ledger is emitted by run_experiment_141.py; this compact result records the executed summary."
+}
