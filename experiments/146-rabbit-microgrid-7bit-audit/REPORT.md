@@ -27,3 +27,11 @@ A fully printable 26-character result is required before a candidate can be call
 ## Interpretation
 
 A negative result closes only this discrete 7-bit reading family. It does not show that the rabbit overlay is irrelevant or that no second door exists.
+
+## Execution — 2027-01-02
+
+- GitHub Actions run: [53275841160](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53275841160), completed successfully.
+- Artifact: [experiment-146-rabbit-microgrid-7bit-audit, ID 18455983322](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53275841160/artifacts/18455983322); ZIP SHA-256 `91a5bf0776499515df9d8bc5f6d74bddaf2f095d27ecd128a98fd1820b8672b5`.
+- Extraction confirmed 37 residual black 15×15 blocks in a 13×14 bounding box (182 bits). The 7-bit test covered 96 variants; none produced 26 fully printable characters. Best printable ratio was 0.884615. The positive control passed.
+
+**Verdict: BOUNDED NEGATIVE for 7-bit ASCII only.** The extracted rabbit bitmap remains a distinct source object and is not discarded.
