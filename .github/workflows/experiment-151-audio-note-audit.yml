@@ -1,0 +1,40 @@
+name: GSMG.IO Experiment 151 — Decentraland audio NOTE audit
+on:
+  push:
+    branches:
+      - codex/experiment-110-screen-line-stop-20270101
+    paths:
+      - "experiments/151-decentraland-audio-note-audit/**"
+      - ".github/workflows/experiment-151-audio-note-audit.yml"
+permissions:
+  contents: read
+jobs:
+  audio-note-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout pinned original audio source
+        uses: actions/checkout@v4
+        with:
+          repository: Naddiseo/gsmgio-5btc-puzzle
+          ref: 9e61693404ef74e8e681598116d371924f399ffa
+          path: source-audio
+      - name: Verify pinned source and install audio decoder
+        run: |
+          set -euo pipefail
+          test "$(git -C source-audio rev-parse HEAD:decentraland-assets/puzzlepiece.mp3)" = "5103e8f1d4b378a646548156ba23ed523b23e5a9"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check numpy scipy
+      - name: Analyze original stereo channels and note tracks
+        run: |
+          set -euo pipefail
+          python experiments/151-decentraland-audio-note-audit/analyze_audio_notes.py
+          python -m json.tool experiments/151-decentraland-audio-note-audit/results.json >/dev/null
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-151-decentraland-audio-note-audit
+          path: experiments/151-decentraland-audio-note-audit/results.json
+          if-no-files-found: error
