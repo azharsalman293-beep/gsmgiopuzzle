@@ -23,3 +23,13 @@ No further shifts, Caesar substitutions, anagrams, arbitrary segmentation, exter
 ## Interpretation
 
 A NOTE substring is only a fragment. A full coherent plaintext or independent creator corroboration is required before treating the output as a lead; no private-key or prize match is claimed.
+
+## Execution — 2027-01-02
+
+- GitHub Actions run: [53276244558](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53276244558), completed successfully.
+- Artifact: [experiment-147-rabbit-prime-deletion-ita2, ID 18455959392](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53276244558/artifacts/18455959392); ZIP SHA-256 `62de540612e94d1524b629eaca10e76993af65d6d7b2c8830769e9694c9756a8`.
+- Prime deletion reduced 182 bits to 140, yielding 28 five-bit ITA2 codes. Exactly one of 32 registered variants contained the fragment `NOTE`; its visible text is `NOTE E ETNAHC AO` (with NUL/CR/LF controls in the full code stream). `ETNAHC` is the reverse spelling of `CHANTE`, but this is not interpreted as a message.
+- The 10,000-mask permutation null produced a `NOTE` substring in 66 samples (0.66%) and reproduced the exact full candidate text in zero samples. This makes the fragment worth retaining, but the null model is not proof of creator intent.
+- The standard ITA2 positive control passed.
+
+**Verdict: CANDIDATE FRAGMENT ONLY.** No coherent plaintext, AES opening, private key, or prize match has been established. Do not promote this to a solution. The next step is to check whether the exact control-bearing ITA2 stream is compatible with a known downstream envelope, without arbitrary reordering or phrase expansion.
