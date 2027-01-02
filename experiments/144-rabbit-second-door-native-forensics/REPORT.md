@@ -41,3 +41,15 @@ No resizing, crop search, rotation, OCR, steganographic extraction, password gen
 ## Results
 
 Pending workflow run. No execution or image interpretation is claimed yet.
+
+## Execution and source review — 2027-01-02
+
+- GitHub Actions run: [53275277006](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53275277006), completed successfully.
+- Artifact: [experiment-144-rabbit-native-forensics, ID 18457100622](https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53275277006/artifacts/18457100622); ZIP SHA-256 `ac71ce380dc0b8d8f3fa564572019e22df56bf2ec8b4fd11af31980f4a9d8b9e`.
+- Six native source images were inventoried: four dated creator-hint screenshots and both preserved copies of the first poster. The 33-image hint PNG corpus contains no exact duplicate groups.
+- Both poster copies are byte-identical: file SHA-256 `38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830`, 29,931 bytes, 1048×1556 pixels. Their Git blob SHA is `4e727182dc7cd07e5d3e6d999ed585d740ea891a`.
+- The old 069 script refers first to `follow_the_white_rabbit.png`, which is not present in the current branch tree; it explicitly falls back to `puzzle.png`. The two preserved `puzzle.png` copies match exactly, so the fallback source is identifiable and consistent.
+- Manual native-scale review confirms the 2021-12-02 creator screenshot spells the hint as “There is / Another / D / O / O / R”. The 2021-12-25 creator screenshot explicitly says this earlier hint still applies, that prime numbers are required, and that some characters must be “zeroed out”. The 2020-01-14 creator screenshot links the work back to the first puzzle piece, yellow/blue numbers, and the rabbit's nest. The 2020-08-02 exchange confirms the extra door had not yet been found.
+- The PNGs have valid chunk CRCs; screenshot metadata identifies Gnome Screenshot and 2023-08-21 creation times. These are capture/export metadata, not the dates of the Telegram messages. No EXIF or ICC profile is present. No hidden message was inferred from channel LSB counts or metadata.
+
+This review authenticates the clue relationship and source files. It does not itself derive the second door or a key. The next test is limited to a specifically identified gap in the prior prime/zeroing family (Experiment 145).
