@@ -1,0 +1,27 @@
+name: GSMG.IO Experiment 152 — HASHTHETEXT MIDI interpretation
+on:
+  push:
+    branches:
+      - codex/experiment-110-screen-line-stop-20270101
+    paths:
+      - "experiments/152-hashthetext-midi-interpretation/**"
+      - ".github/workflows/experiment-152-midi-interpretation.yml"
+permissions:
+  contents: read
+jobs:
+  midi-interpretation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Interpret exact bytes as MIDI note values
+        run: |
+          set -euo pipefail
+          python experiments/152-hashthetext-midi-interpretation/interpret_midi.py
+          python -m json.tool experiments/152-hashthetext-midi-interpretation/results.json >/dev/null
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-152-hashthetext-midi-interpretation
+          path: experiments/152-hashthetext-midi-interpretation/results.json
+          if-no-files-found: error
