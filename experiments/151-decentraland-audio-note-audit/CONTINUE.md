@@ -1,6 +1,7 @@
 # Continue — Experiment 151
 
-- If the audio contains a stable, reproducible note sequence, test note names / intervals only under a separately preregistered rule.
-- If it is broadband noise with no stable note events, record the NOTE pun as unresolved and pivot to the remaining original AES blobs and their source-grounded password construction.
-- Do not reinterpret arbitrary spectral peaks as notes or derive password candidates from noise.
-- The original notebook's `HASHTHETEXT` decode is a positive control only; it does not prove the new hint has been solved.
+- The raw waveform FFT audit found no stable melody: the only persistent dominant peak is approximately C2 (low-frequency rumble); the difference channel is much quieter than the raw channels.
+- Do not treat the C2 rumble as a melody.
+- The explicit NOTE hint motivates a separate, exact interpretation of the existing 11 spectrogram bytes as MIDI values. Experiment 152 has run and yields `C5 F4 B5 C5 C6 C5 A4 C6 A4 E6 C6`, all in C major.
+- Continue from the exact MIDI pitch/interval sequence only if an independent clue constrains the next operation. No arbitrary transposition, note cipher, or pitch remapping.
+- If no independent rule emerges, return to the original AES blob/password chain rather than manufacturing a musical plaintext.
