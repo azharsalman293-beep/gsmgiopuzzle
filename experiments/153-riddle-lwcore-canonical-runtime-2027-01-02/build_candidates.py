@@ -13,8 +13,9 @@ M = ["twentythreesixteenseven", "231607", "neo", "yourlife", "trace",
 OFFSETS = [341, 371, 472, 479, 1238, 1483, 1539]
 
 raw = SOURCE_FILE.read_bytes()
-if hashlib.sha1(raw).hexdigest() != EXPECTED_SOURCE_FILE_SHA:
-    raise SystemExit("FAIL: pinned Architect source file SHA-1 mismatch")
+git_blob_payload = b"blob " + str(len(raw)).encode("ascii") + b"\x00" + raw
+if hashlib.sha1(git_blob_payload).hexdigest() != EXPECTED_SOURCE_FILE_SHA:
+    raise SystemExit("FAIL: pinned Architect Git blob SHA-1 mismatch")
 architect = raw.decode("ascii").strip().lower()
 if len(architect) != 1539 or hashlib.sha256(architect.encode("ascii")).hexdigest() != EXPECTED_ARCHITECT_SHA256:
     raise SystemExit("FAIL: Architect normalized length/SHA-256 mismatch")
