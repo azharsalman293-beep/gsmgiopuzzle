@@ -1,0 +1,38 @@
+name: Experiment 093 — padding event audit
+
+on:
+  push:
+    paths:
+      - ".github/workflows/experiment-093.yml"
+      - "experiments/093-padding-event-audit-2026-12-31/**"
+      - "experiments/092-bifid-square-geometry-2026-12-31/scripts/p01_bifid_square_geometry.py"
+      - "experiments/081-order-as-carrier-2026-12-06/scripts/j04_permutation_key_material.py"
+      - "experiments/074-oracle-recheck-2026-11-29/scripts/oracle_verified.py"
+  pull_request:
+    paths:
+      - ".github/workflows/experiment-093.yml"
+      - "experiments/093-padding-event-audit-2026-12-31/**"
+      - "experiments/092-bifid-square-geometry-2026-12-31/scripts/p01_bifid_square_geometry.py"
+      - "experiments/081-order-as-carrier-2026-12-06/scripts/j04_permutation_key_material.py"
+      - "experiments/074-oracle-recheck-2026-11-29/scripts/oracle_verified.py"
+  workflow_dispatch:
+
+jobs:
+  padding-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install probe dependencies
+        run: pip install "cryptography>=42,<48" "numpy>=2,<3"
+      - name: Run exact padding-event audit
+        run: python experiments/093-padding-event-audit-2026-12-31/scripts/p01_padding_event_audit.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-093-padding-audit-report
+          path: experiments/093-padding-event-audit-2026-12-31/results/*.json
+          if-no-files-found: warn
