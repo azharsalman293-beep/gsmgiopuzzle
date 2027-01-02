@@ -77,26 +77,25 @@ def layouts(mat):
               out[f"{axis}_{mode}_rr{int(reverse_rows)}_cr{int(reverse_cols)}_{edge}"]=y
     return out
 
-def add(a,b):
+def point_add(a,b):
     if a is None:return b
     if b is None:return a
-    if a[1] is None:return (a[0],b)
-    if b[1] is None:return (a[0],a[1])
-    if a[1]==b[1]:return (a[0],None)
-    x=(a[1][0]-b[1][0])%P
-    if x==0:return None
-    lam=((b[1][1]-a[1][1])*pow(x,-1,P))%P
-    xx=(lam*lam-a[1][0]-b[1][0])%P
-    yy=(lam*(a[1][0]-xx)-a[1][1])%P
-    return (a[0],(xx,yy))
+    x1,y1=a;x2,y2=b
+    if x1==x2:
+      if (y1+y2)%P==0:return None
+      if y1%P==0:return None
+      lam=(3*x1*x1*pow(2*y1,-1,P))%P
+    else:
+      lam=((y2-y1)*pow((x2-x1)%P,-1,P))%P
+    x3=(lam*lam-x1-x2)%P
+    y3=(lam*(x1-x3)-y1)%P
+    return (x3,y3)
 def mul(k):
-    k%=N; q=None; p=G
+    k%=N;q=None;p=G
     while k:
-      if k&1:
-        if q is None:q=(1,p)
-        else:q=add(q,(1,p))
-      p=add((1,p),(1,p));k>>=1
-    return None if q is None else q[1]
+      if k&1:q=point_add(q,p)
+      p=point_add(p,p);k>>=1
+    return q
 def b58(data):
     n=int.from_bytes(data,"big");s=""
     while n:
@@ -106,7 +105,8 @@ def p2pkh(k,compressed):
     q=mul(k)
     if q is None:return None
     x,y=q
-    pub=(b"\x02" if y%2==0 else b"\x03")+x.to_bytes(32,"big") if compressed else b"\x04"+x.to_bytes(32,"big")+y.to_bytes(32,"big")
+    if compressed:pub=(b"\x02" if y%2==0 else b"\x03")+x.to_bytes(32,"big")
+    else:pub=b"\x04"+x.to_bytes(32,"big")+y.to_bytes(32,"big")
     h=hashlib.new("ripemd160",hashlib.sha256(pub).digest()).digest()
     payload=b"\x00"+h
     return b58(payload+hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4])
