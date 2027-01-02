@@ -1,0 +1,42 @@
+name: Experiment 098 — Yin-Yang operation maps
+
+on:
+  push:
+    paths:
+      - ".github/workflows/experiment-098.yml"
+      - "experiments/098-yinyang-operation-maps-2026-12-31/**"
+      - "experiments/097-chain4-reconstruction-2026-12-31/scripts/p01_chain4_reconstruction.py"
+      - "experiments/004-cosmic/cosmic_decrypted.bin"
+      - "experiments/081-order-as-carrier-2026-12-06/scripts/j04_permutation_key_material.py"
+      - "experiments/074-oracle-recheck-2026-11-29/scripts/oracle_verified.py"
+      - "raw/web/live/salphaseion/response.bin"
+  pull_request:
+    paths:
+      - ".github/workflows/experiment-098.yml"
+      - "experiments/098-yinyang-operation-maps-2026-12-31/**"
+      - "experiments/097-chain4-reconstruction-2026-12-31/scripts/p01_chain4_reconstruction.py"
+      - "experiments/004-cosmic/cosmic_decrypted.bin"
+      - "experiments/081-order-as-carrier-2026-12-06/scripts/j04_permutation_key_material.py"
+      - "experiments/074-oracle-recheck-2026-11-29/scripts/oracle_verified.py"
+      - "raw/web/live/salphaseion/response.bin"
+  workflow_dispatch:
+
+jobs:
+  yinyang-maps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install crypto dependency
+        run: pip install "cryptography>=42,<48"
+      - name: Run 24 bounded candidates
+        run: python experiments/098-yinyang-operation-maps-2026-12-31/scripts/p01_yinyang_operation_maps.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-098-yinyang-maps-report
+          path: experiments/098-yinyang-operation-maps-2026-12-31/results/*.json
+          if-no-files-found: warn
