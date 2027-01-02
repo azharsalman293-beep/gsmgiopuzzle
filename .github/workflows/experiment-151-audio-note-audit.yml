@@ -23,8 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C source-audio rev-parse HEAD:decentraland-assets/puzzlepiece.mp3)" = "5103e8f1d4b378a646548156ba23ed523b23e5a9"
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          command -v ffmpeg
           python -m pip install --disable-pip-version-check numpy scipy
       - name: Analyze original stereo channels and note tracks
         run: |
