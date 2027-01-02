@@ -1,0 +1,32 @@
+name: GSMG.IO Experiment 146 — rabbit microgrid 7-bit audit
+on:
+  push:
+    branches:
+      - codex/experiment-110-screen-line-stop-20270101
+    paths:
+      - "experiments/146-rabbit-microgrid-7bit-audit/**"
+      - ".github/workflows/experiment-146-rabbit-microgrid-7bit.yml"
+permissions:
+  contents: read
+jobs:
+  rabbit-microgrid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image and array readers
+        run: python -m pip install --disable-pip-version-check Pillow numpy
+      - name: Extract rabbit overlay and test fixed 7-bit family
+        run: |
+          set -euo pipefail
+          python experiments/146-rabbit-microgrid-7bit-audit/audit_rabbit_microgrid.py
+          python -m json.tool experiments/146-rabbit-microgrid-7bit-audit/results.json >/dev/null
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-146-rabbit-microgrid-7bit-audit
+          path: experiments/146-rabbit-microgrid-7bit-audit/results.json
+          if-no-files-found: error
