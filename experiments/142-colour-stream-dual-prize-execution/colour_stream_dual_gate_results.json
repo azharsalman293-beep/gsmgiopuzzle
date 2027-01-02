@@ -1,0 +1,46 @@
+{
+  "schema": "colour-stream-runtime-canonical-dual-prize-gate-v1",
+  "source_generator": "color_stream_password_audit.py",
+  "target_gate": "solver.targets.gate_scalar / gate_point",
+  "targets": {
+    "half": "1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe",
+    "better_half": "17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa"
+  },
+  "routes": [
+    {
+      "route": "row-major",
+      "color_count": 24
+    },
+    {
+      "route": "authenticated-spiral",
+      "color_count": 24
+    }
+  ],
+  "unique_preimages": 40,
+  "derivations_before_scalar_dedup": 120,
+  "unique_nonzero_scalars": 120,
+  "f73d92_derivations": 3,
+  "positive_control": {
+    "scalar": "1",
+    "half_uncompressed": [
+      "uncompressed"
+    ],
+    "better_compressed": [
+      "compressed"
+    ],
+    "half_exact_public_key": true,
+    "passed": true
+  },
+  "matches": [],
+  "status": "NO_MATCH_IN_ENUMERATED_COLOUR_STREAM_FAMILY",
+  "scope_note": "Only the exact 40-preimage, three-password-form family in the pinned colour-stream generator is tested. This is not a general impossibility result.",
+  "execution": {
+    "workflow_run_id": 53273985070,
+    "branch": "codex/experiment-110-screen-line-stop-20270101",
+    "commit": "af7cf106b226fa0e9e8ce751b5af72f3d32cdf88",
+    "job_id": 164980997042,
+    "conclusion": "success",
+    "artifact_id": 18456330868,
+    "artifact_sha256": "3170dc01a9e1dc443799890e7e4d0af8b6057916e04c570117cc0ba2d470bfaa"
+  }
+}
