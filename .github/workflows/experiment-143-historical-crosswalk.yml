@@ -1,0 +1,38 @@
+name: GSMG.IO Experiment 143 — historical attempt crosswalk
+
+on:
+  push:
+    branches:
+      - codex/experiment-110-screen-line-stop-20270101
+    paths:
+      - "experiments/143-historical-attempt-crosswalk/**"
+      - ".github/workflows/experiment-143-historical-crosswalk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-crosswalk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build evidence-only crosswalk
+        run: |
+          set -euo pipefail
+          python experiments/143-historical-attempt-crosswalk/build_crosswalk.py
+          python -m json.tool experiments/143-historical-attempt-crosswalk/crosswalk.json >/dev/null
+          test -s experiments/143-historical-attempt-crosswalk/REPORT.md
+      - name: Upload crosswalk
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-143-historical-attempt-crosswalk
+          path: |
+            experiments/143-historical-attempt-crosswalk/crosswalk.json
+            experiments/143-historical-attempt-crosswalk/REPORT.md
+          if-no-files-found: error
