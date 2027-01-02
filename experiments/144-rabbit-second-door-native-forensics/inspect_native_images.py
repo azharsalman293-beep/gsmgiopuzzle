@@ -18,6 +18,7 @@ TARGETS = [
     "2021-12-02-another-door-hint.png",
     "2020-01-14-roses-are-red.png",
     "2020-08-02.png",
+    "2021-12-25-hint.png",
 ]
 
 def sha256(path: Path) -> str:
