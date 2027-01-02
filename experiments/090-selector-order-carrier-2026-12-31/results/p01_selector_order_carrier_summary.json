@@ -1,0 +1,47 @@
+{
+  "experiment": "090-selector-order-carrier-2026-12-31",
+  "agent": "P01",
+  "workflow_run": 52849513107,
+  "workflow_url": "https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/52849513107",
+  "status": "REPRODUCTION_PASS",
+  "construction": {
+    "selector_counts": {
+      "B": 51,
+      "C": 80,
+      "D": 64,
+      "E": 61
+    },
+    "selector_sha256": "70edc3a3330f4640b7bb9769bce72c0c7e653f1ed5107efa3bbbe03558469a6f",
+    "stable_order_sha256": "fc0411852b32349cc685fd7a0feb0d19887fd1127bc38eac28f42106ea0fd079",
+    "rank_sha256": "d6b34820c8d66914aa37faea696626a5eaa796c011e37b4f3fff8f22203c21b0",
+    "lehmer_sha256": "b27f347d8f351fd835141b36aefa2f214cea4a60ea5b56ff4c9b9dedc4db7bed",
+    "permutation_bijective": true,
+    "lehmer_roundtrip": true,
+    "rank_inverse": true
+  },
+  "declared_counts": {
+    "materials": 6,
+    "forms_per_material": 3,
+    "blobs": 6,
+    "digests": 2,
+    "attempts": 216
+  },
+  "executed_counts": {
+    "materials": 6,
+    "forms_per_material": 3,
+    "blobs": 6,
+    "digests": 2,
+    "attempts": 216,
+    "padding_valid": 0,
+    "plaintext_gate_passes": 0
+  },
+  "controls": {
+    "construction_matches_order_report": true,
+    "six_blob_pins_pass": true,
+    "phase2_known_answer_pass": true,
+    "planted_round_trip_pass": true,
+    "all_pass": true
+  },
+  "hits": [],
+  "interpretation_limit": "Closes only the six stable selector-permutation representations and established EVP/blob forms tested here; does not close the Bifid rail-interleaving permutation or key-square geometry."
+}
