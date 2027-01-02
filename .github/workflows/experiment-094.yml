@@ -1,0 +1,37 @@
+name: Experiment 094 — 161-token transcription
+
+on:
+  push:
+    paths:
+      - ".github/workflows/experiment-094.yml"
+      - "experiments/094-hint161-transcription-2026-12-31/**"
+      - "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/hints/2023-02-23.png"
+  pull_request:
+    paths:
+      - ".github/workflows/experiment-094.yml"
+      - "experiments/094-hint161-transcription-2026-12-31/**"
+      - "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/hints/2023-02-23.png"
+  workflow_dispatch:
+
+jobs:
+  transcription:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install OCR dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+          pip install "Pillow>=10,<13" "pytesseract>=0.3.10,<0.4"
+      - name: Run three-mode transcription
+        run: python experiments/094-hint161-transcription-2026-12-31/scripts/p01_hint161_transcription.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-094-hint161-report
+          path: experiments/094-hint161-transcription-2026-12-31/results/*.json
+          if-no-files-found: warn

@@ -1,0 +1,42 @@
+name: Experiment 101 — Architect Yin-Yang word passwords
+
+on:
+  push:
+    paths:
+      - ".github/workflows/experiment-101.yml"
+      - "experiments/101-architect-yinyang-words-2026-12-31/**"
+      - "experiments/098-yinyang-operation-maps-2026-12-31/scripts/p01_yinyang_operation_maps.py"
+      - "experiments/097-chain4-reconstruction-2026-12-31/scripts/p01_chain4_reconstruction.py"
+      - "experiments/075-digitstream-blobs-2026-11-29/scripts/c04_digitstream_decrypt.py"
+      - "experiments/004-cosmic/cosmic_decrypted.bin"
+      - "raw/web/live/salphaseion/response.bin"
+  pull_request:
+    paths:
+      - ".github/workflows/experiment-101.yml"
+      - "experiments/101-architect-yinyang-words-2026-12-31/**"
+      - "experiments/098-yinyang-operation-maps-2026-12-31/scripts/p01_yinyang_operation_maps.py"
+      - "experiments/097-chain4-reconstruction-2026-12-31/scripts/p01_chain4_reconstruction.py"
+      - "experiments/075-digitstream-blobs-2026-11-29/scripts/c04_digitstream_decrypt.py"
+      - "experiments/004-cosmic/cosmic_decrypted.bin"
+      - "raw/web/live/salphaseion/response.bin"
+  workflow_dispatch:
+
+jobs:
+  architect-yinyang-words:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install crypto dependency
+        run: pip install "cryptography>=42,<48"
+      - name: Run bounded Architect word-index candidates
+        run: python experiments/101-architect-yinyang-words-2026-12-31/scripts/p01_architect_yinyang_words.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-101-architect-yinyang-words-report
+          path: experiments/101-architect-yinyang-words-2026-12-31/results/*.json
+          if-no-files-found: warn
