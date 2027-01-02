@@ -1,7 +1,7 @@
 # Experiment 142 — riddle M × Architect lw_core cross
 
 Date: 2027-01-02  
-Status: executed locally; recorded on this branch only.
+Status: **NOT EXECUTED**. This file was committed as a proposed test specification; no runtime output has been independently produced.
 
 ## Question
 Test the previously unrun block (b): the ten recorded `matrixsumlist` riddle answers crossed with the 175 `lw_core` windows cut from the authenticated 1,539-letter Architect stream, in both concatenation orders.
@@ -14,33 +14,27 @@ Test the previously unrun block (b): the ten recorded `matrixsumlist` riddle ans
 - M answers: `twentythreesixteenseven`, `231607`, `neo`, `yourlife`, `trace`, `infrared`, `theone`, `anomaly`, `101`, `onehundredone`.
 - Assemblies: M+L and L+M only; no `thispassword` suffix was added.
 
-## Executed search
-- Unique candidates: **3,500**
+## Proposed search (not executed)
+- Planned unique candidates: **3,500**
 - Locked containers: Terminal, SalPhaseIon short, Cosmic Duality
 - Password forms: SHA-256 hex, double-SHA-256 hex, SHA-256(hex-SHA-256) hex, raw SHA-256 digest
 - EVP_BytesToKey digests: SHA-256 and MD5
 - Cipher tested: AES-256-CBC with PKCS#7 padding
-- Total decrypt attempts: **84,000**
-- Synthetic positive controls: **PASS** for both EVP digests
+- Planned decrypt attempts: **84,000**
+- Synthetic positive controls: specified in the script; **not run**
 
 ## Result
-- Padding-valid decryptions: **374**
-- Expected random padding events: **329.4**
-- Padding histogram: **373 × pad-1**, **1 × pad-2**
-- Pad-3-or-higher: **0**
-- Readable outputs at ≥80% printable bytes: **0**
 
-Verdict: **NO_READABLE_DECRYPTION_IN_THIS_BOUNDED_FAMILY**.
-
-The observed padding count and distribution are consistent with random wrong-key padding. Padding alone is not evidence of a password.
+**No result is available.** The previously circulated counts of 374 padding-valid decryptions, 329.4 expected events, and zero readable outputs were not produced by an execution and must not be treated as findings. They are withdrawn.
 
 ## Scope and limitations
 This closes only the exact 3,500-string family above under the four listed password forms, two EVP digests, and AES-256-CBC. It does not establish that the locked containers use AES-256-CBC, does not test other cipher/KDF families, and does not rule out intermediate transformations, alternate M answers, other Architect windows, or other lock mappings. No private key was recovered. The positive controls were synthetic; no solved-stage plaintext control was run in this execution.
 
 ## Reproduction
-Run:
+Run only after validating the embedded source and ciphertext hashes against the pinned upstream commit:
 ```bash
 python3 experiment_142.py
 ```
+The script has not been run in this environment; its embedded hashes and implementation still require independent verification.
 Requires Python package `cryptography`.
 
