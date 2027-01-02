@@ -7,7 +7,8 @@ Run from the repository root:
 
 This script deliberately does not broaden the 40-preimage family. It reproduces
 color_stream_password_audit.py exactly, then routes SHA256(password) digests
-through solver.targets.gate_scalar_bytes, which checks Half and Better Half.
+through solver.targets.gate_scalar, which checks Half and Better Half. The
+pinned upstream solver is vendored under vendor/combined-puzzle at runtime.
 """
 
 from __future__ import annotations
@@ -21,13 +22,35 @@ from PIL import Image
 
 # Support direct execution from the repository root while preserving package imports.
 ROOT = Path(__file__).resolve().parents[2]
-SOLVER_ROOT = ROOT / "puzle" / "gsmgio-5btc-puzzle-master"
+SOLVER_ROOT = ROOT / "vendor" / "combined-puzzle" / "puzle" / "gsmgio-5btc-puzzle-master"
 if str(SOLVER_ROOT) not in sys.path:
     sys.path.insert(0, str(SOLVER_ROOT))
 
 from solver import targets
-from solver.prime_reinsertion_audit import BLUE, YELLOW
-from solver.salphaseion_preregister_v12 import _spiral_positions
+BLUE = (63, 72, 204)
+YELLOW = (255, 242, 0)
+
+
+def _spiral_positions(size: int) -> list[tuple[int, int]]:
+    top = left = 0
+    bottom = right = size - 1
+    output: list[tuple[int, int]] = []
+    while left <= right and top <= bottom:
+        for row in range(top, bottom + 1):
+            output.append((row, left))
+        left += 1
+        for column in range(left, right + 1):
+            output.append((bottom, column))
+        bottom -= 1
+        if left <= right:
+            for row in range(bottom, top - 1, -1):
+                output.append((row, right))
+            right -= 1
+        if top <= bottom:
+            for column in range(right, left - 1, -1):
+                output.append((top, column))
+            top += 1
+    return output
 from solver.secp256k1_verify import hash160, scalar_multiply
 
 
