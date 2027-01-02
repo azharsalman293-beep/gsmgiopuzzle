@@ -8,7 +8,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 A=ROOT/"raw/github/Naddiseo-gsmgio-5btc-puzzle/working/puzzle.png"
 B=ROOT/"raw/github/puzzlehunt-gsmgio-5btc-puzzle/working/puzzle.png"
-EXPECTED_SHA="4e727182dc7cd07e5d3e6d999ed585d740ea891a"
+EXPECTED_SHA="38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830"
 TARGETS=[
  "1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe",
  "17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa",
