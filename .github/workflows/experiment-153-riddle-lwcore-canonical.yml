@@ -1,0 +1,51 @@
+name: GSMG.IO Experiment 153 — canonical riddle/lw_core runtime
+
+on:
+  push:
+    branches:
+      - codex/experiment-153-riddle-lwcore-canonical-20270102
+    paths:
+      - "experiments/153-riddle-lwcore-canonical-runtime-2027-01-02/**"
+      - ".github/workflows/experiment-153-riddle-lwcore-canonical.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  canonical-riddle-lwcore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out puzzle repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch pinned canonical solver source
+        run: |
+          set -euo pipefail
+          git clone https://github.com/AppleLamps/combined-puzzle.git vendor/combined-puzzle
+          git -C vendor/combined-puzzle checkout --detach c48349a0ccb4fcb363dc79221925e17b9a7a8d08
+          test "$(git -C vendor/combined-puzzle rev-parse HEAD)" = "c48349a0ccb4fcb363dc79221925e17b9a7a8d08"
+      - name: Install exact runtime dependencies
+        run: python -m pip install "pycryptodome>=3.20,<4" "coincurve>=20,<22"
+      - name: Build and validate candidate family
+        run: |
+          set -euo pipefail
+          python experiments/153-riddle-lwcore-canonical-runtime-2027-01-02/build_candidates.py | tee experiments/153-riddle-lwcore-canonical-runtime-2027-01-02/BUILD.json
+          test "$(grep -vc '^#' experiments/153-riddle-lwcore-canonical-runtime-2027-01-02/candidates.txt)" -eq 3500
+      - name: Run upstream rt.py controls and all six containers
+        working-directory: vendor/combined-puzzle/gsmg-puzzle-kit/claude/riddle-method
+        run: |
+          set -euo pipefail
+          python rt.py "$GITHUB_WORKSPACE/experiments/153-riddle-lwcore-canonical-runtime-2027-01-02/candidates.txt" | tee "$GITHUB_WORKSPACE/experiments/153-riddle-lwcore-canonical-runtime-2027-01-02/RT_RESULTS.log"
+      - name: Upload reproducible runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-153-riddle-lwcore-canonical-runtime
+          path: |
+            experiments/153-riddle-lwcore-canonical-runtime-2027-01-02/BUILD.json
+            experiments/153-riddle-lwcore-canonical-runtime-2027-01-02/candidates.txt
+            experiments/153-riddle-lwcore-canonical-runtime-2027-01-02/RT_RESULTS.log
+          if-no-files-found: warn
