@@ -3,7 +3,7 @@ import shutil
 from PIL import Image, ImageDraw
 root=Path(__file__).resolve().parents[2]
 src=root/"raw/github/Naddiseo-gsmgio-5btc-puzzle/working/hints"
-names=["2021-12-02-another-door-hint.png","2020-01-14-roses-are-red.png","2020-08-02.png"]
+names=["2021-12-02-another-door-hint.png","2020-01-14-roses-are-red.png","2020-08-02.png","2021-12-25-hint.png"]
 out=root/"experiments/144-rabbit-second-door-native-forensics/artifacts"
 out.mkdir(parents=True,exist_ok=True)
 images=[]
@@ -21,4 +21,4 @@ for name,im in images:
     sheet.paste(im,(x,gap+label))
     x+=im.width+gap
 sheet.save(out/"contact-sheet-native-1x.png",format="PNG")
-print("Preserved 3 byte-identical originals and created a 1:1 contact sheet.")
+print("Preserved 4 byte-identical originals and created a 1:1 contact sheet.")
