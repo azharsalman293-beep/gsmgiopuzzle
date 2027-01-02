@@ -1,0 +1,86 @@
+{
+  "experiment": "101-architect-yinyang-words-2026-12-31",
+  "workflow_run": 52855791281,
+  "workflow_url": "https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/52855791281",
+  "status": "REPRODUCTION_PASS",
+  "transcript_source": "https://scottmanning.com/content/the-architect-transcript/",
+  "last_seven_words": [
+    "anomaly",
+    "revealed",
+    "as",
+    "both",
+    "beginning",
+    "and",
+    "end"
+  ],
+  "last_five_word_suffix": [
+    "as",
+    "both",
+    "beginning",
+    "and",
+    "end"
+  ],
+  "matrixsumlist": {
+    "row_sums": [
+      1,
+      6,
+      6,
+      7,
+      7,
+      3,
+      4
+    ],
+    "column_sums": [
+      6,
+      11,
+      7,
+      3,
+      7
+    ],
+    "row_one_based_selected": [
+      "anomaly",
+      "and",
+      "and",
+      "end",
+      "end",
+      "as",
+      "both"
+    ],
+    "row_zero_based_mod7_selected": [
+      "revealed",
+      "end",
+      "end",
+      "anomaly",
+      "anomaly",
+      "both",
+      "beginning"
+    ],
+    "column_mod5_selected": [
+      "as",
+      "as",
+      "both",
+      "beginning",
+      "both"
+    ]
+  },
+  "candidate_material_count": 58,
+  "blobs": 7,
+  "forms": [
+    "F1_evp_sha256_salted",
+    "F2_evp_md5_salted",
+    "F3_sha256key_cbc_zero_iv"
+  ],
+  "counts": {
+    "declared_combinations": 1218,
+    "attempted": 580,
+    "skipped": 638,
+    "plaintext_gate_passes": 0,
+    "scalar_checks": 0,
+    "target_hits": 0
+  },
+  "controls": {
+    "C04_baseline_controls_all_pass": true,
+    "oracle_self_check": true
+  },
+  "interpretation_limit": "Tests only 7x5 row/column sum indexing into seven/five Architect words, first/last letter pairs, and direct grouped/interleaved/reverse serializations. No decryption gate or target scalar hit."
+}

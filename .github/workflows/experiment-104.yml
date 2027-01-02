@@ -1,0 +1,52 @@
+name: Experiment 104 — Phase3.2 final AES
+
+on:
+  push:
+    paths:
+      - ".github/workflows/experiment-104.yml"
+      - "experiments/104-phase32-final-aes-2026-12-31/**"
+      - "experiments/075-digitstream-blobs-2026-11-29/scripts/c04_digitstream_decrypt.py"
+      - "experiments/098-yinyang-operation-maps-2026-12-31/scripts/p01_yinyang_operation_maps.py"
+      - "experiments/099-matrixsumlist-passwords-2026-12-31/scripts/p01_matrixsumlist_passwords.py"
+      - "experiments/100-14x14-matrixsumlist-2026-12-31/scripts/p01_14x14_matrixsumlist.py"
+      - "experiments/101-architect-yinyang-words-2026-12-31/scripts/p01_architect_yinyang_words.py"
+      - "experiments/102-14x14-architect-yinyang-2026-12-31/scripts/p01_14x14_architect_yinyang.py"
+      - "experiments/sal_final_search/sal_bifid.py"
+      - "experiments/004-cosmic/cosmic_decrypted.bin"
+      - "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/phase3.2.ipynb"
+      - "raw/web/live/salphaseion/response.bin"
+  pull_request:
+    paths:
+      - ".github/workflows/experiment-104.yml"
+      - "experiments/104-phase32-final-aes-2026-12-31/**"
+      - "experiments/075-digitstream-blobs-2026-11-29/scripts/c04_digitstream_decrypt.py"
+      - "experiments/098-yinyang-operation-maps-2026-12-31/scripts/p01_yinyang_operation_maps.py"
+      - "experiments/099-matrixsumlist-passwords-2026-12-31/scripts/p01_matrixsumlist_passwords.py"
+      - "experiments/100-14x14-matrixsumlist-2026-12-31/scripts/p01_14x14_matrixsumlist.py"
+      - "experiments/101-architect-yinyang-words-2026-12-31/scripts/p01_architect_yinyang_words.py"
+      - "experiments/102-14x14-architect-yinyang-2026-12-31/scripts/p01_14x14_architect_yinyang.py"
+      - "experiments/sal_final_search/sal_bifid.py"
+      - "experiments/004-cosmic/cosmic_decrypted.bin"
+      - "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/phase3.2.ipynb"
+      - "raw/web/live/salphaseion/response.bin"
+  workflow_dispatch:
+
+jobs:
+  phase32-final-aes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install crypto and image dependencies
+        run: pip install "cryptography>=42,<48" "Pillow>=10,<13"
+      - name: Test final Phase3.2 AES blob
+        run: python experiments/104-phase32-final-aes-2026-12-31/scripts/p01_phase32_final_aes.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-104-phase32-final-aes-report
+          path: experiments/104-phase32-final-aes-2026-12-31/results/*.json
+          if-no-files-found: warn
