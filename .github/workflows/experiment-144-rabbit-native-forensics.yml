@@ -23,10 +23,13 @@ jobs:
           set -euo pipefail
           python experiments/144-rabbit-second-door-native-forensics/inspect_native_images.py
           python -m json.tool experiments/144-rabbit-second-door-native-forensics/results.json >/dev/null
+          python experiments/144-rabbit-second-door-native-forensics/build_review_assets.py
       - name: Upload forensic output
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: experiment-144-rabbit-native-forensics
-          path: experiments/144-rabbit-second-door-native-forensics/results.json
+          path: |
+            experiments/144-rabbit-second-door-native-forensics/results.json
+            experiments/144-rabbit-second-door-native-forensics/artifacts/*
           if-no-files-found: error
