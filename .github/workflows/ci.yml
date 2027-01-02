@@ -112,3 +112,28 @@ jobs:
             experiments/080-*/results/*.json
             experiments/081-*/results/*.json
           if-no-files-found: warn
+
+
+  historical-crosswalk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build historical v1-v78 crosswalk
+        run: |
+          set -euo pipefail
+          python experiments/143-historical-attempt-crosswalk/build_crosswalk.py
+          python -m json.tool experiments/143-historical-attempt-crosswalk/crosswalk.json >/dev/null
+          test -s experiments/143-historical-attempt-crosswalk/REPORT.md
+      - name: Upload crosswalk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-143-historical-attempt-crosswalk
+          path: |
+            experiments/143-historical-attempt-crosswalk/crosswalk.json
+            experiments/143-historical-attempt-crosswalk/REPORT.md
+          if-no-files-found: error
