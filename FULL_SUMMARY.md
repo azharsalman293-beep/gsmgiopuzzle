@@ -566,3 +566,149 @@ The workflow is read-only with respect to external services. Candidate secrets m
 The investigation has reproduced substantial portions of the GSMG puzzle and has falsified several popular solution claims. Local 09-04 work adds a frozen byte-exact SalPhaseIon map, a corrected block-aligned small-blob assembly, a self-tested dual-lock + third-door harness, and ~3,700 structural candidates plus ~6,300 offline decrypts with zero prize hits — including falsification of the literal matrix-sum, classical-cipher, signature-ownership, hidden-BMP, and ordered-pipeline readings, correction (not falsification) of the Bifid-BTCSEED head to reproduced-mechanical-fact with negative onward use — plus the first verified multi-step decrypts beyond Cosmic (chains 1–3 with WIF link and three-way AES-key rebuild, prizeless). It has **not** recovered or proven the private key for the funded prize address or the halving destination.
 
 **The puzzle is NOT SOLVED.**
+
+## 2026-12-31 checkpoint — Experiments 087–089
+
+This checkpoint records the latest CI-verified work. It does **not** change the
+puzzle verdict: **NOT SOLVED**; no private key for the funded target has been
+recovered or claimed.
+
+### Experiment 087 — Bifid source-order provenance
+
+- CI reproduction: `REPRODUCTION_PASS`; 256 retained pairs, 211 after the
+  established `source_pair >= 49` cut, 10 measurements, zero address hits.
+- Conditional permutation results localise the strong positional association
+  to the post-Bifid payload / square-column coordinate, not the selector or
+  either raw source stream. In full256, post-Bifid payload p=0.00050 and
+  payload-cell p=0.00080; source-A p=0.70813, source-B p=0.05419,
+  selector-cell p=1.0. The after_Z results are similarly concentrated in the
+  payload coordinate.
+- Interpretation limit: this is provenance/localisation of an association,
+  not evidence of plaintext, intended operation, or a key.
+
+### Experiment 088 — fixed prime-residue association test
+
+- CI reproduction: `REPRODUCTION_PASS`; exact source digest verified,
+  payload and selector match experiment 072, fixed moduli 2,3,5,7, 24 tests,
+  10,000 conditional trials, no offset scan.
+- Minimum raw p-value was 0.06039; minimum familywise-corrected p-value was
+  0.73823. No prime-residue association survives the registered joint test.
+- Verdict: this specific source-position modulo-prime interpretation is
+  unsupported; it does not disprove every possible role of the primes.
+
+### Prior direct zeroing boundary — experiment 074 B08
+
+- The CI report enumerates 42 registered operations (30 non-vacuous) across
+  even256, the fixed TAIL spans, and Bifid570; both literal semantics
+  (delete / replace with character `0`) and all registered value/position/
+  poster-balance criteria were tested.
+- 29 distinct output streams, 58 materials, 116 address checks; zero exact
+  target hits and zero operations reached the pre-registered equal-half-sum
+  yin-yang observable.
+- This closes only that enumerated parameter space. It does not establish
+  that the creator's intended zeroing rule has been found.
+
+### Experiment 089 — CI failure attribution
+
+- Run: `52846718163`, commit
+  `a75b0cd89fb862650a72428c8ee1abef69e4450b`.
+- Repository tests passed. Sequential probe phase failed on three older
+  control scripts only: G09 (P2=False), H03 (A1=False), and H09
+  (asserted_pairs=8/10). The newly relevant probes all passed:
+  K01, P01 (experiment 087), and P01 (experiment 088) each exited 0.
+- Census phase 2 completed successfully and artifact upload succeeded.
+  Therefore the overall Actions run is red because of those legacy control
+  assertions, not because experiments 087 or 088 failed. Do not relabel the
+  puzzle analyses as failures.
+
+### Decision and next admissible direction
+
+Do not repeat the 42 B08 zeroing operations, the 072 prime bit-selection
+family, or experiment 088's modulo-prime association test without new primary
+evidence. The registered B08 family produced no yin-yang near-structure, so
+the 074 continuation protocol says to treat those exact zeroing/reinsertion
+rules as closed. The next evidence-led branch is the still-unresolved,
+byte-exact relationship between the two SalPhaseIon digit streams and the
+final encrypted blobs, using the corrected registry slice [195,765] and
+preserving the creator's ingredient order. Any new prime/zeroing operation
+must be derived from a new primary clue and preregistered before testing;
+no fitted masks, offsets, or invented zeroing criteria.
+
+
+### Experiment 090 — selector rail as an order carrier (CI pending)
+
+- The 081 continuation tree's Branch 8(a) identifies the selector rail's own
+  within-position order structure as the next primary object. The 072 prime
+  bit-selector family and the earlier 24 stable bucket routes are distinct
+  and are not repeated.
+- P01 constructs the canonical B/C/D/E selector (256 positions), stable-sorts
+  original indices by (B<C<D<E, original index), and reads only the resulting
+  permutation, inverse-rank, and Lehmer representations, forward and reverse.
+- Six materials × three established password forms × six C03-pinned blobs ×
+  two already-established EVP digests = 216 attempts. The script reuses the
+  081/J04 verified reconstruction, blob pins, Phase-2 known-answer control,
+  and planted round-trip control; it adds permutation/Lehmer/rank inverse
+  checks. No new cipher, KDF, offset, mask, or EC implementation.
+- Branch: `codex/experiment-090-selector-order-carrier-20261231`.
+  Workflow execution is triggered by the CI update; do not claim a result
+  until the report is generated and the controls pass.
+- If negative with controls passing, proceed to 081/CONTINUE Branch 8(b):
+  the Bifid rail-interleaving permutation, then 8(c) key-square geometry.
+
+
+### Experiment 090 — selector rail order carrier (CI verified)
+
+- Focused run `52849513107` completed successfully. Reconstruction, six C03 blob pins, Phase-2 known-answer decrypt, planted round-trip, permutation bijection, Lehmer inverse and rank inverse all passed.
+- Selector counts: B=51, C=80, D=64, E=61. Six stable-order materials × three established password forms × six blobs × two EVP digests = 216 attempts.
+- Result: 216/216 executed, 0 valid-padding decryptions, 0 plaintext-gate passes, 0 prize hits. This closes only the registered selector stable-sort permutation / inverse-rank / Lehmer forms, not the Bifid rail-interleaving permutation.
+- Report summary: `experiments/090-selector-order-carrier-2026-12-31/results/p01_selector_order_carrier_summary.json`.
+
+### Experiment 091 — Bifid rail-interleaving permutation (CI pending)
+
+- Following 081/CONTINUE Branch 8(b), P01 reconstructs the exact 1,140-coordinate split permutation from full-period Bifid: [0,2,...,1138,1,3,...,1139].
+- It reads only permutation, inverse-rank, and Lehmer representations, uint16 big-endian, forward/reverse; 216 attempts against the six pinned blobs with established EVP forms.
+- Controls reuse J04's blob pins, Phase-2 known-answer decrypt and planted round-trip, plus coordinate-count, bijection, inverse-rank and Lehmer round-trip assertions.
+- Branch: `codex/experiment-091-bifid-rail-permutation-20261231`. Wait for focused workflow results before interpreting the probe.
+
+
+### Experiment 091 — Bifid rail-interleaving permutation (CI verified)
+
+- Focused run `52849927339` completed successfully. Reconstructed TAIL570 and the 1,140-coordinate full-period Bifid input; confirmed the BTCSEED header, exact split-permutation bijection, inverse-rank and Lehmer round-trip. All six C03 blob pins, Phase-2 known-answer decrypt, and planted round-trip passed.
+- Six uint16-BE materials × three established password forms × six blobs × two EVP digests = 216 attempts.
+- Result: 216/216 executed, 0 valid-padding decryptions, 0 plaintext-gate passes, 0 prize hits. This closes only the exact rail-splitting permutation / inverse-rank / Lehmer forms registered in 091.
+- Report summary: `experiments/091-bifid-rail-permutation-2026-12-31/results/p01_bifid_rail_permutation_summary.json`.
+- Next route: 081/CONTINUE Branch 8(c), the LEAD91 Bifid key-square row/column geometry, without inventing a new cipher or fitted offsets.
+
+
+### Experiment 092 — Bifid square geometry (CI pending)
+
+- Following the verified negative 090 and 091 results, P01 implements 081/CONTINUE Branch 8(c): local row/column permutations of the exact LEAD91-derived 5×5 Bifid square.
+- Five row-local and five column-local permutations, inverse-ranks and Lehmer codes; forward/reverse = 12 materials. Three established password forms × six pinned blobs × two EVP digests = 432 attempts.
+- Controls assert the exact 25-letter square, all ten local permutations, inverse-ranks and Lehmer round-trips, plus J04's blob pins, Phase-2 known-answer decrypt and planted round-trip.
+- Branch: `codex/experiment-092-bifid-square-geometry-20261231`. Focused CI result pending.
+
+
+### Experiment 092 — Bifid square geometry (CI verified)
+
+- Focused run `52850259211` passed all controls: exact LEAD91 square, ten local row/column permutations, inverse-ranks and Lehmer round-trips, six blob pins, Phase-2 known-answer decrypt, and planted round-trip.
+- 432/432 attempts executed. Two valid-padding events occurred, both from `rows_lehmer/square25/forward`: (a) SHA-256-hex password / phase3.2 / EVP MD5; (b) raw-byte password / cosmic / EVP MD5. Neither passed the sustained structured plaintext gate; no prize hit.
+- Two padding events among 432 attempts is close to the random expectation 432/256 ≈ 1.69. Do not interpret these as a key. Exact event details are recorded in `experiments/092-bifid-square-geometry-2026-12-31/results/p01_bifid_square_geometry_summary.json`.
+
+### Experiment 093 — exact padding-event audit (CI pending)
+
+- Re-runs only those two exact attempts from 092, records non-sensitive plaintext gate metrics (no plaintext bytes), and checks one-byte-mutated negative diagnostics.
+- Reuses J04's six blob pins, Phase-2 known-answer decrypt and planted round-trip. No expanded candidate search.
+- Branch: `codex/experiment-093-padding-event-audit-20261231`.
+
+
+### Experiment 093 — exact padding-event audit (CI verified)
+
+- Focused run `52850582430` reproduced the two exact 092 padding events with all controls passing. Phase3.2 candidate: 2,431 bytes, 38.87% printable, 498 letters, 19 common digraphs, vowel ratio 0.1767; no magic/JSON/structured signal. Cosmic candidate: 1,327 bytes, 37.68% printable, 268 letters, 13 common digraphs, vowel ratio 0.1828; no magic/JSON/structured signal.
+- Both fail the sustained-printable and A04 letter gates. One-byte-mutated passwords fail padding on both blobs. No prize hit.
+- Verdict: both events are random padding. The exact 092 LEAD91 square-local row/column permutation family is closed at its registered scope. No more widening of this hypothesis.
+
+### Next primary-grounded research priority — recover the 161-token source values
+
+- A01's census and Discoveries #27–29 identify the creator-authenticated final sequence: yellow/blue → primes → `matrixsumlist` → `lastwordsbeforearchichoice` → yin-yang. The clue fixes ingredient order but not matrix shape or operation parameters.
+- The 2023-02-23 artifact has 161 tokens (7×23 arithmetic), but prior records explicitly say the token values are not transcribed locally. That is the missing input preventing a faithful test of the matrixsumlist stage.
+- Next task: inspect and transcribe the original 2023-02-23 image byte-for-byte, verify all 161 tokens and the stated low-bit/checksum observations, then derive only transformations constrained by the creator's order. Do not invent a 7×23 matrix interpretation from the count alone.
