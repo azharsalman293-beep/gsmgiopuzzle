@@ -15,10 +15,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS = ROOT / "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/hints"
 TARGETS = [
-    "2021-12-02-another-door-hint.png",
-    "2020-01-14-roses-are-red.png",
-    "2020-08-02.png",
-    "2021-12-25-hint.png",
+    "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/hints/2021-12-02-another-door-hint.png",
+    "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/hints/2020-01-14-roses-are-red.png",
+    "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/hints/2020-08-02.png",
+    "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/hints/2021-12-25-hint.png",
     "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/puzzle.png",
     "raw/github/puzzlehunt-gsmgio-5btc-puzzle/working/puzzle.png",
 ]
