@@ -1,0 +1,251 @@
+{
+  "source_branch": "main",
+  "source_prefix": "experiments/next_stage/",
+  "files": [
+    {
+      "path": "experiments/next_stage/DEAD_ENDS.md",
+      "size": 1293,
+      "git_blob_sha": "2b87b022ad35f15e196e4c6aec37293c43242287"
+    },
+    {
+      "path": "experiments/next_stage/DISCOVERIES.md",
+      "size": 1628,
+      "git_blob_sha": "ce302291138d5f417151d98cd46266f4e343d780"
+    },
+    {
+      "path": "experiments/next_stage/PROVENANCE.md",
+      "size": 1651,
+      "git_blob_sha": "a38384144f1866e3eb01a519880998ef02eabd6b"
+    },
+    {
+      "path": "experiments/next_stage/REPORT.md",
+      "size": 4285,
+      "git_blob_sha": "3f06119541a93701683b2c168ef2312e662e3765"
+    },
+    {
+      "path": "experiments/next_stage/SOURCES.md",
+      "size": 2137,
+      "git_blob_sha": "cb27c8f7773733ffe535514534534161f00155ab"
+    },
+    {
+      "path": "experiments/next_stage/bifid_prime_matrix_battery.py",
+      "size": 8009,
+      "git_blob_sha": "c3fa982706c6f2f70d0a5f5f9b36e28936108219"
+    },
+    {
+      "path": "experiments/next_stage/bifid_prime_matrix_battery_report.json",
+      "size": 297,
+      "git_blob_sha": "6fd109ca7a062e59dc1b5c5328abf3a16d2ab81c"
+    },
+    {
+      "path": "experiments/next_stage/by_diagonal_chain_battery.py",
+      "size": 5711,
+      "git_blob_sha": "81d69c622236e19735af1f7d2f7049e0b5c4fea2"
+    },
+    {
+      "path": "experiments/next_stage/by_diagonal_chain_battery_report.json",
+      "size": 168,
+      "git_blob_sha": "e0aa45707362988dbe85277091b88632b143c8c1"
+    },
+    {
+      "path": "experiments/next_stage/cosmic_39_block_witness.py",
+      "size": 3733,
+      "git_blob_sha": "74ee1b6f1629ae231d8ced7a5a7081170fd7bee2"
+    },
+    {
+      "path": "experiments/next_stage/cosmic_39_block_witness_report.json",
+      "size": 10112,
+      "git_blob_sha": "f475c49d72af71b2970bbd5feb22c9a6b57c72fd"
+    },
+    {
+      "path": "experiments/next_stage/esrever_binary_probe.py",
+      "size": 5497,
+      "git_blob_sha": "9380e60f3e7916aba3e538353b9c53c1b77a7b3b"
+    },
+    {
+      "path": "experiments/next_stage/esrever_binary_probe_report.json",
+      "size": 41683,
+      "git_blob_sha": "c03081ef172325b2e63fddb0033d388771228645"
+    },
+    {
+      "path": "experiments/next_stage/even256_prime_matrix_battery.py",
+      "size": 6454,
+      "git_blob_sha": "ad09e9eec8ebd4fd015b4ea307822efd370a4f1f"
+    },
+    {
+      "path": "experiments/next_stage/even256_prime_matrix_battery_report.json",
+      "size": 466,
+      "git_blob_sha": "0786699e8b59d45d8d9eb8e4172df095ded05506"
+    },
+    {
+      "path": "experiments/next_stage/frequency_even_battery.py",
+      "size": 4595,
+      "git_blob_sha": "c99420098fd0ea03e514f74ed7313b9208b62310"
+    },
+    {
+      "path": "experiments/next_stage/frequency_even_battery_report.json",
+      "size": 160,
+      "git_blob_sha": "98de7fb0736a8549c57ad13e031c80fc7ec0eeea"
+    },
+    {
+      "path": "experiments/next_stage/front_prefix_probe.py",
+      "size": 4577,
+      "git_blob_sha": "ceb0c21b9655c79efe60c535c0b59b83ce5bc4a6"
+    },
+    {
+      "path": "experiments/next_stage/front_prefix_probe_report.json",
+      "size": 1520,
+      "git_blob_sha": "dd36637797601623e0bfc6b610b9d06eb1c4e998"
+    },
+    {
+      "path": "experiments/next_stage/full_password_synthesis_probe.py",
+      "size": 4224,
+      "git_blob_sha": "5b6c84d178b73a82ba399a49b9d2053cb8decd33"
+    },
+    {
+      "path": "experiments/next_stage/full_password_synthesis_probe_report.json",
+      "size": 39954,
+      "git_blob_sha": "de6d8f9e4cf395384c49b876dea1f592456cb55c"
+    },
+    {
+      "path": "experiments/next_stage/genesis_matrixsum_battery.py",
+      "size": 6070,
+      "git_blob_sha": "b28b8178a2186221f5655a45f431af79c7a7d819"
+    },
+    {
+      "path": "experiments/next_stage/genesis_matrixsum_battery_report.json",
+      "size": 347,
+      "git_blob_sha": "6a8634f98d4235d7038cc03e9235f857b466d39b"
+    },
+    {
+      "path": "experiments/next_stage/gf256_full_scan.py",
+      "size": 3212,
+      "git_blob_sha": "e3123c679a1c9df50ed544c9cd2e1cc808956827"
+    },
+    {
+      "path": "experiments/next_stage/gf256_full_scan_report.json",
+      "size": 14437,
+      "git_blob_sha": "57005c9df429ac69a2625efb7fff125d2fb385ba"
+    },
+    {
+      "path": "experiments/next_stage/gf256_matrix_probe.py",
+      "size": 7440,
+      "git_blob_sha": "ba447c6acad4011c0aa51f5d177765829bcbdf66"
+    },
+    {
+      "path": "experiments/next_stage/gf256_matrix_probe_report.json",
+      "size": 1050,
+      "git_blob_sha": "3a4c8da045c6c29ff7b8ba5b0d1c28194840491a"
+    },
+    {
+      "path": "experiments/next_stage/gf256_polynomial_probe.py",
+      "size": 5374,
+      "git_blob_sha": "a24c25f8bce4940cec8d9ab2ed1b7259b38c3362"
+    },
+    {
+      "path": "experiments/next_stage/gf256_polynomial_probe_report.json",
+      "size": 3949,
+      "git_blob_sha": "70fb5f7a365a36955563e13849bd89002f7b027a"
+    },
+    {
+      "path": "experiments/next_stage/grid_instruction_battery.py",
+      "size": 10674,
+      "git_blob_sha": "6673920b5e89a0e901d975f476d8f5942ffe83d5"
+    },
+    {
+      "path": "experiments/next_stage/grid_instruction_battery_report.json",
+      "size": 240775,
+      "git_blob_sha": "9c577eb54dad15a72cecff596a629678596f7a19"
+    },
+    {
+      "path": "experiments/next_stage/hint161_matrix_probe.py",
+      "size": 9000,
+      "git_blob_sha": "7ba1e97ddd35e2014821df344a37d6f9b6561543"
+    },
+    {
+      "path": "experiments/next_stage/hint161_matrix_probe_report.json",
+      "size": 11704,
+      "git_blob_sha": "a488bbd6fd79d78af1eba90224633a218b1ef948"
+    },
+    {
+      "path": "experiments/next_stage/issue67_merlon_battery.py",
+      "size": 7493,
+      "git_blob_sha": "efcb9b3e66ea9da054f3a7b2fb306494131c4f32"
+    },
+    {
+      "path": "experiments/next_stage/issue67_merlon_battery_report.json",
+      "size": 771,
+      "git_blob_sha": "71d061d9c626cbcaabe9c471f184446ef7d913fb"
+    },
+    {
+      "path": "experiments/next_stage/lead_triangle_matrix_probe.py",
+      "size": 4775,
+      "git_blob_sha": "7657b4fcd6a109bc72323e70799d022d8aca8e56"
+    },
+    {
+      "path": "experiments/next_stage/lead_triangle_matrix_probe_report.json",
+      "size": 916357,
+      "git_blob_sha": "63987c1314003d181db5149c85db962ab4c6d117"
+    },
+    {
+      "path": "experiments/next_stage/lead_triangle_tail_selector_probe.py",
+      "size": 4739,
+      "git_blob_sha": "2958801ca90d2718607ad4da4907dbdc2b8e69f4"
+    },
+    {
+      "path": "experiments/next_stage/lead_triangle_tail_selector_probe_report.json",
+      "size": 547309,
+      "git_blob_sha": "fef454b68a1dcd2a8949e47e5f4f8261d8cabb02"
+    },
+    {
+      "path": "experiments/next_stage/order_genesis_battery.py",
+      "size": 8933,
+      "git_blob_sha": "6fe07203bf246de45bf18bf7507fb6db41e20d87"
+    },
+    {
+      "path": "experiments/next_stage/order_genesis_battery_report.json",
+      "size": 254,
+      "git_blob_sha": "3a54e6b31762308de621d0a3c8402203fedf92d5"
+    },
+    {
+      "path": "experiments/next_stage/prime_basic_position_probe.py",
+      "size": 3224,
+      "git_blob_sha": "fee87bf61c64ce10e615b6a4e7880fbc05200fad"
+    },
+    {
+      "path": "experiments/next_stage/prime_basic_position_probe_report.json",
+      "size": 270216,
+      "git_blob_sha": "3b285d476d493381d5c728a0de4656897d3b521e"
+    },
+    {
+      "path": "experiments/next_stage/prime_selector_battery.py",
+      "size": 6042,
+      "git_blob_sha": "39fe4670ce979ecf3425e7c2b9390b33375ce5e2"
+    },
+    {
+      "path": "experiments/next_stage/prime_selector_battery_report.json",
+      "size": 225,
+      "git_blob_sha": "05e87158c9dfdddfa7faafc95d9b57afb66e3875"
+    },
+    {
+      "path": "experiments/next_stage/semantic_hint_battery.py",
+      "size": 4265,
+      "git_blob_sha": "77b7026c6a018f48ac13ba872eb590205cbffb90"
+    },
+    {
+      "path": "experiments/next_stage/semantic_hint_battery_report.json",
+      "size": 5657,
+      "git_blob_sha": "573fa5e011ed86d7245bd50441c7342d7179eedf"
+    },
+    {
+      "path": "experiments/next_stage/yinyang_selector_battery.py",
+      "size": 6573,
+      "git_blob_sha": "a67a395d412b96cb19cc04e45419b3c1b8de7324"
+    },
+    {
+      "path": "experiments/next_stage/yinyang_selector_battery_report.json",
+      "size": 420,
+      "git_blob_sha": "e0ac4c19c5dd45a99a8afa4427f4b3d76f8b270e"
+    }
+  ]
+}
