@@ -42,7 +42,7 @@ These are **file-reference coverage counts**, not counts of missing experiments.
 
 ## CI note
 
-The separate repository-wide CI workflow is not the same as the Experiment 143 job. In the prior run 53274079071, repository tests passed and the phase-2 census completed, but phase-1 probes returned exit code 1. This does not invalidate the successful Experiment 142 or 143 jobs. The newer CI run after adding the independent crosswalk job is being checked separately.
+The separate repository-wide CI workflow is not the same as the Experiment 143 job. In run 53274079071, repository tests passed, but phase-1 returned exit code 1. The log identifies known control failures: G09 in experiment 079 had P2=False; H03 in experiment 080 had A1=False; H09 in experiment 080 reported only 8/10 asserted pairs. Phase 2 then ran: G10 and H10 were marked INCOMPLETE, while the other listed census jobs completed. These are existing 079/080 control limitations, not failures of the Experiment 142 or 143 jobs. The newer CI run after adding the independent crosswalk job is being checked separately.
 
 ## Limitations and next audit actions
 
