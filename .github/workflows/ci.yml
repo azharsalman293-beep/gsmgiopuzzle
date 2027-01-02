@@ -8,8 +8,7 @@ on:
 # Speed notes (measured on run 46272963883, total 75s):
 # - pip install was ~11s incl. repository tests; setup-python pip cache
 #   (keyed on pyproject.toml) removes most download time on repeat runs.
-# - The 9 probes took ~62s sequentially; they are independent pure-Python
-#   jobs, so they now run in parallel (background + wait) in one job.
+# - Probe execution is sequential so each exit code is attributed reliably.
 # - Probe *results* are deliberately NOT cached: every push re-verifies.
 
 jobs:
@@ -37,52 +36,53 @@ jobs:
       - name: Repository tests
         run: python -m pytest tests/test_repository.py -q
 
-      - name: Run probes phase 1 in parallel (073 A10 + 074 except census)
+      - name: Run probes phase 1 (sequential, per-probe attribution)
         if: always()
         run: |
-          pids=""
+          status=0
           run_probe() {
-            echo "=== $1 ==="
-            python "$1" > "/tmp/$(basename "$1").log" 2>&1 &
-            pids="$pids $!"
+            probe="$1"
+            log="/tmp/$(basename "$probe").log"
+            echo "=== $probe ==="
+            if python "$probe" > "$log" 2>&1; then
+              rc=0
+            else
+              rc=$?
+              status=1
+            fi
+            echo "PROBE_EXIT rc=$rc path=$probe"
+            cat "$log"
           }
           run_probe experiments/073-positional-decoder-2026-11-29/scripts/a10_oracle_audit.py
           for probe in experiments/074-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "b10_controls_census.py" ] && continue
-            run_probe "$probe"
+            [ "$(basename "$probe")" = "b10_controls_census.py" ] || run_probe "$probe"
           done
           for probe in experiments/075-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "c10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
+            [ "$(basename "$probe")" = "c10_oracle_guard_census.py" ] || run_probe "$probe"
           done
           for probe in experiments/076-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "d10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
+            [ "$(basename "$probe")" = "d10_oracle_guard_census.py" ] || run_probe "$probe"
           done
           for probe in experiments/077-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "e10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
+            [ "$(basename "$probe")" = "e10_oracle_guard_census.py" ] || run_probe "$probe"
           done
           for probe in experiments/078-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "f10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
+            [ "$(basename "$probe")" = "f10_oracle_guard_census.py" ] || run_probe "$probe"
           done
           for probe in experiments/079-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "g10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
+            [ "$(basename "$probe")" = "g10_oracle_guard_census.py" ] || run_probe "$probe"
           done
           for probe in experiments/080-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "h10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
+            [ "$(basename "$probe")" = "h10_oracle_guard_census.py" ] || run_probe "$probe"
           done
           for probe in experiments/081-*/scripts/*.py; do
-            [ "$(basename "$probe")" = "j10_oracle_guard_census.py" ] && continue
-            run_probe "$probe"
+            [ "$(basename "$probe")" = "j10_oracle_guard_census.py" ] || run_probe "$probe"
           done
-          status=0
-          for pid in $pids; do wait "$pid" || status=1; done
-          for log in /tmp/*.py.log; do echo "----- $log -----"; cat "$log"; done
-          exit $status
+          for probe in experiments/082-*/scripts/*.py; do run_probe "$probe"; done
+          run_probe experiments/087-bifid-source-order-provenance-2026-12-31/scripts/p01_source_order_provenance.py
+          run_probe experiments/088-prime-residue-source-order-2026-12-31/scripts/p01_prime_residue.py
+          run_probe experiments/090-selector-order-carrier-2026-12-31/scripts/p01_selector_order_carrier.py
+          exit "$status"
 
       - name: Run census phase 2 (074 B10, then 075 C10, then 076 D10, then 077 E10, then 078 F10, then 079 G10, then 080 H10, then 081 J10)
         if: always()
@@ -100,7 +100,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: experiment-073-074-075-076-077-078-079-080-081-results
+          name: experiment-073-074-075-076-077-078-079-080-081-082-087-088-090-results
           path: |
             experiments/073-*/results/*.json
             experiments/074-*/results/*.json
@@ -111,4 +111,8 @@ jobs:
             experiments/079-*/results/*.json
             experiments/080-*/results/*.json
             experiments/081-*/results/*.json
+            experiments/082-*/results/*.json
+            experiments/087-*/results/*.json
+            experiments/088-*/results/*.json
+            experiments/090-*/results/*.json
           if-no-files-found: warn
