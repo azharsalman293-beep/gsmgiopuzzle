@@ -1,0 +1,32 @@
+name: GSMG.IO Experiment 144 — native rabbit and second-door image forensics
+on:
+  push:
+    branches:
+      - codex/experiment-110-screen-line-stop-20270101
+    paths:
+      - "experiments/144-rabbit-second-door-native-forensics/**"
+      - ".github/workflows/experiment-144-rabbit-native-forensics.yml"
+permissions:
+  contents: read
+jobs:
+  native-image-forensics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image reader
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Inspect preserved originals without transformation
+        run: |
+          set -euo pipefail
+          python experiments/144-rabbit-second-door-native-forensics/inspect_native_images.py
+          python -m json.tool experiments/144-rabbit-second-door-native-forensics/results.json >/dev/null
+      - name: Upload forensic output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-144-rabbit-native-forensics
+          path: experiments/144-rabbit-second-door-native-forensics/results.json
+          if-no-files-found: error
