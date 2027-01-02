@@ -55,3 +55,20 @@ The seven phrase groups have lengths 16, 13, 26, 7, 25, 39, and 35, summing exac
 ## Handoff
 
 The archived next-stage reports are preserved on `main`; this crosswalk records their scope and outcomes to prevent accidental repetition. No private key has been derived.
+
+## Critical correction from the puzzle creator — 2027-01-02
+
+A direct read of the original public discussion in `puzzlehunt/gsmgio-5btc-puzzle` changes the next-step priority:
+
+- Issue [#55](https://github.com/puzzlehunt/gsmgio-5btc-puzzle/issues/55), comment 3218370184: Naddiseo rejects the alleged 1327-byte Cosmic plaintext as a valid puzzle decryption. Passing PKCS#7 and matching a self-asserted hash are not sufficient; the result is high-entropy and unstructured.
+- Issue [#104](https://github.com/puzzlehunt/gsmgio-5btc-puzzle/issues/104), comments 5357895268 and 6858673854: Naddiseo says there is no canonical 1327-byte plaintext, no credible evidence for a post-Cosmic URL step, and that the two small remaining AES blobs plus the Cosmic AES blob have not been correctly decrypted; previous attempts were red herrings.
+- Issue [#123](https://github.com/puzzlehunt/gsmgio-5btc-puzzle/issues/123), comment 6757164036: Naddiseo explicitly says `cosmic_A.bin` is made up, unrelated to the puzzle, and a community artifact that does not lead to the prize.
+- Issue [#104](https://github.com/puzzlehunt/gsmgio-5btc-puzzle/issues/104), comment 7050519157: the creator's stated expectation is that decrypting the remaining AES blobs should lead to readable instructions or a private key for one of the prize addresses; if the next step cannot be read from the puzzle's own material, the solver is likely on the wrong path.
+
+These are creator-attributed statements in a public GitHub discussion, not direct primary Telegram exports. Nevertheless, they are the strongest available corrective evidence and outweigh solver-authored Chain-4 / cosmic_A constructions.
+
+**Consequences:** stop work on cosmic_A, the secondary Chain-4 mask, Half/Better-Half, and the solver-created third-door path as candidate sources for the prize key. Keep their prior experiments as historical falsification only. The correct cryptographic targets are the primary SalPhaseIon small blob, the distinct 96-byte Phase-3.2 notebook Terminal blob, and the actual Cosmic Duality AES envelope. Do not accept any padding-only output.
+
+## Corrected next action
+
+Audit the exact original AES object inventory and the provenance of each blob. Reconcile the two small AES blobs and Cosmic Duality against the original 2019 notebook, the byte-preserved live SalPhaseIon textareas, and the creator's hints. Then derive a clue-grounded password rule for each original blob; no brute-force password expansion or community-generated ciphertext.
