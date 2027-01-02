@@ -1,0 +1,32 @@
+name: GSMG.IO Experiment 148 — ITA2 fragment envelope gate
+on:
+  push:
+    branches:
+      - codex/experiment-110-screen-line-stop-20270101
+    paths:
+      - "experiments/148-ita2-fragment-envelope-gate/**"
+      - ".github/workflows/experiment-148-ita2-envelope-gate.yml"
+permissions:
+  contents: read
+jobs:
+  ita2-envelope-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install crypto and image libraries
+        run: python -m pip install --disable-pip-version-check Pillow numpy cryptography
+      - name: Run existing C04 controls and exact candidate gate
+        run: |
+          set -euo pipefail
+          python experiments/148-ita2-fragment-envelope-gate/test_ita2_envelopes.py
+          python -m json.tool experiments/148-ita2-fragment-envelope-gate/results.json >/dev/null
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-148-ita2-fragment-envelope-gate
+          path: experiments/148-ita2-fragment-envelope-gate/results.json
+          if-no-files-found: error
