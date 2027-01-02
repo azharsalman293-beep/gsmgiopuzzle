@@ -19,6 +19,8 @@ TARGETS = [
     "2020-01-14-roses-are-red.png",
     "2020-08-02.png",
     "2021-12-25-hint.png",
+    "raw/github/Naddiseo-gsmgio-5btc-puzzle/working/puzzle.png",
+    "raw/github/puzzlehunt-gsmgio-5btc-puzzle/working/puzzle.png",
 ]
 
 def sha256(path: Path) -> str:
@@ -84,7 +86,7 @@ def inspect(path: Path):
             "png_chunks":png_chunks(path)}
 
 def main():
-    paths=[CORPUS/n for n in TARGETS]
+    paths=[ROOT/n for n in TARGETS]
     missing=[str(p) for p in paths if not p.is_file()]
     if missing: raise SystemExit("Missing required preserved source(s): "+", ".join(missing))
     results=[inspect(p) for p in paths]
