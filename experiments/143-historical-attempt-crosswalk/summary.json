@@ -1,0 +1,36 @@
+{
+  "schema": "gsmg-experiment-143-first-pass-summary-v1",
+  "date": "2027-01-02",
+  "status": "EXECUTED_PRELIMINARY_INVENTORY_NOT_COMPLETE_CROSSWALK",
+  "historical_log_lines": 871,
+  "historical_v_ids": 78,
+  "modern_experiment_directories": 63,
+  "distinct_file_references": 253,
+  "exact_or_basename_matches": 7,
+  "unresolved_references": 246,
+  "missing_experiment_139_directory": true,
+  "experiment_142": {
+    "workflow_run_id": 53274079025,
+    "status": "success",
+    "unique_preimages": 40,
+    "scalar_derivations": 120,
+    "unique_nonzero_scalars": 120,
+    "positive_control": "passed",
+    "prize_matches": 0,
+    "prize_addresses": [
+      "1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe",
+      "17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa"
+    ]
+  },
+  "experiment_143": {
+    "workflow_run_id": 53274472373,
+    "job_conclusion": "success",
+    "artifact_id": 18455099303,
+    "artifact_sha256": "73edda10dce5a573d1b816d99e717c563eebe9d2a22b479bd9037033836c81a9"
+  },
+  "limitations": [
+    "First pass is exact-path/basename matching only.",
+    "No semantic mapping or execution status inferred.",
+    "No candidate generation or cryptographic test performed."
+  ]
+}
