@@ -1,0 +1,32 @@
+name: GSMG.IO Experiment 147 — rabbit prime-deletion ITA2
+on:
+  push:
+    branches:
+      - codex/experiment-110-screen-line-stop-20270101
+    paths:
+      - "experiments/147-rabbit-prime-deletion-ita2/**"
+      - ".github/workflows/experiment-147-rabbit-prime-deletion-ita2.yml"
+permissions:
+  contents: read
+jobs:
+  rabbit-ita2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image and array readers
+        run: python -m pip install --disable-pip-version-check Pillow numpy
+      - name: Decode prime-deleted rabbit bitmap
+        run: |
+          set -euo pipefail
+          python experiments/147-rabbit-prime-deletion-ita2/test_ita2.py
+          python -m json.tool experiments/147-rabbit-prime-deletion-ita2/results.json >/dev/null
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-147-rabbit-prime-deletion-ita2
+          path: experiments/147-rabbit-prime-deletion-ita2/results.json
+          if-no-files-found: error
