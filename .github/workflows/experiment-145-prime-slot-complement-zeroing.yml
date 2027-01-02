@@ -1,0 +1,32 @@
+name: GSMG.IO Experiment 145 — complementary prime-slot zeroing
+on:
+  push:
+    branches:
+      - codex/experiment-110-screen-line-stop-20270101
+    paths:
+      - "experiments/145-prime-slot-complement-zeroing/**"
+      - ".github/workflows/experiment-145-prime-slot-complement-zeroing.yml"
+permissions:
+  contents: read
+jobs:
+  prime-slot-complement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Run frozen complementary prime-slot family
+        run: |
+          set -euo pipefail
+          python experiments/145-prime-slot-complement-zeroing/test_prime_zeroing.py
+          python -m json.tool experiments/145-prime-slot-complement-zeroing/results.json >/dev/null
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-145-prime-slot-complement-zeroing
+          path: experiments/145-prime-slot-complement-zeroing/results.json
+          if-no-files-found: error
