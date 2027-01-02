@@ -1,0 +1,46 @@
+{
+  "experiment": "091-bifid-rail-permutation-2026-12-31",
+  "agent": "P01",
+  "workflow_run": 52849927339,
+  "workflow_url": "https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/52849927339",
+  "status": "REPRODUCTION_PASS",
+  "construction": {
+    "tail_length": 570,
+    "coordinate_count": 1140,
+    "decoded_length": 570,
+    "decoded_starts_BTCSEED": true,
+    "permutation_entries": 1140,
+    "serialization": "uint16 big-endian",
+    "permutation_sha256": "82a59ededf9e38125ef7b6415d746c98907949f4a245fb008e88989119cf84fd",
+    "inverse_rank_sha256": "4fa7fd42a911b6e6a3d4ca9de5b8dbecdab5ccc7483b589c082bb3152cfd5e37",
+    "lehmer_sha256": "1fe4dd83d3ea8438068a21b12aeaf86096b3be2e4c43f0f7d99262f84ff40d12",
+    "permutation_bijective": true,
+    "lehmer_roundtrip": true,
+    "inverse_rank": true
+  },
+  "declared_counts": {
+    "materials": 6,
+    "forms_per_material": 3,
+    "blobs": 6,
+    "digests": 2,
+    "attempts": 216
+  },
+  "executed_counts": {
+    "materials": 6,
+    "forms_per_material": 3,
+    "blobs": 6,
+    "digests": 2,
+    "attempts": 216,
+    "padding_valid": 0,
+    "plaintext_gate_passes": 0
+  },
+  "controls": {
+    "reconstruction": true,
+    "six_blob_pins": true,
+    "phase2_known_answer": true,
+    "planted_round_trip": true,
+    "all_pass": true
+  },
+  "hits": [],
+  "interpretation_limit": "Closes only the exact Bifid rail-splitting permutation, inverse-rank and Lehmer representations under registered EVP/blob forms; key-square geometry remains open."
+}

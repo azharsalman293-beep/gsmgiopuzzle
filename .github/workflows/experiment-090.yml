@@ -1,0 +1,35 @@
+name: Experiment 090 — selector order carrier
+
+on:
+  push:
+    paths:
+      - ".github/workflows/experiment-090.yml"
+      - "experiments/090-selector-order-carrier-2026-12-31/**"
+      - "experiments/081-order-as-carrier-2026-12-06/scripts/j04_permutation_key_material.py"
+      - "experiments/074-oracle-recheck-2026-11-29/scripts/oracle_verified.py"
+  pull_request:
+    paths:
+      - "experiments/090-selector-order-carrier-2026-12-31/**"
+      - "experiments/081-order-as-carrier-2026-12-06/scripts/j04_permutation_key_material.py"
+      - "experiments/074-oracle-recheck-2026-11-29/scripts/oracle_verified.py"
+  workflow_dispatch:
+
+jobs:
+  selector-order:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install probe dependencies
+        run: pip install "cryptography>=42,<48" "numpy>=2,<3"
+      - name: Run selector-order probe
+        run: python experiments/090-selector-order-carrier-2026-12-31/scripts/p01_selector_order_carrier.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-090-selector-order-report
+          path: experiments/090-selector-order-carrier-2026-12-31/results/*.json
+          if-no-files-found: warn
