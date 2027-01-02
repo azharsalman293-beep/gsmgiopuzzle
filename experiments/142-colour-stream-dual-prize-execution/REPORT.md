@@ -45,3 +45,33 @@ Output path on execution:
 
 ## Exact next action
 Run the committed script in the repository's Python environment. Only if the script exits successfully, the synthetic positive control passes, and `targets.self_check()` passes may a zero-match result be recorded as a bounded negative for this exact 40-preimage/three-password-form family. Any match must be independently reproduced before treating it as a key candidate.
+
+
+## Runtime execution — 2027-01-02
+
+**Executed successfully in GitHub Actions.** Workflow run:  
+https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/53273985070
+
+- Branch: `codex/experiment-110-screen-line-stop-20270101`
+- Commit: `af7cf106b226fa0e9e8ce751b5af72f3d32cdf88`
+- Job: `colour-stream-dual-gate` (all steps completed successfully)
+- Python: 3.11.18
+- Pinned upstream solver: `AppleLamps/combined-puzzle@c48349a0ccb4fcb363dc79221925e17b9a7a8d08`
+- Runtime dependencies: Pillow 12.3.0; coincurve 21.0.0
+- The first attempted run (run 53181186911, on a separate runtime branch) failed at import time because importing `prime_reinsertion_audit` pulled in missing PyCryptodome. It did not execute the candidate scan. The corrected run avoids those heavyweight imports by using the authenticated RGB constants and spiral-position routine directly, and resolves the pinned solver through the vendored path.
+
+### Verified result
+
+- Canonical `targets.self_check()`: passed.
+- Synthetic dual-target positive control: passed (Half exact/uncompressed HASH160 and Better Half compressed HASH160).
+- Unique colour preimages reproduced: **40**.
+- Password/scalar derivation records: **120**.
+- Unique nonzero scalar candidates: **120**.
+- Canonical F73D92 overlap records: **3**.
+- Matches against either actual prize target: **0**.
+- Result: `NO_MATCH_IN_ENUMERATED_COLOUR_STREAM_FAMILY`.
+
+This closes only the precise 40-preimage × 3-password-form family tested here. It does not establish that the overall puzzle is unsolved by all possible methods, and it is not a key recovery. No candidate private scalar matched either prize address.
+
+Machine-readable result: `colour_stream_dual_gate_results.json`  
+Actions artifact: `experiment-142-colour-stream-dual-prize-results` (artifact ID 18456330868; SHA-256 `3170dc01a9e1dc443799890e7e4d0af8b6057916e04c570117cc0ba2d470bfaa`).
