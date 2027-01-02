@@ -1,0 +1,32 @@
+name: GSMG.IO Experiment 150 — poster 196 to hint 161 bridge
+on:
+  push:
+    branches:
+      - codex/experiment-110-screen-line-stop-20270101
+    paths:
+      - "experiments/150-poster-196-to-hint161-bridge/**"
+      - ".github/workflows/experiment-150-poster-196-to-hint161-bridge.yml"
+permissions:
+  contents: read
+jobs:
+  dimension-bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image and array libraries
+        run: python -m pip install --disable-pip-version-check Pillow numpy
+      - name: Run bounded dimension-bridge probe
+        run: |
+          set -euo pipefail
+          python experiments/150-poster-196-to-hint161-bridge/dimension_bridge_probe.py
+          python -m json.tool experiments/150-poster-196-to-hint161-bridge/results.json >/dev/null
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-150-poster-196-to-hint161-bridge
+          path: experiments/150-poster-196-to-hint161-bridge/results.json
+          if-no-files-found: error
