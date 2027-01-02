@@ -1,0 +1,197 @@
+{
+  "experiment": "100-14x14-matrixsumlist-2026-12-31",
+  "workflow_run": 52855146669,
+  "workflow_url": "https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/52855146669",
+  "status": "REPRODUCTION_PASS",
+  "image_sha256": "38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830",
+  "candidate_material_count": 150,
+  "blobs": 7,
+  "forms": [
+    "F1_evp_sha256_salted",
+    "F2_evp_md5_salted",
+    "F3_sha256key_cbc_zero_iv"
+  ],
+  "zeroing_variants": [
+    {
+      "name": "unzeroed",
+      "active_markers": 24,
+      "blue_total": 484,
+      "yellow_total": 479,
+      "row_sums": [
+        24,
+        68,
+        53,
+        71,
+        96,
+        156,
+        106,
+        31,
+        90,
+        114,
+        61,
+        43,
+        42,
+        8
+      ],
+      "column_sums": [
+        2,
+        36,
+        81,
+        59,
+        71,
+        96,
+        162,
+        114,
+        43,
+        102,
+        103,
+        47,
+        29,
+        18
+      ],
+      "row_pair_sums": [
+        32,
+        110,
+        96,
+        132,
+        210,
+        246,
+        137
+      ],
+      "column_pair_sums": [
+        20,
+        65,
+        128,
+        162,
+        173,
+        139,
+        276
+      ]
+    },
+    {
+      "name": "blue_prime5",
+      "active_markers": 23,
+      "blue_total": 479,
+      "yellow_total": 479,
+      "row_sums": [
+        24,
+        68,
+        53,
+        71,
+        96,
+        156,
+        106,
+        31,
+        90,
+        114,
+        61,
+        43,
+        42,
+        3
+      ],
+      "column_sums": [
+        2,
+        36,
+        81,
+        59,
+        71,
+        96,
+        162,
+        114,
+        43,
+        102,
+        98,
+        47,
+        29,
+        18
+      ],
+      "row_pair_sums": [
+        27,
+        110,
+        96,
+        132,
+        210,
+        246,
+        137
+      ],
+      "column_pair_sums": [
+        20,
+        65,
+        128,
+        157,
+        173,
+        139,
+        276
+      ]
+    },
+    {
+      "name": "blue_primes2_3",
+      "active_markers": 22,
+      "blue_total": 479,
+      "yellow_total": 479,
+      "row_sums": [
+        24,
+        68,
+        53,
+        71,
+        96,
+        156,
+        106,
+        29,
+        90,
+        114,
+        61,
+        43,
+        42,
+        5
+      ],
+      "column_sums": [
+        0,
+        36,
+        78,
+        59,
+        71,
+        96,
+        162,
+        114,
+        43,
+        102,
+        103,
+        47,
+        29,
+        18
+      ],
+      "row_pair_sums": [
+        29,
+        110,
+        96,
+        132,
+        210,
+        246,
+        135
+      ],
+      "column_pair_sums": [
+        18,
+        65,
+        125,
+        162,
+        173,
+        139,
+        276
+      ]
+    }
+  ],
+  "counts": {
+    "declared_combinations": 3150,
+    "attempted": 1500,
+    "skipped": 1650,
+    "plaintext_gate_passes": 0,
+    "scalar_checks": 0,
+    "target_hits": 0
+  },
+  "controls": {
+    "C04_baseline_controls_all_pass": true,
+    "oracle_self_check": true
+  },
+  "interpretation_limit": "Closes only direct row/column sums, opposite-end pair sums/differences, row/column concatenations and forward/reverse raw/ASCII/CSV/16-bit serializations against C04 blobs using three established crypto forms."
+}

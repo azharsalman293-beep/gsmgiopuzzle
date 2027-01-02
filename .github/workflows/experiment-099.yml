@@ -1,0 +1,42 @@
+name: Experiment 099 — matrixsumlist passwords
+
+on:
+  push:
+    paths:
+      - ".github/workflows/experiment-099.yml"
+      - "experiments/099-matrixsumlist-passwords-2026-12-31/**"
+      - "experiments/098-yinyang-operation-maps-2026-12-31/scripts/p01_yinyang_operation_maps.py"
+      - "experiments/075-digitstream-blobs-2026-11-29/scripts/c04_digitstream_decrypt.py"
+      - "experiments/004-cosmic/cosmic_decrypted.bin"
+      - "experiments/005-crypto-controls/phase2.bin"
+      - "raw/web/live/salphaseion/response.bin"
+  pull_request:
+    paths:
+      - ".github/workflows/experiment-099.yml"
+      - "experiments/099-matrixsumlist-passwords-2026-12-31/**"
+      - "experiments/098-yinyang-operation-maps-2026-12-31/scripts/p01_yinyang_operation_maps.py"
+      - "experiments/075-digitstream-blobs-2026-11-29/scripts/c04_digitstream_decrypt.py"
+      - "experiments/004-cosmic/cosmic_decrypted.bin"
+      - "experiments/005-crypto-controls/phase2.bin"
+      - "raw/web/live/salphaseion/response.bin"
+  workflow_dispatch:
+
+jobs:
+  matrixsumlist-passwords:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install crypto dependency
+        run: pip install "cryptography>=42,<48"
+      - name: Run bounded matrixsumlist password candidates
+        run: python experiments/099-matrixsumlist-passwords-2026-12-31/scripts/p01_matrixsumlist_passwords.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-099-matrixsumlist-passwords-report
+          path: experiments/099-matrixsumlist-passwords-2026-12-31/results/*.json
+          if-no-files-found: warn

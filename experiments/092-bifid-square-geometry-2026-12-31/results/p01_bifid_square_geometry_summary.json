@@ -1,0 +1,68 @@
+{
+  "experiment": "092-bifid-square-geometry-2026-12-31",
+  "agent": "P01",
+  "workflow_run": 52850259211,
+  "workflow_url": "https://github.com/azharsalman293-beep/gsmgiopuzzle/actions/runs/52850259211",
+  "status": "REPRODUCTION_PASS",
+  "construction": {
+    "lead_length": 91,
+    "lead_sha256": "8012ee6fe4fe8c6511ac30b4efd9e46935172292b6a6d9aef61d131ee017411a",
+    "key_length": 9,
+    "square_length": 25,
+    "square_sha256": "2d08df3d8f929d02699f9f683240b031e9732995d945c9a71fb9cf0c22968e96",
+    "column_strings_sha256": "59415e188ef7a3fa700fb1217f806c3f5639517e9678c653f504fb3bb9f3ebce",
+    "all_five_row_permutations_valid": true,
+    "all_five_column_permutations_valid": true,
+    "all_local_lehmer_roundtrips": true,
+    "all_local_inverse_ranks": true
+  },
+  "declared_counts": {
+    "axes": 2,
+    "representations_per_axis": 3,
+    "directions": 2,
+    "materials": 12,
+    "forms_per_material": 3,
+    "blobs": 6,
+    "digests": 2,
+    "attempts": 432
+  },
+  "executed_counts": {
+    "axes": 2,
+    "representations_per_axis": 3,
+    "directions": 2,
+    "materials": 12,
+    "forms_per_material": 3,
+    "blobs": 6,
+    "digests": 2,
+    "attempts": 432,
+    "padding_valid": 2,
+    "plaintext_gate_passes": 0
+  },
+  "controls": {
+    "reconstruction": true,
+    "six_blob_pins": true,
+    "phase2_known_answer": true,
+    "planted_round_trip": true,
+    "all_pass": true
+  },
+  "padding_events": [
+    {
+      "material_id": "rows_lehmer/square25/forward",
+      "form": "sha256_hex_ascii",
+      "blob_id": "phase3.2",
+      "digest": "md5",
+      "padding_valid": true,
+      "gate_pass": false
+    },
+    {
+      "material_id": "rows_lehmer/square25/forward",
+      "form": "raw_bytes",
+      "blob_id": "cosmic",
+      "digest": "md5",
+      "padding_valid": true,
+      "gate_pass": false
+    }
+  ],
+  "hits": [],
+  "interpretation_limit": "Two padding-valid outputs are not plaintext hits. Both fail the registered structured plaintext gate; because 2 events among 432 attempts are near the random-padding expectation, they are not evidence of a key without a targeted diagnostic."
+}
